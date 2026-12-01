@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" width="100" height="100">
+<defs>
+<pattern id="c-wave" width="6" height="3" patternUnits="userSpaceOnUse">
+<path d="M0 1.5q1.5-1.5 3 0t3 0" stroke="#9cc9d9" stroke-width=".35" fill="none">
+</path>
+</pattern>
+</defs>
+<rect width="100" height="100" fill="url(#c-wave)">
+</rect>
+<path d="M8 34 C14 22 26 14 40 9 C54 5 70 6 86 14 C95 20 97 32 93 46 C96 60 92 78 84 92 C70 97 52 96 38 90 C24 86 12 80 7 66 C4 54 5 44 8 34Z" fill="#f4f1e8" stroke="#c9c2ae" stroke-width=".5">
+</path>
+<!-- The C proposal's outline and wave pattern above are copied from map-c-original.svg.
+     Watercourses use the proposal's schematic coordinates, not geographic coordinates. -->
+<g fill="none" stroke="#7fb8cf" stroke-linecap="round">
+  <path id="nankan" opacity=".8" stroke-width=".84" d="M55.7 6.4Q56 10 58.4 13T62 20Q63 24 69 26T79 27"/>
+  <path id="jiadong" opacity=".7" stroke-width=".55" d="M59.5 14.7Q58.5 23 62 30T67.2 44Q67.5 48 69.8 53.5"/>
+  <path id="laojie" opacity=".8" stroke-width=".72" d="M36.4 10.4Q35.4 18 36.6 24T36.7 38Q35 43 36.5 48.5T40.5 60.5"/>
+  <path id="xinjie" opacity=".7" stroke-width=".6" d="M40.7 8.9Q40 17 42 24T41 39Q41 43 43.2 46T48 53.5"/>
+  <path id="daku" opacity=".7" stroke-width=".54" d="M14.5 24.8Q15 31 17.7 35T23 43.5Q25 46 29 48"/>
+  <path id="fulin" opacity=".7" stroke-width=".43" d="M20.7 19.4Q19.8 27 22 31T24 38.5"/>
+  <path id="shezi" opacity=".7" stroke-width=".62" d="M5.1 55Q12 54 17 58T32 68.5"/>
+  <path id="dahan" opacity=".8" stroke-width=".84" d="M58 81Q61 77 65 77T71 72Q70 68 75 66T79 60Q79 56 82 54T88 51"/>
+</g>
+</svg>

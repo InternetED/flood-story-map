@@ -1,0 +1,133 @@
+.card-photo {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+:root[data-easy="true"] .card-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.preview-photo {
+  margin: 0;
+}
+
+.preview-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 0.6rem;
+}
+
+.preview-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.preview-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.preview-gallery a {
+  display: block;
+  border-radius: 8px;
+}
+
+.preview-gallery a:hover img {
+  opacity: .9;
+  border-color: var(--green);
+}
+
+.preview-gallery a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.preview-no-photos {
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+html[data-easy="true"] .preview-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html[data-easy="true"] .preview-no-photos {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.photo-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.photo-strip a {
+  display: block;
+  border-radius: 8px;
+}
+
+.photo-strip a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+#directory-list .photo-strip {
+  grid-template-columns: repeat(auto-fill, minmax(72px, 96px));
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 520px) {
+  .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preview-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #directory-list .photo-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Story detail view: opening a story replaces the map and list with the story page.
+   The page title stays in the accessibility tree; everything else in the masthead is hidden. */
+:root[data-view="detail"] .masthead {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; margin: 0;
+}
+:root[data-view="detail"] .masthead * { visibility: hidden; }
+:root[data-view="detail"] .masthead h1 { visibility: visible; }
+:root[data-view="detail"] .filter-toggle,
+:root[data-view="detail"] .filter-bar,
+:root[data-view="detail"] .explorer,
+:root[data-view="detail"] #directory {
+  display: none;
+}
