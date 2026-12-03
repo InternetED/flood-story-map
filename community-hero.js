@@ -103,7 +103,7 @@ const communityHero = {
    ],
    "text": [
     "巡守隊平時的工作在河道周邊展開。到了颱風期間，興平里的防災組織也投入應變。",
-    "The patrol team works around the waterway day to day. During typhoons, Xingping's disaster-preparedness team also joins the response.",
+    "The patrol team works around the waterway day to day. During typhoons, Xingping Village's disaster-preparedness team also joins the response.",
     "순찰대는 평소 하천 주변에서 활동합니다. 태풍 기간에는 싱핑리의 방재 조직도 대응에 나섭니다.",
     "巡守隊は普段、河川周辺で活動しています。台風の際には、興平里の防災組織も対応にあたります。"
    ]
@@ -183,7 +183,7 @@ const communityHero = {
    ],
    "text": [
     "2025 年成立自主防災社區時，大發里的整備項目包含設置指揮應變中心，規劃警戒、疏散、引導與收容分組。",
-    "When Dafa formed its flood-preparedness community in 2025, its preparations included a command center and teams for alerts, evacuation, guidance, and shelter.",
+    "When Dafa Village formed its flood-preparedness community in 2025, its preparations included a command center and teams for alerts, evacuation, guidance, and shelter.",
     "2025년 자율방재 마을을 결성할 때 다파리는 지휘 대응센터 설치와 경계·대피·안내·수용 분조 편성을 준비했습니다.",
     "2025年に自主防災コミュニティを設立した際、大発里は指揮対応センターの設置と、警戒・避難・誘導・収容の班の編成を整えました。"
    ]
@@ -233,7 +233,7 @@ const communityHero = {
     ],
     "label": [
      "全里水門",
-     "Floodgates in the village",
+     "Water gates in the village",
      "마을 안 수문",
      "里内の水門"
     ]
@@ -278,7 +278,7 @@ const communityHero = {
    "by": "呂理粲",
    "text": [
     "十一個水門，我自己一個人控制不了。",
-    "I couldn't control eleven floodgates by myself.",
+    "I couldn't control 11 water gates by myself.",
     "수문이 열한 개나 되는데, 저 혼자서는 다 관리할 수 없었습니다.",
     "水門が十一か所もあって、私一人では管理しきれませんでした。"
    ]
@@ -306,13 +306,13 @@ const communityHero = {
   "talk": {
    "title": [
     "真正守護社區的，是每天都去看水門的人",
-    "What truly protects the community is the people who check the floodgates every day",
+    "What truly protects the community is the people who check the water gates every day",
     "마을을 지키는 것은 매일 수문을 살펴보는 사람들입니다",
     "地区を守っているのは、毎日水門を見に行く人です"
    ],
    "text": [
     "水門是看得見的防洪設施，真正讓它發揮作用的，是平時願意多看一眼水位、順手清掉垃圾，豪雨前再多巡一次的人。",
-    "Floodgates are visible flood defenses, but what makes them work is people who glance at the water level, clear trash on the way, and patrol once more before heavy rain.",
+    "Water gates are visible flood defenses, but what makes them work is people who glance at the water level, clear trash on the way, and patrol once more before heavy rain.",
     "수문은 눈에 보이는 방재 시설이지만, 그것을 제 역할 하게 만드는 것은 평소 수위를 한 번 더 살피고, 쓰레기를 치우고, 폭우 전에 한 번 더 순찰하는 사람들입니다.",
     "水門は目に見える防災施設ですが、それを生かすのは、ふだんから水位をもう一度見て、ごみを片づけ、豪雨の前にもう一度巡回する人たちです。"
    ]
@@ -354,7 +354,7 @@ const communityHero = {
    ],
    [
     "人工操作南崁圳水門",
-    "Operating the Nankan Canal floodgate",
+    "Operating the Nankan Canal water gate",
     "난칸 수로 수문 수동 조작",
     "南崁圳の水門を手動で操作"
    ],
@@ -1066,7 +1066,7 @@ const communityHero = {
    ],
    "text": [
     "民國107年里長改選後，邱榮正理事長與核心幹部成立永福愛鄉土成長發展協會，讓防災工作不受選舉影響。社區的改變，來自居民願意多做一步。",
-    "After the 2018 village chief election, chairman Qiu Rongzheng and core members founded the Yongfu Community and Local Heritage Development Association so that flood preparedness would not be interrupted by elections. The community's change comes from residents willing to do one step more.",
+    "After the 2018 village chief election, chairman Qiu Rongzheng and core members founded the Yongfu Association for Hometown Growth and Development so that flood preparedness would not be interrupted by elections. The community's change comes from residents willing to do one step more.",
     "2018년 이장 선거 이후 추룽정 이사장과 핵심 간부들이 융푸 애향토 성장발전협회를 설립해 방재 활동이 선거의 영향을 받지 않도록 했습니다. 마을의 변화는 주민들이 한 걸음 더 나서려는 데서 비롯됩니다.",
     "2018年の里長改選後、邱榮正理事長と中核メンバーが永福愛郷土成長発展協会を設立し、防災活動が選挙の影響を受けないようにしました。地域の変化は、住民がもう一歩踏み出す意志から生まれます。"
    ]

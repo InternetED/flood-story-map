@@ -43,7 +43,7 @@ const communityPhotos = {
   38: [["38/1.webp","淹水情形"],["38/2.webp","防汛演練"],["38/3.webp","淹水情形"],["38/4.webp","防汛演練"]],
   39: [["39/1.webp","志工清溝"],["39/2.webp","社區現場"],["39/3.webp","防汛演練"],["39/4.webp","志工清溝"],["39/5.webp","防汛演練"]],
   40: [["40/1.webp","廟與水燈窟"],["40/2.webp","志工巡查"],["40/3.webp","防汛演練"],["40/4.webp","防汛演練"],["40/5.webp","防汛演練"]],
-  41: [["41/2.webp","水門"],["41/3.webp","西溪路"],["41/1.webp","志工巡查"],["41/4.webp","長興路四段60巷"],["41/5.webp","防汛演練"]],
+  41: [["41/5.webp","呂理粲里長"],["41/2.webp","水門"],["41/3.webp","西溪路"],["41/1.webp","志工巡查"],["41/4.webp","長興路四段60巷"]],
 };
 
 const photoLabelTranslations = {
@@ -54,7 +54,8 @@ const photoLabelTranslations = {
   "加苳溪與社區景觀": ["茄苳溪與社區景觀", "Jiadong Creek and neighborhood view", "자둥시와 마을 풍경", "茄苳渓と地域の風景"],
   "南崁溪": ["南崁溪", "Nankan River", "난칸시", "南崁渓"],
   "南崁溪河岸步道": ["南崁溪河岸步道", "Nankan Riverbank trail", "난칸시 강변 산책로", "南崁渓の川岸遊歩道"],
-  "南崁溪與水門": ["南崁溪與水門", "Nankan River and floodgate", "난칸시와 수문", "南崁渓と水門"],
+  "南崁溪與水門": ["南崁溪與水門", "Nankan River and water gate", "난칸시와 수문", "南崁渓と水門"],
+  "呂理粲里長": ["呂理粲里長", "Chief Lu Li-can", "뤼리찬 이장", "呂理粲里長"],
   "吳導君里長": ["吳導君里長", "Village Chief Wu Daojun", "우다오쥔 이장", "呉導君里長"],
   "商家支援": ["商家支援", "Local business support", "지역 상가 지원", "地元商店の支援"],
   "國小走讀": ["國小走讀", "Elementary school walking tour", "초등학교 마을 탐방", "小学校のまち歩き"],
@@ -71,7 +72,7 @@ const photoLabelTranslations = {
   "李東標里長": ["李東標里長", "Village Chief Li Dongbiao", "리둥뱌오 이장", "李東標里長"],
   "李秀雯里長": ["李秀雯里長", "Village Chief Li Xiuwen", "리슈원 이장", "李秀雯里長"],
   "水環境巡守隊": ["水環境巡守隊", "Water environment patrol team", "수환경 순찰대", "水環境パトロール隊"],
-  "水門": ["水門", "Floodgate", "수문", "水門"],
+  "水門": ["水門", "Water gate", "수문", "水門"],
   "江朝雄里長": ["江朝雄里長", "Village Chief Jiang Chaoxiong", "장차오슝 이장", "江朝雄里長"],
   "淹水情形": ["淹水情形", "Flooding scene", "침수 상황", "浸水の状況"],
   "無人機": ["無人機", "Drone monitoring", "드론 관측", "ドローンによる監視"],
@@ -156,6 +157,37 @@ function photoFor(id, index = 0, langIndex) {
     labelZh: entry[1],
     labels,
   };
+}
+
+function chiefPhotoFor(storyId, langIndex) {
+  let csvId = null;
+  if (storyId && typeof storyId === "object" && typeof storyId.id === "number") {
+    csvId = storyId.id;
+  } else {
+    const numericId = Number(storyId);
+    if (typeof communityForStory !== "undefined" && communityForStory && typeof communityForStory.get === "function") {
+      const row = communityForStory.get(numericId);
+      if (row) csvId = row.id;
+    }
+    if (csvId === null && numericId === 13) csvId = 41;
+  }
+  if (csvId === null) return undefined;
+  const entries = communityPhotos[csvId];
+  if (!entries) return undefined;
+  const idx = entries.findIndex(([, label]) => /里長$/u.test(label));
+  if (idx < 0) return undefined;
+  const entry = entries[idx];
+  const photo = photoFor(csvId, idx, langIndex);
+  return {
+    ...photo,
+    file: entry[0],
+    thumbFile: entry[0].replace(/\.webp$/, "-t.webp"),
+    name: entry[1].replace(/里長$/u, ""),
+  };
+}
+
+if (typeof window !== "undefined") {
+  window.chiefPhotoFor = chiefPhotoFor;
 }
 
 function communityGallery(row, limit = 5, langIndex) {

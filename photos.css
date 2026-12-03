@@ -128,6 +128,10 @@ html[data-easy="true"] .preview-no-photos {
 :root[data-view="detail"] .filter-toggle,
 :root[data-view="detail"] .filter-bar,
 :root[data-view="detail"] .explorer,
-:root[data-view="detail"] #directory {
+:root[data-view="detail"] #directory,
+:root[data-view="detail"] #my-community-finder,
+:root[data-view="detail"] #community-video-card,
+:root[data-view="detail"] #interactive-hub,
+:root[data-view="detail"] .tour-launch {
   display: none;
 }

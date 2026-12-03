@@ -1,52 +1,161 @@
 "use strict";
 
-// First-visit guided tour. Non-modal dialog at the bottom of the screen; the current target is outlined.
-// The reopen button stays available, and the tour is remembered in localStorage (flood-map-tour).
+// First-visit interactive spotlight tour. Non-modal floating card (<aside id="tour-panel">)
+// paired with a .tour-target highlight ring on the current DOM section and a persistent
+// bottom-left replay button (<button id="tour-launch">). Remembered in localStorage (flood-map-tour).
 const tourCopy = [
   {
-    open: "新手導覽", title: "網站導覽", skip: "略過", next: "下一步", back: "上一步", done: "開始探索",
-    step: (n, total) => `第 ${n} 步，共 ${total} 步`,
+    open: "新手導覽",
+    openLabel: "開啟 5 步驟互動網站導覽",
+    title: "桃水鄰距離網站導覽",
+    close: "關閉導覽",
+    skip: "略過",
+    back: "上一步",
+    next: "下一步",
+    done: "完成",
+    stepLabel: (n, total) => `第 ${n} 步，共 ${total} 步`,
     steps: [
-      ["歡迎來到桃園防災社區地圖", "這裡有 41 處水患自主防災社區的故事。右上角可以切換晴天或暴雨，看看首頁的心情。", ".masthead"],
-      ["圖釘就是社區", "點一個圖釘就能讀到那個社區的防災故事；顏色代表防災主題。手機上可以左右滑動地圖。", "#map-scroll"],
-      ["用搜尋快速找到社區", "輸入社區名、行政區或主題，也可以按「找我的社區」用行政區和流域篩選。", ".search-tools"],
-      ["不知道從哪裡開始？", "做個 30 秒小測驗，看看你是哪一種防災守護者，並拿到推薦閱讀的社區。", "#persona"],
-      ["讓畫面更好讀", "字太小、對比不夠或想換語言，都可以在這裡切換：無障礙模式、高齡友善版、深色模式、高對比，以及中、英、韓、日四種語言。", ".site-header .header-inner"]
-    ]
+      [
+        "01 找我的社區",
+        "點選行政區與社區，快速進入住家防汛資訊與在地社區故事。",
+        "#my-community-finder",
+      ],
+      [
+        "桃園自主防災島",
+        "點選島上的社區標記認識 41 處自主防災社區，也可切換行政區、水系與六大河川探索。",
+        "#map-section",
+      ],
+      [
+        "AI 智慧搜尋社區故事",
+        "輸入社區名、關鍵字或生活防汛提問，快速找出相關社區故事與實戰經驗。",
+        "#map-search",
+      ],
+      [
+        "防災互動遊戲與趣味測驗",
+        "免登入直接體驗長興里 11 座水門防汛遊戲（可自調速度），還能做 30 秒趣味測驗找推薦社區。",
+        "#interactive-hub",
+      ],
+      [
+        "高齡大字、深色與四國語言",
+        "一鍵切換無障礙模式、高齡友善大字、深色模式、高對比，以及中、英、韓、日四國語言。",
+        "#reading-tools",
+      ],
+    ],
   },
   {
-    open: "Tour", title: "Site tour", skip: "Skip", next: "Next", back: "Back", done: "Start exploring",
-    step: (n, total) => `Step ${n} of ${total}`,
+    open: "Tour",
+    openLabel: "Open 5-step interactive site tour",
+    title: "Taoyuan Flood Neighbors tour",
+    close: "Close tour",
+    skip: "Skip",
+    back: "Back",
+    next: "Next",
+    done: "Done",
+    stepLabel: (n, total) => `Step ${n} of ${total}`,
     steps: [
-      ["Welcome to the Taoyuan flood resilience map", "Stories from 41 flood-resilient communities live here. Use the top-right switch to flip the home page between sunny and stormy.", ".masthead"],
-      ["Each pin is a community", "Select a pin to read that community's story. Colors show the flood-prevention theme. On a phone, swipe the map sideways.", "#map-scroll"],
-      ["Search to find a community", "Type a community, district or theme, or press “Find my community” to filter by district and river basin.", ".search-tools"],
-      ["Not sure where to start?", "Take the 30-second quiz to see which kind of flood guardian you are and get stories to read first.", "#persona"],
-      ["Make it easier to read", "If text is small, contrast is low or you prefer another language, switch here: accessibility mode, senior-friendly view, dark mode, high contrast, and Chinese, English, Korean or Japanese.", ".site-header .header-inner"]
-    ]
+      [
+        "01 Find My Community",
+        "Pick your district and neighborhood to jump straight to local flood-preparedness info and stories.",
+        "#my-community-finder",
+      ],
+      [
+        "Taoyuan Flood-Resilient Island",
+        "Tap community pins across the island to explore all 41 communities, or filter by district, watershed, and 6 major rivers.",
+        "#map-section",
+      ],
+      [
+        "AI Smart Story Search",
+        "Type a neighborhood name, keyword, or everyday flood question to find matching community stories fast.",
+        "#map-search",
+      ],
+      [
+        "Interactive Games & Fun Quiz",
+        "Play the Changxing 11-water-gate game with adjustable speed, or take the 30-second quiz to discover stories tailored to you.",
+        "#interactive-hub",
+      ],
+      [
+        "Large Text, Dark Mode & 4 Languages",
+        "Switch accessibility mode, senior-friendly large text, dark mode, high contrast, and ZH/EN/KO/JA anytime.",
+        "#reading-tools",
+      ],
+    ],
   },
   {
-    open: "둘러보기", title: "사이트 안내", skip: "건너뛰기", next: "다음", back: "이전", done: "탐색 시작",
-    step: (n, total) => `${total}단계 중 ${n}단계`,
+    open: "둘러보기",
+    openLabel: "5단계 사이트 안내 열기",
+    title: "타오위안 이웃 방재 사이트 안내",
+    close: "안내 닫기",
+    skip: "건너뛰기",
+    back: "이전",
+    next: "다음",
+    done: "완료",
+    stepLabel: (n, total) => `${total}단계 중 ${n}단계`,
     steps: [
-      ["타오위안 방재 마을 지도에 오신 것을 환영합니다", "수해 자율방재 마을 41곳의 이야기가 있습니다. 오른쪽 위 스위치로 홈 화면을 맑음과 폭우로 바꿔 보세요.", ".masthead"],
-      ["핀 하나가 마을 하나", "핀을 선택하면 그 마을의 방재 이야기를 읽을 수 있습니다. 색은 방재 주제를 뜻합니다. 휴대폰에서는 지도를 좌우로 밀어 보세요.", "#map-scroll"],
-      ["검색으로 마을 찾기", "마을, 행정구, 주제를 입력하거나 ‘우리 지역 찾기’로 행정구와 유역별로 걸러 보세요.", ".search-tools"],
-      ["어디서 시작할지 모르겠다면?", "30초 테스트로 나는 어떤 방재 지킴이인지 알아보고 먼저 읽을 마을을 추천받으세요.", "#persona"],
-      ["더 읽기 쉽게", "글씨가 작거나 대비가 부족하거나 다른 언어가 필요하면 여기서 바꿀 수 있습니다: 접근성 모드, 큰 글씨 간편 보기, 다크 모드, 고대비, 중·영·한·일 4개 언어.", ".site-header .header-inner"]
-    ]
+      [
+        "01 내 마을 찾기",
+        "행정구와 마을을 선택해 우리 동네의 수해 대비 정보와 현장 이야기로 바로 이동해 보세요.",
+        "#my-community-finder",
+      ],
+      [
+        "타오위안 자율방재섬",
+        "지도의 마을 핀을 눌러 41개 자율방재 마을을 살펴보고, 행정구·수계와 6대 하천별로 전환해 보세요.",
+        "#map-section",
+      ],
+      [
+        "AI 스마트 마을 이야기 검색",
+        "마을 이름이나 키워드, 생활 속 방재 질문을 입력해 관련 마을 이야기와 경험을 빠르게 찾아보세요.",
+        "#map-search",
+      ],
+      [
+        "방재 인터랙티브 게임과 재미있는 테스트",
+        "속도 조절이 가능한 창싱리 11개 수문 게임을 바로 체험하고, 30초 테스트로 나에게 맞는 마을을 찾아보세요.",
+        "#interactive-hub",
+      ],
+      [
+        "큰 글씨, 다크 모드, 4개 언어",
+        "접근성 모드, 큰 글씨 보기, 다크 모드, 고대비와 중·영·한·일 4개 언어를 원클릭으로 전환할 수 있습니다.",
+        "#reading-tools",
+      ],
+    ],
   },
   {
-    open: "ガイド", title: "サイトの案内", skip: "スキップ", next: "次へ", back: "戻る", done: "はじめる",
-    step: (n, total) => `${total}ステップ中 ${n}`,
+    open: "ガイド",
+    openLabel: "5ステップのサイト案内を開く",
+    title: "桃園みず隣距離サイト案内",
+    close: "案内を閉じる",
+    skip: "スキップ",
+    back: "戻る",
+    next: "次へ",
+    done: "完了",
+    stepLabel: (n, total) => `${total}ステップ中 ${n}`,
     steps: [
-      ["桃園防災マップへようこそ", "水害に備える自主防災の地区41か所の物語があります。右上のスイッチでホームを晴れと豪雨に切り替えられます。", ".masthead"],
-      ["ピンが一つの地区です", "ピンを選ぶとその地区の防災の物語が読めます。色は防災のテーマです。スマートフォンでは地図を横にスワイプできます。", "#map-scroll"],
-      ["検索で地区を探す", "地区名、行政区、テーマを入力するか、「地域を探す」で行政区や流域から絞り込めます。", ".search-tools"],
-      ["どこから読めばいい？", "30秒クイズで防災の守り手タイプを知り、おすすめの地区から読み始めましょう。", "#persona"],
-      ["読みやすくする", "文字が小さい、コントラストが足りない、別の言語がいいときはここで切り替えます：アクセシビリティモード、見やすい大きな表示、ダークモード、ハイコントラスト、中・英・韓・日の4言語。", ".site-header .header-inner"]
-    ]
-  }
+      [
+        "01 わたしの地区を探す",
+        "行政区と地区を選ぶだけで、お住まいの地域の防災情報やストーリーへすぐアクセスできます。",
+        "#my-community-finder",
+      ],
+      [
+        "桃園自主防災島",
+        "島マップのピンをタップして41地区を巡り、行政区や水系・六大河川ごとに切り替えて探索できます。",
+        "#map-section",
+      ],
+      [
+        "AI スマート地区ストーリー検索",
+        "地区名やキーワード、暮らしの防災に関する質問を入力して、関連ストーリーをすぐに見つけられます。",
+        "#map-search",
+      ],
+      [
+        "防災ミニゲームと楽しいクイズ",
+        "速度調整ができる長興里の11水門ゲームをそのまま体験でき、30秒クイズでおすすめの地区も見つかります。",
+        "#interactive-hub",
+      ],
+      [
+        "見やすい大文字・ダークモード・4言語",
+        "アクセシビリティ、大きな文字、ダークモード、ハイコントラスト、そして中・英・韓・日の4言語をワンクリックで切り替えられます。",
+        "#reading-tools",
+      ],
+    ],
+  },
 ];
 
 (function initTour() {
@@ -59,75 +168,166 @@ const tourCopy = [
 
   const launch = document.createElement("button");
   launch.type = "button";
+  launch.id = "tour-launch";
   launch.className = "tour-launch";
   document.body.append(launch);
 
-  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches || root.dataset.access === "true";
+  const getCopy = () => tourCopy[(typeof t !== "undefined" && t && t.index) || 0] || tourCopy[0];
+  const reduceMotion = () =>
+    (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
+    || root.dataset.access === "true";
   const remember = () => { try { localStorage.setItem(storeKey, "done"); } catch {} };
   const seen = () => { try { return localStorage.getItem(storeKey) === "done"; } catch { return true; } };
+
+  function syncLaunch() {
+    const copy = getCopy();
+    launch.textContent = copy.open;
+    launch.setAttribute("aria-label", copy.openLabel);
+    launch.hidden = root.dataset.view === "detail" || Boolean(panel);
+  }
 
   function clearTarget() {
     if (target) target.classList.remove("tour-target");
     target = null;
   }
+
+  function resolveTarget(selector) {
+    const el = document.querySelector(selector);
+    if (!el || el.hidden) return null;
+    if (selector === "#reading-tools" && typeof getComputedStyle === "function") {
+      try {
+        const style = getComputedStyle(el);
+        if (style && style.display === "none") {
+          return document.getElementById("display-menu-toggle")
+            || document.querySelector(".site-header .header-inner");
+        }
+      } catch {}
+    }
+    return el;
+  }
+
+  function handleDocKeydown(event) {
+    if (event.key === "Escape" && panel) {
+      event.preventDefault();
+      close(true);
+    }
+  }
+
   function close(markSeen = true) {
     clearTarget();
-    if (panel) panel.remove();
-    panel = null;
+    if (panel) {
+      panel.remove();
+      panel = null;
+    }
+    document.removeEventListener("keydown", handleDocKeydown);
     if (markSeen) remember();
-    if (opener && document.contains(opener)) opener.focus();
+    syncLaunch();
+    if (opener && document.contains(opener)) {
+      opener.focus({ preventScroll: true });
+    }
     opener = null;
   }
-  function show() {
-    const copy = tourCopy[t.index];
+
+  function show(focusAndScroll = true) {
+    const copy = getCopy();
     const total = copy.steps.length;
-    const [heading, text, selector] = copy.steps[index];
+    if (index < 0) index = 0;
+    if (index >= total) index = total - 1;
+    const [heading, body, selector] = copy.steps[index];
+
     clearTarget();
-    target = document.querySelector(selector);
-    if (target && !target.hidden) {
+    target = resolveTarget(selector);
+    if (target) {
       target.classList.add("tour-target");
-      target.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
+      if (focusAndScroll && typeof target.scrollIntoView === "function") {
+        target.scrollIntoView({
+          block: selector === "#reading-tools" ? "nearest" : "start",
+          behavior: reduceMotion() ? "auto" : "smooth",
+        });
+      }
     }
+
     if (!panel) {
-      panel = document.createElement("div");
+      panel = document.createElement("aside");
+      panel.id = "tour-panel";
       panel.className = "tour-panel";
       panel.setAttribute("role", "dialog");
       panel.setAttribute("aria-labelledby", "tour-heading");
-      panel.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
       panel.addEventListener("click", event => {
+        const dot = event.target.closest("[data-tour-step]");
+        if (dot) {
+          index = Number(dot.dataset.tourStep);
+          show(true);
+          return;
+        }
         const action = event.target.closest("[data-tour]")?.dataset.tour;
-        if (action === "skip" || action === "done") close();
-        if (action === "next") { index += 1; show(); }
-        if (action === "back") { index -= 1; show(); }
+        if (action === "skip" || action === "done" || action === "close") close(true);
+        if (action === "next" && index + 1 < getCopy().steps.length) {
+          index += 1;
+          show(true);
+        }
+        if (action === "back" && index > 0) {
+          index -= 1;
+          show(true);
+        }
       });
       document.body.append(panel);
+      document.addEventListener("keydown", handleDocKeydown);
     }
+
+    const dots = copy.steps.map((_, i) =>
+      `<button type="button" class="tour-dot" data-tour-step="${i}" ${i === index ? 'aria-current="step"' : ""} aria-label="${copy.stepLabel(i + 1, total)}"></button>`
+    ).join("");
+
     panel.setAttribute("aria-label", copy.title);
-    panel.innerHTML = `<p class="tour-step">${copy.step(index + 1, total)}</p>
+    panel.innerHTML = `<div class="tour-top">
+        <span class="tour-step" aria-hidden="true">${index + 1} / ${total}</span>
+        <span class="sr-only">${copy.stepLabel(index + 1, total)}</span>
+        <div class="tour-dots" role="group" aria-label="${copy.stepLabel(index + 1, total)}">${dots}</div>
+        <button type="button" class="tour-close" data-tour="close" aria-label="${copy.close}">×</button>
+      </div>
       <h2 id="tour-heading" tabindex="-1">${heading}</h2>
-      <p>${text}</p>
+      <p class="tour-body">${body}</p>
       <div class="tour-actions">
-        <button type="button" data-tour="skip" class="tour-skip">${copy.skip}</button>
+        <button type="button" class="tour-skip" data-tour="skip">${copy.skip}</button>
         <span class="tour-nav">
-          ${index > 0 ? `<button type="button" data-tour="back">${copy.back}</button>` : ""}
-          ${index + 1 < total ? `<button type="button" class="primary" data-tour="next">${copy.next}</button>` : `<button type="button" class="primary" data-tour="done">${copy.done}</button>`}
+          ${index > 0 ? `<button type="button" class="tour-back" data-tour="back">${copy.back}</button>` : ""}
+          ${index + 1 < total
+            ? `<button type="button" class="tour-next primary" data-tour="next">${copy.next}</button>`
+            : `<button type="button" class="tour-next primary" data-tour="done">${copy.done}</button>`}
         </span>
       </div>`;
-    panel.querySelector("#tour-heading").focus({ preventScroll: true });
+
+    syncLaunch();
+    if (focusAndScroll) {
+      panel.querySelector("#tour-heading")?.focus({ preventScroll: true });
+    }
   }
-  function start() {
+
+  function start(trigger) {
     if (panel) return;
-    opener = document.activeElement;
+    opener = trigger || document.activeElement;
     index = 0;
-    show();
+    show(true);
   }
-  launch.addEventListener("click", start);
+
+  launch.addEventListener("click", () => start(launch));
+
   document.addEventListener("map-rendered", () => {
-    launch.textContent = tourCopy[t.index].open;
-    launch.hidden = root.dataset.view === "detail";
-    if (panel) show();
+    if (root.dataset.view === "detail" && panel) {
+      close(false);
+      return;
+    }
+    syncLaunch();
+    if (panel) show(false);
   });
-  launch.textContent = tourCopy[t.index].open;
-  launch.hidden = root.dataset.view === "detail";
-  if (!seen() && !location.hash.includes("story=")) setTimeout(start, 900);
+
+  syncLaunch();
+  if (!seen() && !location.hash.includes("story=") && root.dataset.view !== "detail") {
+    setTimeout(() => {
+      if (!panel && !seen() && !location.hash.includes("story=") && root.dataset.view !== "detail") {
+        start(launch);
+      }
+    }, 900);
+  }
 })();

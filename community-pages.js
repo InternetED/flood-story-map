@@ -13,22 +13,22 @@ const communityTypeNames = {
 };
 const communityPageLabels = [
   { profile: "社區基本資料", features: "特色成果", people: "社區人物", chief: "里長", district: "行政區", type: "社區型態", basin: "流域與水系", founded: "防災社區成立",
-    population: "人口與戶數", volunteers: "志工總人數", pending: "資料待補", year: (y, roc) => `${y} 年（民國 ${roc} 年）`, count: (p, h) => `${p} 人／${h} 戶` },
+    population: "人口與戶數", volunteers: "志工總人數", pending: "社區調查更新中（資料待補）", year: (y, roc) => `${y} 年（民國 ${roc} 年）`, count: (p, h) => `${p} 人／${h} 戶` },
   { profile: "Community profile", features: "Highlights", people: "People of the community", chief: "Village chief", district: "District", type: "Community type", basin: "Basin and waterways", founded: "Disaster-prevention community founded",
-    population: "Population and households", volunteers: "Total volunteers", pending: "To be added", year: (y, roc) => `${y} (ROC year ${roc})`, count: (p, h) => `${p} people / ${h} households` },
+    population: "Population and households", volunteers: "Total volunteers", pending: "Community survey in progress (to be added)", year: (y, roc) => `${y} (ROC year ${roc})`, count: (p, h) => `${p} people / ${h} households` },
   { profile: "마을 기본 정보", features: "주요 성과", people: "마을 사람들", chief: "이장", district: "행정구", type: "마을 유형", basin: "유역·수계", founded: "자율방재 마을 설립",
-    population: "인구·가구 수", volunteers: "전체 자원봉사자 수", pending: "추후 보완", year: (y, roc) => `${y}년(민국 ${roc}년)`, count: (p, h) => `${p}명 / ${h}가구` },
+    population: "인구·가구 수", volunteers: "전체 자원봉사자 수", pending: "마을 조사 업데이트 중 (추후 보완)", year: (y, roc) => `${y}년(민국 ${roc}년)`, count: (p, h) => `${p}명 / ${h}가구` },
   { profile: "地区の基本情報", features: "主な成果", people: "地区の人びと", chief: "里長", district: "行政区", type: "地区のタイプ", basin: "流域・水系", founded: "自主防災地区の設立",
-    population: "人口・世帯数", volunteers: "ボランティアの総数", pending: "追記予定", year: (y, roc) => `${y}年（民国${roc}年）`, count: (p, h) => `${p}人／${h}世帯` },
+    population: "人口・世帯数", volunteers: "ボランティアの総数", pending: "地域調査を更新中（追記予定）", year: (y, roc) => `${y}年（民国${roc}年）`, count: (p, h) => `${p}人／${h}世帯` },
 ];
 // Community type of the original map stories (CSV 型態); the newer pages carry their own in community-pages-data.js.
 const legacyCommunityTypes = { 7: "都會型", 14: "住宅與工業區混合型", 17: "郊區型", 18: "郊區型", 20: "郊區型", 21: "郊區型", 24: "郊區型",
   25: "郊區型", 26: "郊區型", 37: "農業與工業區型", 38: "農業與工業區型", 40: "農業與工業區型" };
 const communityPageNote = [
-  "依「115水患自主防災」正文與雲端對照腳本整理。分類為暫定，內容待社區審閱。",
-  "Adapted from the 2026 community book draft and the checked bilingual scripts. The category is provisional and the text awaits community review.",
-  "‘115 자율 수해방재’ 도서 원고와 대조 완료 대본을 바탕으로 정리했습니다. 분류는 임시이며 내용은 마을의 검토를 기다리고 있습니다.",
-  "「115 水害自主防災」の書籍原稿と照合済みの対訳台本をもとに編集しました。分類は仮のもので、内容は地域の確認待ちです。",
+  "整理自桃園水患自主防災社區成果紀錄，並持續與在地志工夥伴一同校訂更新。",
+  "Compiled from Taoyuan's community flood-preparedness records and updated alongside local community partners.",
+  "타오위안 수해 자율방재 마을 성과 기록을 바탕으로 정리했으며 지역 자원봉사자들과 함께 계속 업데이트하고 있습니다.",
+  "桃園市の水害自主防災地区の活動記録をもとに整理し、地域の皆さまとともに随時更新しています。",
 ];
 const communityPageByStory = new Map();
 
@@ -43,10 +43,10 @@ for (const page of communityPages) {
 const profileOnlyBadge = ["網站建置中", "Website Under Construction", "웹사이트 구축 중", "ウェブサイト構築中"];
 
 const profileOnlyNote = [
-  "社區網站建置中，目前先行公開基本資料與既有相片，完整故事與特色持續整理中。",
-  "This community website is under construction. Basic profile information and available photos are shown while the full story and highlights are being compiled.",
-  "이 마을의 웹사이트는 구축 중입니다. 기본 정보와 확보된 사진을 먼저 공개하며 이야기와 특징은 계속 정리 중입니다.",
-  "この地区のウェブサイトは現在構築中です。基本情報と公開可能な写真を先行掲載しており、物語と特色は順次整備しています。",
+  "網站建置中 · 先帶你搶先看社區基本介紹、防汛照片與在地特色，更多精彩故事陸續上架中。",
+  "Website Under Construction · Enjoy an early look at this community’s profile, flood-readiness photos, and local highlights while more stories are on the way.",
+  "웹사이트 구축 중 · 먼저 마을 기본 소개와 방재 사진, 지역 특징을 만나 보세요. 더 많은 이야기가 차례로 올라올 예정입니다.",
+  "ウェブサイト構築中 · 地区の基本紹介や防災写真、地域の特色を先行公開しています。さらなる物語も順次お届けします。",
 ];
 function communityTypeFor(storyId, index) {
   if (storyId === 13) return communityTypeNames["農業與工業區型"][index];

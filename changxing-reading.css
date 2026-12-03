@@ -45,7 +45,49 @@
   height: 18px;
   accent-color: #0f5e7a;
 }
-.gg-hud .gg-slow-pill {
+.gg-speed-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  width: 100%;
+  margin-top: 2px;
+}
+.gg-speed-label {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--muted, #47606b);
+}
+.gg-speed-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gg-speed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--line, #b7ccd4);
+  border-radius: 999px;
+  background: var(--card, #f4f8fa);
+  color: var(--ink, #14303c);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gg-speed-btn:hover {
+  border-color: var(--sea, #0f5e7a);
+}
+.gg-speed-btn[aria-checked="true"] {
+  background: var(--sea, #0f5e7a);
+  border-color: var(--sea, #0f5e7a);
+  color: #fff;
+}
+.gg-hud .gg-slow-pill,
+.gg-hud .gg-speed-pill {
   background: #8a5d0c;
   color: #fff;
 }
@@ -53,10 +95,10 @@ html[data-easy="true"] :is(.cl, .cl-dlg, .gg) {
   font-size: 1.25rem;
   line-height: 1.6;
 }
-html[data-easy="true"] :is(.cl-lede, .cl-more, .cl-person b, .cl-person small, .cl-stats span, .cl-dlg h2 small, .cl-kicker, .gg-msg, .gg-pick-l, .gg-pick-hint, .gg-overlay p, .gg-sub, .gg-p, .gg-p small, .gg-slow-toggle) {
+html[data-easy="true"] :is(.cl-lede, .cl-more, .cl-person b, .cl-person small, .cl-stats span, .cl-dlg h2 small, .cl-kicker, .gg-msg, .gg-pick-l, .gg-pick-hint, .gg-overlay p, .gg-sub, .gg-p, .gg-p small, .gg-slow-toggle, .gg-speed-label, .gg-speed-btn) {
   font-size: 1em;
 }
-html[data-easy="true"] :is(.cl-reading button, .cl-reading a, .cl-btn, .cl-x, .gate-leave, .gg-btn, .gg-main, .gg-pick-btns button, .gg-gate, .gg-slow-toggle) {
+html[data-easy="true"] :is(.cl-reading button, .cl-reading a, .cl-btn, .cl-x, .gate-leave, .gg-btn, .gg-main, .gg-pick-btns button, .gg-gate, .gg-slow-toggle, .gg-speed-btn) {
   min-height: 48px;
   min-width: 48px;
 }
@@ -131,7 +173,8 @@ html[data-dark="true"] .gg-hud span {
   border: 1px solid #4c7788;
 }
 html[data-dark="true"] .gg-hud b { color: #ffd166; }
-html[data-dark="true"] .gg-hud .gg-slow-pill {
+html[data-dark="true"] .gg-hud .gg-slow-pill,
+html[data-dark="true"] .gg-hud .gg-speed-pill {
   background: #6f4908;
   color: #fff6db;
   border-color: #f2b84b;
@@ -185,6 +228,19 @@ html[data-dark="true"] .gg-slow-toggle {
   background: #1b3542;
   color: #eef6f8;
   border-color: #4c7788;
+}
+html[data-dark="true"] .gg-speed-label {
+  color: #cde4ec;
+}
+html[data-dark="true"] .gg-speed-btn {
+  background: #1b3542;
+  color: #eef6f8;
+  border-color: #4c7788;
+}
+html[data-dark="true"] .gg-speed-btn[aria-checked="true"] {
+  background: #f2b84b;
+  border-color: #f2b84b;
+  color: #10212a;
 }
 
 .gate-screen[open] {
@@ -280,7 +336,11 @@ html[data-contrast="true"]:not([data-dark="true"]) body { background: #fff; colo
 html[data-contrast="true"] .gg-map { filter: contrast(1.35); }
 html[data-contrast="true"] .gg-hud span { background: #000; color: #fff; border: 2px solid #fff; }
 html[data-contrast="true"] :is(button, a):focus-visible { outline: 4px solid #ff8c00; outline-offset: 3px; }
-html[data-contrast="true"]:not([data-dark="true"]) :is(.gg-msg, .gg-kicker) { color: #000; }
+html[data-contrast="true"]:not([data-dark="true"]) :is(.gg-msg, .gg-kicker, .gg-speed-label) { color: #000; }
+html[data-contrast="true"]:not([data-dark="true"]) .gg-speed-btn { background: #fff; color: #000; border: 2px solid #000; }
+html[data-contrast="true"]:not([data-dark="true"]) .gg-speed-btn[aria-checked="true"] { background: #000; color: #fff; border-color: #000; }
 html[data-contrast="true"][data-dark="true"] :is(body, .c-site, .gg, .gate-screen:modal) { background: #000; color: #fff; }
-html[data-contrast="true"][data-dark="true"] :is(.gg-msg, .gg-kicker, .gg-p, .gg-p small) { color: #fff; }
+html[data-contrast="true"][data-dark="true"] :is(.gg-msg, .gg-kicker, .gg-p, .gg-p small, .gg-speed-label) { color: #fff; }
 html[data-contrast="true"][data-dark="true"] .gg-p { background: #111; border: 2px solid #fff; }
+html[data-contrast="true"][data-dark="true"] .gg-speed-btn { background: #000; color: #fff; border: 2px solid #fff; }
+html[data-contrast="true"][data-dark="true"] .gg-speed-btn[aria-checked="true"] { background: #fff; color: #000; border-color: #fff; }

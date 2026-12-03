@@ -61,13 +61,13 @@ const communityPages = [
   },
   "title": {
    "zh": "一處水門，串起一張守護名單",
-   "en": "One Floodgate Connects a Whole Network of Care",
+   "en": "One Water Gate Connects a Whole Network of Care",
    "ko": "수문 하나에서 시작된 돌봄 연락망",
    "ja": "一つの水門が、見守りの名簿をつなぐ"
   },
   "lead": {
    "zh": "在桃園區春日愛鄉展望協會，豪雨前需掌握水門狀況，也要確認行動不便者的避難需求。然而，居民沒有只把這段經歷留在記憶裡。受訓人員操作水門，志工依QR Code資訊訪視保全戶，必要時連結醫療安置。春日愛鄉把科技管理與人情關懷放在同一條防災線上。",
-   "en": "In Chunri Community and Hometown Development Association, Taoyuan District, before downpours, teams must assess floodgates and the evacuation needs of residents with limited mobility. Rather than leave the experience in the past, residents took action. Trained staff operate gates; volunteers use QR-code records for welfare visits and coordinate medical placement if needed. Technology and personal care form one integrated preparedness network.",
+   "en": "In Chunri Community and Hometown Development Association, Taoyuan District, before downpours, teams must assess water gates and the evacuation needs of residents with limited mobility. Rather than leave the experience in the past, residents took action. Trained staff operate gates; volunteers use QR-code records for welfare visits and coordinate medical placement if needed. Technology and personal care form one integrated preparedness network.",
    "ko": "타오위안구 춘르 향토사랑전망협회에서는 폭우 전에 수문 상태를 확인하는 동시에 거동이 불편한 주민의 대피 필요도 파악해야 한다. 하지만 주민들은 이 경험을 기억으로만 남겨 두지 않았다. 교육받은 담당자가 수문을 조작하고 자원봉사자들이 QR코드 정보를 활용해 보호 대상 가구를 방문하며 필요하면 의료기관과 연계한다. 춘르 향토사랑전망협회는 기술 관리와 따뜻한 돌봄을 하나의 방재 체계로 연결했다.",
    "ja": "桃園区の桃園市春日愛郷展望協会では、大雨の前に水門の状況を把握し、行動が不自由な人の避難の必要も確認しなければならない。しかし住民は、この経験を記憶にとどめただけではなかった。研修を受けた担当者が水門を操作し、ボランティアがQRコードの情報で要配慮世帯を訪問し、必要なら医療機関と連携して受け入れ先につなぐ。春日愛郷は、技術による管理と人の情けを一つの防災ラインに載せた。"
   },
@@ -79,7 +79,7 @@ const communityPages = [
    ],
    "en": [
     "During Typhoon Nari in 2001, the Nankan River surged into Chunri; the flood receded and returned, flooding the area three times in all. Volunteer Yang Meiyu's iron door was warped by the water pressure, basement cars were submerged and Kuaiji Elementary School closed because of flooding. With no preparedness organization, warning system or clear division of labor, residents could only knock on doors one by one.",
-    "After the Nankan River was improved and widened, former village chief You Yongcheng says there has been almost no flooding. The community still operates the Nankan Canal floodgate by hand: after a heavy-rain advisory is issued, alert team leader Liao Guokun's team patrols the water level and, following the SOP, closes the intake gate and fully opens the sluice gates to prevent backflow. The irrigation authority has authorized volunteers to operate the gate, and railings have been added.",
+    "After the Nankan River was improved and widened, former village chief You Yongcheng says there has been almost no flooding. The community still operates the Nankan Canal water gate by hand: after a heavy-rain advisory is issued, alert team leader Liao Guokun's team patrols the water level and, following the SOP, closes the intake gate and fully opens the sluice gates to prevent backflow. The irrigation authority has authorized volunteers to operate the gate, and railings have been added.",
     "Using the QR Code list, volunteer Yang Meiyu and the evacuation team check on vulnerable households door to door, and she once accompanied an anxious elderly woman to Min-Sheng General Hospital. The hospital, a long-term care facility and many businesses support the effort, and upstream and downstream communities work together. Liao Guokun says: “Now it is starting to run smoothly.”"
    ],
    "ko": [
@@ -100,7 +100,7 @@ const communityPages = [
     "醫院協力安置"
    ],
    "en": [
-    "Operate the canal floodgate",
+    "Operate the canal water gate",
     "QR Code care visits",
     "Hospital-backed shelter"
    ],
@@ -123,7 +123,7 @@ const communityPages = [
     "水土社區上下游聯合防災"
    ],
    "en": [
-    "Professionally authorized floodgate operation and management",
+    "Professionally authorized water gate operation and management",
     "QR Code management of vulnerable households",
     "Hospital partnership for sheltering vulnerable residents",
     "Upstream–downstream joint disaster preparedness among neighboring communities"
@@ -966,19 +966,19 @@ const communityPages = [
   "theme": "patrol",
   "name": {
    "zh": "永福愛鄉土成長發展協會",
-   "en": "Yongfu Community and Local Heritage Development Association",
+   "en": "Yongfu Association for Hometown Growth and Development",
    "ko": "융푸 향토사랑 성장발전협회",
    "ja": "永福愛郷土成長発展協会"
   },
   "title": {
    "zh": "連圓木桌都漂走了，誰來守住社區？",
-   "en": "Even a Heavy Wooden Table Was Swept Away",
+   "en": "Heavy Tables Swept Away. Who Will Guard the Community?",
    "ko": "통나무 탁자까지 떠내려갔다, 누가 마을을 지킬까?",
    "ja": "丸太のテーブルまで流された、誰が地域を守るのか？"
   },
   "lead": {
    "zh": "在中壢區永福愛鄉土成長發展協會，豪雨洪流曾沖走圓木桌，甚至把施工怪手沖往下游。然而，居民沒有只把這段經歷留在記憶裡。修車廠成為防災集合據點，志工即時通報，學生協助災後清淤。民間據點與年輕人投入，讓災後復原多了即時支援。",
-   "en": "In Yongfu Community and Local Heritage Development Association, Zhongli District, floodwaters once carried away a round wooden table and even swept construction machinery downstream. Rather than leave the experience in the past, residents took action. An auto repair shop serves as a volunteer assembly point; residents report emergencies and students help clear silt after floods. Local facilities and younger volunteers provide timely support for recovery.",
+   "en": "In Yongfu Association for Hometown Growth and Development, Zhongli District, floodwaters once carried away a round wooden table and even swept construction machinery downstream. Rather than leave the experience in the past, residents took action. An auto repair shop serves as a volunteer assembly point; residents report emergencies and students help clear silt after floods. Local facilities and younger volunteers provide timely support for recovery.",
    "ko": "중리구 융푸 향토사랑 성장발전협회에서는 폭우로 불어난 물이 통나무 탁자를 쓸어 가고 공사 현장의 굴착기까지 하류로 밀어낸 적이 있다. 하지만 주민들은 이 경험을 기억으로만 남겨 두지 않았다. 자동차 정비소를 방재 집결지로 활용하고 자원봉사자가 즉시 신고하며 학생들이 재해 후 퇴적물 정리를 돕는다. 민간 거점과 젊은이들의 참여가 재해 복구에 신속한 지원을 더한다.",
    "ja": "中壢区の桃園市永福愛郷土成長発展協会では、豪雨の濁流が丸太のテーブルを押し流し、工事用のショベルカーまで下流へ運んだことがある。しかし住民は、この経験を記憶にとどめただけではなかった。修理工場が防災の集合拠点となり、ボランティアが即時に通報し、学生が災害後の泥かきを手伝う。民間の拠点と若者の参加が、災害後の復旧に即時の支援を加えている。"
   },
@@ -991,7 +991,7 @@ const communityPages = [
    "en": [
     "In 2012, floodwater poured into Yongfu through the Xinjie Creek system and the Daniulan branch canal, reaching 120 cm and even floating a round wooden table weighing several hundred kilograms. The community had no flood preparedness organization then; after losing power and water, residents could only ask friends elsewhere for help. In 2018, a sudden afternoon storm sent the water near Yongfu Bridge surging, and a construction excavator was swept 500 meters away.",
     "Guide team leader Feng Yaolang provides the auto repair shop he has run for years free of charge as the assembly point. Whenever a typhoon or heavy-rain warning is issued, volunteers gather there first to plan patrol routes and assign tasks. The community also works with National Central University's Department of Earth Sciences: volunteers take students to lift heavy drain covers and learn to clear silt, passing preparedness experience on.",
-    "After the 2018 village chief election, chairman Qiu Rongzheng and core members founded the Yongfu Community and Local Heritage Development Association so that community flood preparedness would not be interrupted by elections. A resident on Lane 102 who used to only complain now inspects the drain outlet every day, after volunteers cleared his ditch twice and a retention tank was completed in 2021. The community's change comes from residents willing to do one step more."
+    "After the 2018 village chief election, chairman Qiu Rongzheng and core members founded the Yongfu Association for Hometown Growth and Development so that community flood preparedness would not be interrupted by elections. A resident on Lane 102 who used to only complain now inspects the drain outlet every day, after volunteers cleared his ditch twice and a retention tank was completed in 2021. The community's change comes from residents willing to do one step more."
    ],
    "ko": [
     "2012년 폭우 때 홍수가 신제천 수계와 다뉴란 지류를 따라 융푸 공동체로 밀려들어 침수 수위가 120cm에 달했고, 수백 kg이 나가는 통나무 탁자까지 거실에서 떠올랐다. 당시에는 자율 방재 조직이 없어 정전·단수 뒤 주민들은 타지 친구들에게 도움을 청할 수밖에 없었다. 2018년 오후 소나기 때는 융푸교 부근 수위가 급등해 공사 현장의 굴착기가 500m 밖으로 떠내려갔다.",
@@ -1260,7 +1260,7 @@ const communityPages = [
   },
   "lead": {
    "zh": "在八德區瑞發里，豪雨警報來時，警戒班需掌握埤塘、水門及水利渠道情形。然而，居民沒有只把這段經歷留在記憶裡。不同志工隊伍在LINE群組接力回報，清除水門前落葉並關懷弱勢住戶。十年來持續巡查，讓瑞發里的防災變成自然的社區習慣。",
-   "en": "In Ruifa Village, Bade District, when heavy-rain alerts arrive, the watch team must check the condition of ponds, floodgates, and irrigation channels. Residents have made this vigilance part of daily life. Volunteer teams relay updates through LINE groups, remove leaves from floodgate entrances, and check on vulnerable households. Ten years of continuous patrols have made flood preparedness a natural community habit.",
+   "en": "In Ruifa Village, Bade District, when heavy-rain alerts arrive, the watch team must check the condition of ponds, water gates, and irrigation channels. Residents have made this vigilance part of daily life. Volunteer teams relay updates through LINE groups, remove leaves from water gate entrances, and check on vulnerable households. Ten years of continuous patrols have made flood preparedness a natural community habit.",
    "ko": "바더구 루이파리에서는 폭우 경보가 발령되면 경계조가 저수지와 수문, 수로 상황을 파악해야 한다. 그러나 주민들은 이 경험을 기억으로만 남겨 두지 않았다. 여러 자원봉사팀이 LINE 단체 채팅방에서 교대로 상황을 보고하고 수문 앞 낙엽을 치우며 취약 가구를 살핀다. 10년간 꾸준히 순찰하면서 방재는 루이파리의 자연스러운 공동체 습관이 되었다.",
    "ja": "八徳区瑞発里では、豪雨警報が出ると、警戒班が溜め池、水門、用水路の状況を把握しなければなりません。しかし住民は、この経験を記憶にとどめるだけではありませんでした。さまざまなボランティアチームがLINEグループで順に状況を報告し、水門前の落ち葉を取り除き、要配慮世帯を気にかけます。10年続く巡回によって、瑞発里の防災は地域の自然な習慣になりました。"
   },
@@ -1272,7 +1272,7 @@ const communityPages = [
    ],
    "en": [
     "Ruifa Village has a Matsu Association Hall, a rare sight in Taoyuan. It once drew residents from Matsu, Kinmen, Hakka communities, and elsewhere, and was also the site of an air force wartime runway and military facilities. As the city grew, barracks and farmland became housing, parks, and a civic activity center, but the irrigation canals, ponds, and drainage systems running through the village still shape residents’ lives.",
-    "Ten years ago, Ruifa Village set up its community flood preparedness team with guidance from the city government and expert teams. Before a heavy-rain or typhoon warning, volunteers from the watch team, guide team, and other groups assemble first and follow the village chief to inspect ponds, floodgates, water-level stations, and large drainage ditches, checking water levels and clearing blockages. The roof of the civic activity center also carries rainfall and water-level monitors.",
+    "Ten years ago, Ruifa Village set up its community flood preparedness team with guidance from the city government and expert teams. Before a heavy-rain or typhoon warning, volunteers from the watch team, guide team, and other groups assemble first and follow the village chief to inspect ponds, water gates, water-level stations, and large drainage ditches, checking water levels and clearing blockages. The roof of the civic activity center also carries rainfall and water-level monitors.",
     "The village’s registered at-risk residents are mostly seniors living alone or people with limited mobility, and care station volunteers visit them regularly, with supplies from supermarkets, bakeries, a roast duck shop, other businesses, and temples. Village Chief Wang Guodong often sends a LINE message before dawn calling people to gather, and no one complains; he believes the ten years of preparedness rest on residents who step forward willingly."
    ],
    "ko": [
@@ -1293,7 +1293,7 @@ const communityPages = [
     "企業廟宇關懷弱勢"
    ],
    "en": [
-    "Patrol ponds and floodgates",
+    "Patrol ponds and water gates",
     "Volunteer teams by role",
     "Businesses and temples help"
    ],
@@ -1366,7 +1366,7 @@ const communityPages = [
    ],
    "en": [
     "Bailu Village covers about 360 hectares and is the largest village in Bade District, with farmland, ponds, and vegetable fields crossed by three waterways: Jiadong Creek, Dongmen Creek, and Changpo Creek. In the 2011 downpour, over 400 mm of rain fell in a short time, Jiadong Creek breached its banks, and more than half the village flooded, with knee-deep water even outside the village office.",
-    "Since the community flood preparedness team was formed, patrol members check the creeks, floodgates, and drains in their assigned areas during heavy rain and report water levels and ponding, so the village office knows the situation right away. Volunteers also clean the neighborhood every two weeks and empty containers holding standing water. Village Chief Huang Qingyu always reminds them: “Safety comes first.”",
+    "Since the community flood preparedness team was formed, patrol members check the creeks, water gates, and drains in their assigned areas during heavy rain and report water levels and ponding, so the village office knows the situation right away. Volunteers also clean the neighborhood every two weeks and empty containers holding standing water. Village Chief Huang Qingyu always reminds them: “Safety comes first.”",
     "Many volunteers were once flood victims and now share their experience with residents. The village has more than ten at-risk residents, mostly older people or those with limited mobility; volunteers keep in touch through shared meals, meal delivery, and the care station, and during storms they divide up visits and help with shelter. Residents who once lay awake at the sound of rain now patrol, report, and look after each other."
    ],
    "ko": [
@@ -1387,7 +1387,7 @@ const communityPages = [
     "關懷據點照顧長者"
    ],
    "en": [
-    "Patrol creeks and floodgates",
+    "Patrol creeks and water gates",
     "Biweekly cleanups",
     "Care station for seniors"
    ],
@@ -1663,7 +1663,7 @@ const communityPages = [
    ],
    "en": [
     "Puzhong Village lies around Chung Yuan Christian University. It was mostly farmland and irrigation ditches in earlier days; after urban growth the farmland disappeared but the waterways grew narrower, with upstream floodwater converging and downstream unable to drain in time, making it a well-known flood-prone area of Zhongli. Village Chief Xu Zhiwei proposed that the water authority plan a detention pond and convert a privately owned fish pond into an ecological pond that also holds floodwater.",
-    "The idea once dismissed as “a pipe dream” is now the Zhongyuan Ecological Pond Park, a detention pond holding 70,000 tons. When typhoons and heavy rain hit, Xu leads volunteers by motorbike upstream to inspect irrigation ditches, floodgates, and diversion points in other villages, and after typhoons they clear logs and rubbish. Care-shelter team leader Shen Chunfeng says: “If we don’t clear it, the water drains over to our side and everyone floods.”",
+    "The idea once dismissed as “a pipe dream” is now the Zhongyuan Ecological Pond Park, a detention pond holding 70,000 tons. When typhoons and heavy rain hit, Xu leads volunteers by motorbike upstream to inspect irrigation ditches, water gates, and diversion points in other villages, and after typhoons they clear logs and rubbish. Care-shelter team leader Shen Chunfeng says: “If we don’t clear it, the water drains over to our side and everyone floods.”",
     "In the early days the sluice gate on the Buding branch canal was operated by hand, and two volunteers in their sixties would ride fifteen minutes to check it; later the water bureau, on the village chief’s advice, completed remote control, water-level monitoring, and live video, so they no longer need to patrol in the rain. The chief also takes new volunteers along the whole watershed, the flood-preparedness classroom serves as a learning base, and teams from other counties and from Belize have come to observe."
    ],
    "ko": [
@@ -1685,7 +1685,7 @@ const communityPages = [
    ],
    "en": [
     "Cross-village ditch clearing",
-    "Remote floodgate monitoring",
+    "Remote water gate monitoring",
     "Walk volunteers along watershed"
    ],
    "ko": [

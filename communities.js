@@ -33,7 +33,8 @@ function communityShortName(row) {
 const readingLabels = {
   easy: ["高齡友善版", "Easy reading", "큰 글씨 간편 보기", "やさしい表示"],
   dark: ["深色模式", "Dark mode", "다크 모드", "ダークモード"],
-  more: ["展開故事全文", "Show full story", "이야기 전문 보기", "全文を表示"],
+  more: ["展開故事全文", "Show more", "이야기 전문 보기", "全文を表示"],
+  less: ["收合故事全文", "Show less", "접기", "閉じる"],
   contrast: ["高對比", "High contrast", "고대비", "ハイコントラスト"],
   access: ["無障礙模式", "Accessibility mode", "접근성 모드", "アクセシビリティモード"],
   read: ["朗讀故事", "Read story aloud", "이야기 듣기", "物語を読み上げる"],

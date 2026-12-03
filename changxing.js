@@ -9,12 +9,12 @@ stories[13] = [
       "水利署記錄了這群鄰居的分工。汛前，志工分組協助灌溉水門作業。需要撤離時，住在同一社區的志工協助居民前往里活動中心。關懷據點的志工在那裡接應，讓陪伴從家門一路延續到安置處。",
       "在 114 年度（2025 年）水患自主防災社區評鑑中，長興里獲得特優。"],
     ["住戶與鄰長組隊", "鄰里協助撤離", "關懷據點接手安置"]],
-  ["Changxing", "Eleven Floodgates—Not One Can Be Missed",
-    "In Changxing Village, Luzhu District, monitoring eleven floodgates makes inspections before and after heavy rain demanding. Rather than leave the experience in the past, residents took action. Teams divide gate inspections and cleaning; businesses provide machinery and younger family members join. Systematic floodgate management is supported by a new generation of volunteers.",
-    ["Nankan and Jiadong creeks meet near Housheng Xinjiyuan. After repeated flooding, residents and neighborhood leaders formed the core of a local response team. Changxing organized its community flood response program in 2018.",
-      "The Water Resources Agency describes how the work is shared. Before floods, volunteer teams help with irrigation gates. When people need to leave, volunteers who live nearby accompany them to the neighborhood activity center. Care station volunteers help them settle in.",
-      "Changxing received the highest distinction in the 2025 community flood preparedness assessment."],
-    ["Residents and neighborhood leaders team up", "Neighbors assist with evacuation", "Care volunteers welcome residents"]],
+  ["Changxing Village", "11 Water Gates—Not One Can Be Missed",
+    "In Changxing Village, Luzhu District, the community oversees 11 water gates, requiring heavy inspection work before and after heavy rain. Rather than leave the experience in the past, residents took action. Teams divide gate inspections and cleaning; businesses provide machinery and younger family members join. Systematic water gate management is supported by a new generation of volunteers.",
+    ["Nankan and Jiadong creeks meet near Housheng Xinjiyuan Community. After repeated flooding, residents and neighborhood leaders formed the core of a local response team. Changxing Village organized its community flood response program in 2018.",
+      "The Water Resources Agency describes how the work is shared. Before floods, volunteer teams help with irrigation gates. When people need to leave, volunteers who live nearby accompany them to the neighborhood activity center. Community care stations take in at-risk residents for shelter.",
+      "Changxing Village received the highest distinction in the 2025 community flood preparedness assessment."],
+    ["Residents and neighborhood leaders team up", "Neighbors assist with evacuation", "Community care stations take in at-risk residents for shelter."]],
   ["창싱리", "수문 11개, 하나도 놓칠 수 없다",
     "루주구 창싱리에서는 마을이 11개 수문을 관리해야 해 폭우 전후의 점검 부담이 크다. 하지만 주민들은 이 경험을 기억으로만 남겨 두지 않았다. 팀이 나뉘어 수문과 주변을 점검하고 기업이 장비를 지원하며 가족과 다음 세대도 점차 참여한다. 창싱리는 수문 관리를 체계화하고 이 역할을 이어 갈 사람도 키우고 있다.",
     ["난칸시와 자둥시는 허우성 신지위안 단지 인근에서 만납니다. 여러 차례 침수를 겪은 뒤 주민과 이웃 대표들이 방재 활동의 중심이 되었습니다. 창싱리는 2018년에 주민 자율 수해 방재 조직을 꾸렸습니다.",
@@ -30,15 +30,15 @@ stories[13] = [
 ];
 storyReferences[13] = [
   ["https://web.wra.gov.tw/wrafpc/News_Content_WrafpcStyle1.aspx?n=7834&s=41416",
-    ["水利署｜長興里（厚生新紀元社區）", "Water Resources Agency · Changxing", "수리서 · 창싱리", "水利署｜長興里（厚生新紀元地区）"]],
+    ["水利署｜長興里（厚生新紀元社區）", "Water Resources Agency · Changxing Village (Housheng Xinjiyuan Community)", "수리서 · 창싱리", "水利署｜長興里（厚生新紀元地区）"]],
   ["https://news.tycg.gov.tw/News_Content.aspx?n=5016&s=1722996&sms=7885",
     ["桃園市政府｜114 年度社區評鑑", "Taoyuan City · 2025 community assessment", "타오위안시 · 2025년도 마을 평가", "桃園市政府｜2025年度の地域評価"]],
 ];
 const changxingEditorial = [
-  "依水利署與桃園市政府資料整理。「關懷收容」為暫定分類，故事與分類待社區審閱。",
-  "Adapted from Water Resources Agency and Taoyuan City records. The story and provisional Care & shelter category await community review.",
-  "수리서와 타오위안시 자료를 바탕으로 작성했습니다. 이야기와 임시 분류인 ‘돌봄·대피소’는 마을의 검토를 기다리고 있습니다.",
-  "水利署と桃園市の資料をもとに編集しました。本文と仮分類の「見守り・避難支援」は地域の確認待ちです。",
+  "整理自水利署與桃園市政府公開防汛紀錄，並持續與長興里社區志工共同維護更新。",
+  "Compiled from Water Resources Agency and Taoyuan City public flood-preparedness records, maintained together with Changxing Village volunteers.",
+  "수리서와 타오위안시 공식 방재 기록을 바탕으로 정리했으며 창싱리 자원봉사자들과 함께 계속 업데이트하고 있습니다.",
+  "水利署と桃園市の公式防災記録をもとに整理し、長興里のボランティアの皆さまとともに更新しています。",
 ];
 
 const changxingGameText = [
@@ -47,24 +47,32 @@ const changxingGameText = [
     stage: (n, total, name) => `第 ${n}／${total} 關・${name}`, stages: { intro: "認識長興里", crew: "水門巡查", citizen: "居民行動", legacy: "接力傳承" },
     points: "得分", combo: n => `連續答對 ${n} 題，加 5 分！`, clear: (c, total) => `本關答對 ${c}／${total} 題`, perfect: "全對！", nextStage: "進入下一關", finish: "看總成績",
     total: (s, c, total) => `闖關完成！答對 ${c}／${total} 題，總分 ${s} 分。`, badges: "成就", unlocked: "已解鎖",
+    shareBtn: "分享闖關成績", shareCopied: "已複製闖關成績！歡迎分享給親友一起守護家園。", shareFallback: "請複製以下闖關成績：",
+    shareSummary: (s, c, total, badges, url) => `🌊 我在「桃水鄰距離 · 長興里防災闖關」答對 ${c}/${total} 題、拿下 ${s} 分！${badges ? `解鎖成就：${badges}。` : ""}一起來體驗：${url}`,
     badge: { intro: "認識社區：完成第一關", crew: "水門守護者：水門巡查全對", citizen: "社區好鄰居：居民行動全對", legacy: "接力傳承：完成第三關", perfect: "全勝守護者：八題全對" } },
   { start: "Changxing flood challenge", title: "Changxing flood challenge", close: "Back to story", next: "Next question", end: "See stage result", retry: "Play again", correct: "Correct.", wrong: "Here is the answer.",
     role: "Choose a role (no login or sign-up)", roles: { crew: ["Flood crew member", "Patrol gates, read water levels, report to the commander"], citizen: ["Resident", "Understand alerts and do small things that help"] },
     stage: (n, total, name) => `Stage ${n} of ${total} · ${name}`, stages: { intro: "Meet Changxing", crew: "Gate patrol", citizen: "Resident actions", legacy: "Passing it on" },
     points: "Score", combo: n => `${n} in a row: +5 points!`, clear: (c, total) => `${c} of ${total} correct in this stage`, perfect: "Perfect!", nextStage: "Next stage", finish: "See final score",
     total: (s, c, total) => `Challenge complete! ${c} of ${total} correct, ${s} points.`, badges: "Achievements", unlocked: "Unlocked",
+    shareBtn: "Copy quiz result", shareCopied: "Quiz result copied! Share it with friends and neighbors.", shareFallback: "Copy your result below:",
+    shareSummary: (s, c, total, badges, url) => `🌊 I scored ${s} points (${c}/${total} correct) in Taoyuan Flood-Ready Neighbors · Changxing Village Flood Challenge!${badges ? ` Unlocked: ${badges}.` : ""} Try it here: ${url}`,
     badge: { intro: "Know your community: finish stage 1", crew: "Gate Guardian: perfect gate patrol", citizen: "Good Neighbor: perfect resident actions", legacy: "Passing it on: finish stage 3", perfect: "Flawless Guardian: all eight correct" } },
   { start: "창싱리 방재 도전", title: "창싱리 방재 도전", close: "이야기로 돌아가기", next: "다음 문제", end: "단계 결과 보기", retry: "다시 하기", correct: "정답입니다.", wrong: "정답을 확인해 보세요.",
     role: "역할을 선택하세요 (로그인·가입 불필요)", roles: { crew: ["방재 대원", "수문 순찰, 수위 확인, 지휘관에게 보고"], citizen: ["일반 시민", "경보를 이해하고 평소 도울 수 있는 일 하기"] },
     stage: (n, total, name) => `${n}/${total}단계 · ${name}`, stages: { intro: "창싱리 알아보기", crew: "수문 순찰", citizen: "주민 행동", legacy: "다음 세대로" },
     points: "점수", combo: n => `${n}문제 연속 정답: +5점!`, clear: (c, total) => `이번 단계 ${total}문제 중 ${c}문제 정답`, perfect: "만점!", nextStage: "다음 단계", finish: "최종 점수 보기",
     total: (s, c, total) => `도전 완료! ${total}문제 중 ${c}문제 정답, 총 ${s}점.`, badges: "업적", unlocked: "달성",
+    shareBtn: "퀴즈 결과 공유", shareCopied: "퀴즈 결과가 복사되었어요! 이웃과 함께 나눠 보세요.", shareFallback: "아래 결과를 복사해 주세요:",
+    shareSummary: (s, c, total, badges, url) => `🌊 타오위안 이웃 방재 · 창싱리 방재 도전에서 ${total}문제 중 ${c}문제 정답, ${s}점을 받았어요!${badges ? ` 달성 업적: ${badges}.` : ""} 함께 도전해 보세요: ${url}`,
     badge: { intro: "마을 알기: 1단계 완료", crew: "수문 수호자: 수문 순찰 만점", citizen: "좋은 이웃: 주민 행동 만점", legacy: "다음 세대로: 3단계 완료", perfect: "완벽한 수호자: 8문제 모두 정답" } },
   { start: "長興里の防災チャレンジ", title: "長興里の防災チャレンジ", close: "物語に戻る", next: "次の問題", end: "ステージ結果を見る", retry: "もう一度遊ぶ", correct: "正解です。", wrong: "答えを確認しましょう。",
     role: "役割を選んでください（ログイン・登録不要）", roles: { crew: ["防災隊員", "水門を巡回し、水位を見て、指揮官へ報告"], citizen: ["一般市民", "警報を理解し、普段できることをする"] },
     stage: (n, total, name) => `ステージ ${n}／${total}・${name}`, stages: { intro: "長興里を知る", crew: "水門の巡回", citizen: "住民の行動", legacy: "次の世代へ" },
     points: "得点", combo: n => `${n}問連続正解：+5点！`, clear: (c, total) => `このステージ：${total}問中${c}問正解`, perfect: "全問正解！", nextStage: "次のステージへ", finish: "総合結果を見る",
     total: (s, c, total) => `クリア！${total}問中${c}問正解、合計${s}点。`, badges: "実績", unlocked: "解除済み",
+    shareBtn: "クイズ結果を共有", shareCopied: "クイズ結果をコピーしました！ご家族やご近所にもシェアしましょう。", shareFallback: "以下の結果をコピーしてください：",
+    shareSummary: (s, c, total, badges, url) => `🌊 桃水となり距離・長興里の防災チャレンジで${total}問中${c}問正解、合計${s}点でした！${badges ? `解除した実績：${badges}。` : ""}挑戦はこちら：${url}`,
     badge: { intro: "地域を知る：ステージ1完了", crew: "水門の守り手：水門の巡回で全問正解", citizen: "よき隣人：住民の行動で全問正解", legacy: "次の世代へ：ステージ3完了", perfect: "完全な守り手：8問すべて正解" } },
 ];
 const quizItem = (correct, ...versions) => ({ correct, versions });
@@ -72,7 +80,7 @@ const changxingStages = {
   intro: [
     quizItem(1,
       ["長興里鄰近哪個流域？", ["老街溪", "南崁溪", "新街溪"], "南崁溪和茄苳溪在厚生新紀元社區附近交會。"],
-      ["Which creek basin is Changxing in?", ["Laojie", "Nankan", "Xinjie"], "Nankan and Jiadong creeks meet near Housheng Xinjiyuan."],
+      ["Which creek basin is Changxing Village in?", ["Laojie", "Nankan", "Xinjie"], "Nankan and Jiadong creeks meet near Housheng Xinjiyuan Community."],
       ["창싱리는 어느 하천의 유역에 있나요?", ["라오제시", "난칸시", "신제시"], "난칸시와 자둥시가 허우성 신지위안 단지 근처에서 만납니다."],
       ["長興里はどの川の流域にありますか？", ["老街渓", "南崁渓", "新街渓"], "厚生新紀元地区の近くで南崁渓と茄苳渓が合流します。"]),
     quizItem(2,
@@ -82,14 +90,14 @@ const changxingStages = {
       ["地域の防災活動の中心になったのは誰ですか？", ["観光客", "他地域の学生", "住民と鄰長"], "ボランティアの多くは、自ら浸水を経験しました。"]),
     quizItem(0,
       ["居民到了活動中心，誰接手安置？", ["關懷據點志工", "水門施工人員", "河川測量人員"], "鄰居協助撤離後，關懷據點的志工在中心接應。"],
-      ["Who welcomes residents at the activity center?", ["Care station volunteers", "Gate construction crews", "River surveyors"], "Neighbors help residents evacuate and care volunteers receive them at the center."],
+      ["Who welcomes residents at the activity center?", ["Care station volunteers", "Gate construction crews", "River surveyors"], "Neighbors help residents evacuate, and community care stations take in at-risk residents for shelter."],
       ["활동센터에 도착한 주민은 누가 맞이하나요?", ["돌봄 거점 자원봉사자", "수문 공사 인력", "하천 측량 인력"], "이웃이 대피를 돕고 돌봄 거점 자원봉사자가 센터에서 주민을 맞이합니다."],
       ["活動センターに着いた住民を迎えるのは誰ですか？", ["ケア拠点のボランティア", "水門工事の作業員", "河川の測量員"], "近所の人が避難を手伝い、ケア拠点のボランティアがセンターで受け入れます。"]),
   ],
   crew: [
     quizItem(0,
       ["平時，長興里的水門主要配合什麼？", ["農田排水", "水力發電", "觀光遊船"], "水門平時配合農田排水，豪雨時必須依水位即時開關。"],
-      ["In normal times, what do Changxing's floodgates mainly serve?", ["Farmland drainage", "Hydropower", "Tourist boats"], "In normal times the gates serve farmland drainage; in heavy rain they must be opened or closed as water levels change."],
+      ["In normal times, what do Changxing Village's water gates mainly serve?", ["Farmland drainage", "Hydropower", "Tourist boats"], "In normal times the gates serve farmland drainage; in heavy rain they must be opened or closed as water levels change."],
       ["평소 창싱리의 수문은 주로 무엇에 쓰이나요?", ["농지 배수", "수력 발전", "관광 유람선"], "수문은 평소 농지 배수에 쓰이고, 폭우 때는 수위에 따라 즉시 열고 닫아야 합니다."],
       ["普段、長興里の水門は主に何に使われますか？", ["農地の排水", "水力発電", "観光船"], "水門は普段は農地の排水に使われ、豪雨時は水位に応じてすぐ開閉する必要があります。"]),
     quizItem(1,
@@ -134,15 +142,67 @@ const changxingStages = {
   ],
 };
 
-const gateTitles = ["守住十一座水門", "Protect Eleven Floodgates", "수문 11곳 지키기", "11基の水門を守ろう"];
+const gateTitles = ["守住 11 座水門", "Protect 11 Water Gates", "수문 11곳 지키기", "11基の水門を守ろう"];
 const gateLangCodes = ["zh", "en", "ko", "ja"];
 const badgeStore = "flood-map-badges";
-const gateSlowText = [
-  "放慢遊戲速度（需要更多時間的使用者適用，變慢 2.5 倍）",
-  "Slow the game down (for users who need more time; 2.5 times slower)",
-  "게임 속도 늦추기(시간이 더 필요한 이용자용, 2.5배 느리게)",
-  "ゲームの速度を落とす（時間が必要な方向け、2.5倍ゆっくり）",
+const gateSpeeds = [0.4, 0.7, 1, 1.5];
+const gateSpeedUi = [
+  {
+    label: "遊戲速度",
+    opts: ["0.4× 慢速（樂齡／親子）", "0.7× 輕鬆", "1× 標準", "1.5× 挑戰"],
+  },
+  {
+    label: "Game speed",
+    opts: ["0.4× Slow (Senior/Family)", "0.7× Relaxed", "1× Standard", "1.5× Challenge"],
+  },
+  {
+    label: "게임 속도",
+    opts: ["0.4× 느림 (어르신·가족)", "0.7× 여유", "1× 보통", "1.5× 도전"],
+  },
+  {
+    label: "ゲーム速度",
+    opts: ["0.4× ゆっくり（シニア・親子）", "0.7× ゆったり", "1× 標準", "1.5× チャレンジ"],
+  },
 ];
+
+function ensureGateSpeedBarCss() {
+  if (document.getElementById("changxing-speed-bar-css")) return;
+  const style = document.createElement("style");
+  style.id = "changxing-speed-bar-css";
+  style.textContent = `
+    .slow-option.speed-bar { flex-wrap: wrap; gap: .45rem .65rem; padding: .55rem 1rem; background: var(--soft, #f4f7f5); }
+    .speed-bar-label { font-weight: 700; font-size: .92rem; color: var(--ink, #17302c); }
+    .speed-bar-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .speed-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: .35rem .8rem; border-radius: 999px;
+      border: 1.5px solid var(--line, #c6d4d0); background: var(--white, #fff); color: var(--ink, #17302c);
+      font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
+    }
+    .speed-pill[aria-checked="true"] {
+      background: var(--green, #175c4b); border-color: var(--green, #175c4b); color: #fff;
+    }
+    html[data-easy="true"] .speed-bar-label { font-size: 1rem; }
+    html[data-easy="true"] .speed-pill { min-height: 48px; min-width: 48px; font-size: 1rem; padding: .45rem .95rem; }
+    html[data-dark="true"] .slow-option.speed-bar { background: #142830; border-bottom-color: #355462; }
+    html[data-dark="true"] .speed-bar-label { color: #eef6f8; }
+    html[data-dark="true"] .speed-pill { background: #1b3542; color: #eef6f8; border-color: #4c7788; }
+    html[data-dark="true"] .speed-pill[aria-checked="true"] { background: #f2b84b; border-color: #f2b84b; color: #10212a; }
+    html[data-contrast="true"] .speed-pill { border-width: 2px; border-color: var(--ink, #000); background: var(--paper, #fff); color: var(--ink, #000); }
+    html[data-contrast="true"] .speed-pill[aria-checked="true"] { background: var(--ink, #000); color: var(--paper, #fff); }
+    html[data-contrast="true"][data-dark="true"] .slow-option.speed-bar { background: #000; border-bottom-color: #fff; }
+    html[data-contrast="true"][data-dark="true"] .speed-bar-label { color: #fff; }
+    html[data-contrast="true"][data-dark="true"] .speed-pill { background: #000; color: #fff; border-color: #fff; }
+    html[data-contrast="true"][data-dark="true"] .speed-pill[aria-checked="true"] { background: #fff; color: #000; }
+  `;
+  document.head.append(style);
+}
+
+function normalizeGateSpeedValue(raw) {
+  const num = Number(raw);
+  if (!Number.isFinite(num)) return 1;
+  return gateSpeeds.reduce((best, s) => (Math.abs(s - num) < Math.abs(best - num) ? s : best), 1);
+}
 
 function changxingGameEntries(index) {
   return `<button type="button" class="quiz-launch gate-launch" data-changxing-gates="${index}" aria-haspopup="dialog">${gateTitles[index]}</button>
@@ -172,7 +232,41 @@ function openChangxingGame(trigger) {
   let streak = 0;
   let score = 0;
   let answered = false;
+  let lastShareText = "";
+  let toastTimer = null;
   const earned = new Set();
+
+  function copyShareText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text).then(() => true, () => false);
+    }
+    try {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      return Promise.resolve(Boolean(ok));
+    } catch {
+      return Promise.resolve(false);
+    }
+  }
+
+  function showShareToast(message) {
+    const toast = body.querySelector(".share-toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    toast.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 4000);
+  }
 
   const questionCount = () => stages.reduce((sum, key) => sum + changxingStages[key].length, 0);
   const stageHeading = () => labels.stage(stage + 1, stages.length, labels.stages[stages[stage]]);
@@ -216,10 +310,22 @@ function openChangxingGame(trigger) {
     const kept = savedBadges();
     for (const key of earned) kept.add(key);
     try { localStorage.setItem(badgeStore, JSON.stringify([...kept])); } catch { /* Achievements stay for this session only. */ }
+    const sep = index === 0 || index === 3 ? "、" : ", ";
+    const unlockedNames = Object.keys(labels.badge)
+      .filter(key => kept.has(key))
+      .map(key => labels.badge[key].split(/[：:]/)[0].trim())
+      .join(sep);
+    const shareUrl = location.href.split("#")[0] + (typeof stateUrl === "function" && typeof state !== "undefined" ? stateUrl({ ...state, selected: 13, story: 13 }) : "#story=13");
+    lastShareText = labels.shareSummary(score, correctTotal, count, unlockedNames, shareUrl);
     const list = Object.keys(labels.badge).map(key =>
       `<li${kept.has(key) ? ` class="unlocked"` : ""}>${kept.has(key) ? `✓ ${labels.unlocked} · ` : ""}${labels.badge[key]}</li>`).join("");
     body.innerHTML = `<h3 tabindex="-1">${labels.total(score, correctTotal, count)}</h3>
-      <h4>${labels.badges}</h4><ul class="quiz-badges">${list}</ul><button type="button" data-retry>${labels.retry}</button>`;
+      <h4>${labels.badges}</h4><ul class="quiz-badges">${list}</ul>
+      <div class="quiz-result-actions">
+        <button type="button" class="share-result-btn" data-share-result>📤 ${labels.shareBtn}</button>
+        <button type="button" data-retry>${labels.retry}</button>
+      </div>
+      <p class="share-toast" role="status" aria-live="polite" hidden></p>`;
     body.querySelector("h3").focus({ preventScroll: true });
   }
 
@@ -263,12 +369,17 @@ function openChangxingGame(trigger) {
       if (stage === stages.length - 1) return finalResult();
       stage++; current = 0; stageCorrect = 0;
       question();
+    } else if (button.hasAttribute("data-share-result")) {
+      copyShareText(lastShareText).then(ok => {
+        showShareToast(ok ? labels.shareCopied : `${labels.shareFallback} ${lastShareText}`);
+      });
     } else if (button.hasAttribute("data-retry")) {
       chooseRole();
     }
   });
   let cleanupSync = null;
   dialog.addEventListener("close", () => {
+    if (toastTimer) clearTimeout(toastTimer);
     if (cleanupSync) cleanupSync();
     window.removeEventListener("popstate", close);
     window.removeEventListener("hashchange", close);
@@ -287,11 +398,12 @@ function openChangxingGame(trigger) {
   document.documentElement.classList.add("quiz-playing");
   dialog.showModal();
   if (gates) {
+    ensureGateSpeedBarCss();
     dialog.classList.add("gates-dialog");
     const frame = document.createElement("iframe");
     frame.title = gateTitles[index];
     const currentLangIndex = () => (typeof t !== "undefined" && t && typeof t.index === "number" ? t.index : index);
-    let isSlow = document.documentElement.dataset.access === "true";
+    let currentSpeed = document.documentElement.dataset.access === "true" ? 0.4 : 1;
     const readSyncState = () => {
       const langIdx = currentLangIndex();
       return {
@@ -300,7 +412,8 @@ function openChangxingGame(trigger) {
         dark: document.documentElement.dataset.dark === "true",
         contrast: document.documentElement.dataset.contrast === "true",
         easy: document.documentElement.dataset.easy === "true",
-        slow: isSlow,
+        speed: currentSpeed,
+        slow: currentSpeed < 1,
       };
     };
     const hashFor = cfg => {
@@ -310,17 +423,38 @@ function openChangxingGame(trigger) {
       p.set("contrast", cfg.contrast ? "1" : "0");
       p.set("easy", cfg.easy ? "1" : "0");
       if (cfg.easy) p.set("large", "1");
+      p.set("speed", String(cfg.speed));
       p.set("slow", cfg.slow ? "1" : "0");
       return p.toString();
     };
-    const option = document.createElement("label");
-    option.className = "slow-option";
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.checked = isSlow;
-    const optionText = document.createElement("span");
-    optionText.textContent = gateSlowText[index];
-    option.append(checkbox, " ", optionText);
+    const speedBar = document.createElement("div");
+    speedBar.className = "slow-option speed-bar";
+    speedBar.setAttribute("role", "radiogroup");
+    const speedLabel = document.createElement("span");
+    speedLabel.className = "speed-bar-label";
+    const speedPills = document.createElement("div");
+    speedPills.className = "speed-bar-pills";
+    const speedButtons = gateSpeeds.map((sp, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "speed-pill";
+      btn.setAttribute("role", "radio");
+      btn.dataset.speed = String(sp);
+      btn.dataset.speedIdx = String(i);
+      speedPills.append(btn);
+      return btn;
+    });
+    speedBar.append(speedLabel, speedPills);
+    const renderSpeedBar = langIdx => {
+      const ui = gateSpeedUi[langIdx] || gateSpeedUi[0];
+      speedBar.setAttribute("aria-label", ui.label);
+      speedLabel.textContent = ui.label;
+      speedButtons.forEach((btn, i) => {
+        btn.textContent = ui.opts[i];
+        btn.setAttribute("aria-checked", String(gateSpeeds[i] === currentSpeed));
+      });
+    };
+    renderSpeedBar(index);
     const syncFrame = () => {
       const cfg = readSyncState();
       const langIdx = currentLangIndex();
@@ -328,7 +462,7 @@ function openChangxingGame(trigger) {
       const quitBtn = dialog.querySelector("[data-quit]");
       if (h2) h2.textContent = gateTitles[langIdx];
       if (quitBtn) quitBtn.textContent = changxingGameText[langIdx].close;
-      optionText.textContent = gateSlowText[langIdx];
+      renderSpeedBar(langIdx);
       frame.title = gateTitles[langIdx];
       try {
         frame.contentWindow?.postMessage(cfg, "*");
@@ -344,14 +478,28 @@ function openChangxingGame(trigger) {
     };
     frame.src = `changxing-gates.html#${hashFor(readSyncState())}`;
     frame.addEventListener("load", syncFrame);
-    checkbox.addEventListener("change", event => {
-      isSlow = event.target.checked;
+    speedBar.addEventListener("click", event => {
+      const btn = event.target.closest("[data-speed]");
+      if (!btn) return;
+      currentSpeed = normalizeGateSpeedValue(btn.dataset.speed);
       syncFrame();
     });
+    const onFrameMessage = event => {
+      if (event.source !== frame.contentWindow) return;
+      const data = event.data;
+      if (!data || data.type !== "flood-map-sync") return;
+      if (typeof data.speed === "number") {
+        const next = normalizeGateSpeedValue(data.speed);
+        if (next !== currentSpeed) {
+          currentSpeed = next;
+          renderSpeedBar(currentLangIndex());
+        }
+      }
+    };
+    window.addEventListener("message", onFrameMessage);
     const modeObserver = new MutationObserver(() => {
-      if (document.documentElement.dataset.access === "true" && !checkbox.checked) {
-        isSlow = true;
-        checkbox.checked = true;
+      if (document.documentElement.dataset.access === "true" && currentSpeed >= 1) {
+        currentSpeed = 0.4;
       }
       syncFrame();
     });
@@ -362,9 +510,10 @@ function openChangxingGame(trigger) {
     document.addEventListener("map-rendered", syncFrame);
     cleanupSync = () => {
       modeObserver.disconnect();
+      window.removeEventListener("message", onFrameMessage);
       document.removeEventListener("map-rendered", syncFrame);
     };
-    dialog.insertBefore(option, body);
+    dialog.insertBefore(speedBar, body);
     body.append(frame);
   } else {
     chooseRole();

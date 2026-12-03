@@ -1,8 +1,10 @@
-.location-trail { margin: .9rem 0 0; font-size: .95rem; color: var(--muted); }
+.location-trail { margin: .45rem 0 0; font-size: .86rem; color: var(--muted); }
 .location-trail a { color: var(--green); font-weight: 700; text-underline-offset: .18em; }
 
 .site-guide { margin: .75rem 0; padding: .6rem 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
 .site-guide > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: .3rem 0; }
+details[open] > summary .label-more { display: none; }
+details:not([open]) > summary .label-less { display: none; }
 .site-guide[open] > summary { margin-bottom: .7rem; }
 .site-guide h3 { margin: 0 0 .35rem; font-size: 1rem; color: var(--green); }
 .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; }
@@ -41,14 +43,86 @@
   --paper: #000; --white: #000; --ink: #fff; --muted: #f2f2f2; --line: #fff; --green: #ffe680; --soft: #000;
 }
 [data-contrast="true"] a { text-decoration: underline; }
-[data-contrast="true"] :is(.story-card, .site-guide, .language-switch, .district-select select, #community-filter, .phases li, .cx-people li, .reading-tools button, .quick-search button, .theme-button, .basin-link, .portal-actions button, .text-button, .filter-bar, .changxing-quiz, .read-aloud, .status-pill, .preview-games button, .preview-no-photos, #ai-search-note, .ai-search-note, .ai-match-snippet, .ai-match-item) {
+:root[data-contrast="true"] :is(.story-card, .story-item, .site-guide, .language-switch, .district-select select, #community-filter, .phases li, .cx-people li, .reading-tools button, .display-menu-toggle, .quick-search button, .theme-button, .basin-link, .portal-actions button, .text-button, .filter-bar, .changxing-quiz, .tour-panel, .persona-dialog, .read-aloud, .status-pill, .preview-games button, .preview-no-photos, #ai-search-note, .ai-search-note, .ai-match-snippet, .ai-match-item, .passport-pill, .map-swipe-hint, .back-to-map, .sp-cheer-btn, .share-result-btn, .tour-launch, #my-community-finder, .finder-easy-btn, .finder-hero-card, .finder-primary-card, .finder-quick-card, .finder-picker, .finder-district-btn, .finder-community-btn, #community-video-card, .video-card, .video-playlist-link, .map-mobile-tools, .map-fit-toggle, .water-status-btn, .hub-games-card, .hub-game-btn, #persona-explain, .persona-reason, #about-us, .about-org-card, .about-org-link) {
   border: 2px solid var(--line);
 }
-[data-contrast="true"] :is(.reading-tools button, .language-switch button)[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+:root[data-contrast="true"] .story-item > .story-card { border: 0; }
+:root[data-contrast="true"] :is(#my-community-finder, .finder-easy-btn, .finder-quick-card, .finder-picker, .finder-district-btn, .finder-community-btn, #community-video-card, .video-card, .video-playlist-link, .map-mobile-tools, .map-fit-toggle, .water-status-btn, .story-item, .hub-games-card, #persona-explain, .persona-reason, #about-us, .about-org-card, .about-org-link, .finder-badge, .video-kicker, .about-org-role, .hub-kicker) {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: none;
+}
+:root[data-contrast="true"] :is(.finder-hero-card, .finder-primary-card, .finder-easy-btn[aria-pressed="true"], .finder-district-btn[aria-pressed="true"], .finder-district-btn.is-active, .map-fit-toggle[aria-pressed="true"]) {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--line);
+  box-shadow: none;
+}
+:root[data-contrast="true"] :is(.water-status-btn, .video-playlist-link, .about-org-link, .map-fit-toggle, .finder-easy-btn, .finder-district-btn:not(.is-empty), .finder-community-btn, .finder-quick-card):hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--line);
+  transform: none;
+  box-shadow: none;
+}
+:root[data-contrast="true"] .story-item:hover {
+  background: var(--white);
+  border-color: var(--line);
+  transform: none;
+  box-shadow: none;
+}
+:root[data-contrast="true"] .finder-quick-card .finder-card-icon,
+:root[data-contrast="true"] .finder-quick-card[data-kind] .finder-card-icon,
+:root[data-contrast="true"] .finder-hero-card .finder-card-icon,
+:root[data-contrast="true"] .finder-primary-card .finder-card-icon {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+:root[data-contrast="true"] :is(.finder-sub, .finder-quick-card span, .finder-community-btn span, .video-card-note, .about-us-lead, .about-org-card p, .about-org-desc, .about-compliance, .about-meta) {
+  color: inherit;
+}
+:root[data-contrast="true"] :is(.about-org-primary, .about-org-wrb) {
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  box-shadow: none;
+}
+:root[data-contrast="true"] :is(.about-org-secondary, .about-org-exec, .about-org-tsdr) {
+  background: var(--white);
+  color: var(--ink);
+  border: 1.5px dashed var(--line);
+  box-shadow: none;
+}
+:root[data-contrast="true"] :is(.about-org-primary, .about-org-wrb, .about-org-secondary, .about-org-exec, .about-org-tsdr) .about-org-role {
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+:root[data-contrast="true"] :is(.about-org-primary, .about-org-wrb, .about-org-secondary, .about-org-exec, .about-org-tsdr) .about-org-link {
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+:root[data-contrast="true"] :is(.about-org-primary, .about-org-wrb, .about-org-secondary, .about-org-exec, .about-org-tsdr) .about-org-link:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--line);
+}
+[data-contrast="true"] :is(.reading-tools button, .language-switch button)[aria-pressed="true"],
+[data-contrast="true"] .display-menu-toggle[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
 [data-contrast="true"] :is(button, a, select, input, summary):focus-visible { outline: 4px solid #ff8c00; outline-offset: 3px; }
 [data-contrast="true"] .story-card:hover { background: transparent; text-decoration: underline; }
 [data-contrast="true"] .status-pill--demo { background: var(--ink); color: var(--paper); border-color: var(--line); }
 [data-contrast="true"] .status-pill--building { background: var(--white); color: var(--ink); border-color: var(--line); }
+[data-contrast="true"] :is(.passport-pill, .map-swipe-hint, .back-to-map, .tour-panel, .persona-dialog) {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: none;
+}
+[data-contrast="true"] .tour-target { outline: 4px solid #ff8c00; outline-offset: 6px; box-shadow: none; }
+[data-contrast="true"] .back-to-map:hover { background: var(--ink); color: var(--paper); }
+[data-contrast="true"] .map-pin.is-visited::after { background: var(--ink); color: var(--paper); border-color: var(--paper); }
 [data-contrast="true"] :is(#ai-search-note, .ai-search-note, .ai-match-snippet, .ai-match-item) { background: var(--white); color: var(--ink); }
 [data-contrast="true"] :is(.ai-match-mark, .ai-match-snippet mark, #ai-search-note mark) { background: var(--ink); color: var(--paper); text-decoration: underline; }
 [data-contrast="true"][data-dark="true"] :is(.next-story, .preview-link, .search-submit, .theme-button[aria-pressed="true"], .portal-actions button:first-child, .status-pill--demo) { color: #000; background: #ffe680; border-color: #ffe680; }
@@ -56,6 +130,7 @@
 [data-contrast="true"]:not([data-dark="true"]) .portal-actions button:first-child { color: #fff; background: #000; }
 [data-contrast="true"]:not([data-dark="true"]) .map-surface { filter: contrast(1.25); }
 [data-contrast="true"][data-dark="true"] #map-art { filter: brightness(.62) contrast(1.3) saturate(.8); }
+[data-contrast="true"] .map-surface::after { display: none !important; }
 [data-contrast="true"] .map-pin:is([aria-current="true"], .is-selected) span { box-shadow: 0 0 0 3px var(--paper), 0 0 0 7px #ff8c00; }
 
 html[data-easy="true"] .site-guide .text-button,

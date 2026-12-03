@@ -149,7 +149,7 @@ const communityPeople = {
     ],
     "role": [
      "廣興里前任里長",
-     "Former village chief of Guangxing",
+     "Former village chief of Guangxing Village",
      "광싱리 전 이장",
      "広興里の前里長"
     ],
@@ -845,7 +845,7 @@ const communityPeople = {
     ],
     "line": [
      "建議規劃滯洪池，並帶志工巡查上游灌溉溝與水閘門。",
-     "Proposed a detention pond and leads volunteers to inspect upstream ditches and floodgates.",
+     "Proposed a detention pond and leads volunteers to inspect upstream ditches and water gates.",
      "저류지를 건의하고 자원봉사자와 상류 관개수로·수문을 순찰한다.",
      "貯留池を提案し、ボランティアと上流の用水路や水門を巡回する。"
     ]

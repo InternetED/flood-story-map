@@ -8,62 +8,82 @@ const guideLangIndex = () => (typeof t !== "undefined" && t && typeof t.index ==
 const guideCopy = [
   {
     title: "這個網站可以做什麼？",
-    purposeTitle: "建置目的",
-    purpose: "呈現桃園市水患自主防災社區的故事與成果，讓民眾與防汛志工看到社區如何把防災變成日常。",
+    purposeTitle: "建置目的與達成目標",
+    purpose: "「桃水鄰距離」彙整桃園 41 處水患自主防災社區的真實故事、紀實照片與互動體驗，不論你是否住在防災社區內，都能認識身邊的溪流水系與鄰里應變智慧，把防災從「下大雨才緊張」化為日常彼此照應的生活力。",
+    goals: [
+      "拉近一般民眾、親子家庭與社區志工的距離，讓更多人看見桃園 41 處自主防災社區守護家園的成果。",
+      "透過趣味闖關、情境模擬與水情整備連結，協助各年齡層輕鬆學會災前整備、災中通報與災後互助。",
+      "歡迎桃園在地國中小師生、家長與青年朋友將本站當作鄉土與防災探索入口，一起玩出守護家園的防災力！",
+    ],
     featuresTitle: "主要功能",
     features: [
-      ["社區地圖與名錄", "依行政區、流域或防災主題找社區。41 處社區都有頁面、都標示在地圖上，其中 36 處有故事。"],
-      ["防災故事", "閱讀居民的防災經驗。長興里有基本資料、故事、照片與特色成果。"],
-      ["互動遊戲", "長興里「守住十一座水門」與「防災闖關」，可選防汛隊員或一般市民，不需登入。"],
+      ["桃園自主防災島與名錄", "依行政區、流域或防災主題找社區。41 處社區都有頁面、都標示在桃園自主防災島上，其中 36 處有完整故事。"],
+      ["防災故事與照片", "閱讀居民的防災經驗。長興里有基本資料、故事、照片與特色成果。"],
+      ["互動遊戲", "長興里「守住十一座水門」（支援 4 段速度調整）與「防災闖關」，可選防汛隊員或一般市民，不需登入。"],
       ["閱讀輔助", "高齡友善版、深色模式、高對比，以及中、英、韓、日四種語言。"],
     ],
     stepsTitle: "怎麼使用",
-    steps: ["想看水情通報，按「監測通報」；想找自己的社區，按「找我的社區」。", "點地圖上的點或清單裡的故事卡，進入故事頁。", "讀完按「回社區列表」，或點最上方的「首頁」回到起點。", "字太小或看不清楚，用右上角的「高齡友善版」「深色模式」「高對比」。"],
+    steps: ["點「探索自主防災島」或「監測通報」，馬上在桃園自主防災島上找到關心的位置。", "點桃園自主防災島上的社區標記或清單卡片，就能看相片、讀故事，還能幫社區志工打氣。", "讀完按「回桃園自主防災島」或「回社區列表」，就能繼續收集 41 處防汛探索護照。", "字太小或夜間閱讀時，可隨時切換「高齡友善版」「深色模式」「高對比」。"],
     directory: "查看 41 處社區名錄",
   },
   {
     title: "What can you do on this site?",
-    purposeTitle: "Purpose",
-    purpose: "To share the stories and results of Taoyuan's flood-resilient communities, so residents and flood volunteers can see how communities make preparedness part of everyday life.",
+    purposeTitle: "Purpose & Goals",
+    purpose: "Taoyuan Flood-Ready Neighbors brings together real stories, documentary photos, and interactive games from all 41 flood-resilient communities in Taoyuan. Whether you are a community volunteer or a first-time visitor from outside these neighborhoods, this site helps you explore local waterways and see how neighbors make flood readiness part of everyday life.",
+    goals: [
+      "Bridge local flood volunteers and the wider public so everyone can discover how 41 Taoyuan communities protect their neighborhoods.",
+      "Help visitors of all ages build practical pre-disaster, during-disaster, and post-disaster readiness through interactive games and water-condition links.",
+      "Warmly welcome local elementary and junior-high schools, teachers, families, and youth to explore local stories and build flood resilience together through play.",
+    ],
     featuresTitle: "Main features",
     features: [
-      ["Map and directory", "Find communities by district, river basin or theme. All 41 communities have a page and a place on the map; 36 have a story."],
-      ["Community stories", "Read residents' experiences. Changxing has a profile, story, photos and highlights."],
-      ["Interactive games", "Play the Changxing floodgate game and flood challenge as a flood crew member or resident. No login needed."],
+      ["Taoyuan Flood-Resilient Island & directory", "Find communities by district, river basin or theme. All 41 communities have a page and a pin on the Taoyuan Flood-Resilient Island; 36 have a story."],
+      ["Community stories", "Read residents' experiences. Changxing Village has a profile, story, photos and highlights."],
+      ["Interactive games", "Play the Changxing Village water gate game (with 4 adjustable speed settings) and flood challenge as a flood crew member or resident. No login needed."],
       ["Reading aids", "Easy reading, dark mode, high contrast, and four languages: Chinese, English, Korean and Japanese."],
     ],
     stepsTitle: "How to use it",
-    steps: ["For monitoring and reporting, press “Monitoring and reporting”. To find your community, press “Find my community”.", "Select a point on the map or a story card to open the story page.", "When you finish, press “Back to community list”, or use “Home” at the top.", "If text is small or hard to see, use Easy reading, Dark mode or High contrast at the top right."],
+    steps: ["Press “Explore the island” or “Monitoring and reporting” to jump right onto the Taoyuan Flood-Resilient Island.", "Select any community pin on the Taoyuan Flood-Resilient Island or any story card to browse photos, read stories, and cheer for local volunteers.", "Press “Back to island map” or “Back to community list” to keep filling your 41-community explorer passport.", "Use Easy reading, Dark mode, or High contrast in the top bar anytime for comfortable viewing."],
     directory: "View the 41-community directory",
   },
   {
     title: "이 사이트에서 할 수 있는 일",
-    purposeTitle: "목적",
-    purpose: "타오위안시 수해 자율방재 마을의 이야기와 성과를 소개해, 주민과 방재 자원봉사자가 마을이 방재를 일상으로 만드는 모습을 볼 수 있게 합니다.",
+    purposeTitle: "구축 목적과 목표",
+    purpose: "‘타오위안 이웃 방재’는 타오위안 41개 수해 자율방재 마을의 실제 이야기, 현장 사진, 체험 게임을 한데 모았습니다. 방재 마을 주민뿐 아니라 일반 시민과 방문객도 우리 동네 하천과 이웃들의 방재 지혜를 쉽고 친근하게 만날 수 있도록 만들었습니다.",
+    goals: [
+      "방재 자원봉사자와 일반 시민을 연결해 타오위안 41개 마을이 함께 집을 지키는 모습을 널리 알립니다.",
+      "재미있는 미니게임과 수위·정비 링크를 통해 전 세대가 재난 전·중·후 대응 방법을 자연스럽게 익히도록 돕습니다.",
+      "지역 초·중학교 교사와 학생, 가족, 청년들도 함께 둘러보고 게임하며 즐겁게 방재력을 키울 수 있습니다.",
+    ],
     featuresTitle: "주요 기능",
     features: [
-      ["지도와 목록", "행정구, 유역, 주제로 마을을 찾습니다. 41개 마을 모두 페이지가 있고 지도에 표시되며 36곳에 이야기가 있습니다."],
+      ["타오위안 자율방재섬과 목록", "행정구, 유역, 주제로 마을을 찾습니다. 41개 마을 모두 페이지가 있고 타오위안 자율방재섬에 표시되며 36곳에 이야기가 있습니다."],
       ["마을 이야기", "주민들의 방재 경험을 읽습니다. 창싱리에는 기본 정보, 이야기, 사진, 성과가 있습니다."],
-      ["인터랙티브 게임", "방재 대원 또는 일반 시민을 골라 창싱리 수문 게임과 방재 도전을 즐깁니다. 로그인이 필요 없습니다."],
+      ["인터랙티브 게임", "4단계 속도 조절을 지원하는 창싱리 수문 게임과 방재 도전을 방재 대원 또는 일반 시민 역할로 즐길 수 있습니다. 로그인이 필요 없습니다."],
       ["읽기 도우미", "큰 글씨 보기, 다크 모드, 고대비, 중국어·영어·한국어·일본어 4개 언어를 지원합니다."],
     ],
     stepsTitle: "이용 방법",
-    steps: ["수위 관측·신고는 ‘관측 및 신고’, 우리 마을은 ‘우리 지역 찾기’를 누르세요.", "지도의 점이나 이야기 카드를 눌러 이야기 페이지로 들어갑니다.", "다 읽으면 ‘마을 목록으로’를 누르거나 맨 위의 ‘홈’을 누르세요.", "글자가 작거나 잘 안 보이면 오른쪽 위의 큰 글씨·다크 모드·고대비를 사용하세요."],
+    steps: ["‘자율방재섬 탐험’이나 ‘관측 및 신고’를 눌러 타오위안 자율방재섬에서 관심 지역을 바로 찾아보세요.", "타오위안 자율방재섬의 마을 핀이나 이야기 카드를 누르면 사진과 이야기를 보고 마을 자원봉사자에게 응원을 보낼 수 있습니다.", "다 읽은 뒤 ‘자율방재섬 지도로’ 또는 ‘마을 목록으로’를 눌러 41개 마을 탐험 여권을 채워 보세요.", "글자가 작거나 눈이 피로할 때는 상단의 큰 글씨·다크 모드·고대비를 언제든 켤 수 있습니다."],
     directory: "41개 마을 목록 보기",
   },
   {
     title: "このサイトでできること",
-    purposeTitle: "目的",
-    purpose: "桃園市の水害自主防災地区の物語と成果を紹介し、住民や防災ボランティアが地域の日常の備えを知れるようにします。",
+    purposeTitle: "サイトの目的とめざすゴール",
+    purpose: "「桃水となり距離」は、桃園41か所の水害自主防災地区の実話ストーリー、記録写真、体験型ゲームを集めた防災ポータルです。防災地区の住民はもちろん、一般の方や初めて訪れる方も、身近な河川やご近所の防災の知恵を楽しく知ることができます。",
+    goals: [
+      "地域の防災ボランティアと一般市民をつなぎ、41地区がふるさとを守る日常の取り組みを広く共有します。",
+      "ミニゲームや水況・整備情報へのリンクを通じて、幅広い世代が災害前・災害中・災害後の備えを身近に学べるようにします。",
+      "地元の小中学校の先生や児童・生徒、親子や若者にも開かれた学びの場として、遊びながら防災力を育むことを歓迎しています。",
+    ],
     featuresTitle: "主な機能",
     features: [
-      ["地図と一覧", "行政区、流域、テーマで地区を探せます。41地区すべてにページがあり地図に表示され、36地区に物語があります。"],
+      ["桃園自主防災島と一覧", "行政区、流域、テーマで地区を探せます。41地区すべてにページがあり桃園自主防災島に表示され、36地区に物語があります。"],
       ["地域の物語", "住民の防災の経験を読めます。長興里は基本情報、物語、写真、成果をそろえた見本ページです。"],
-      ["インタラクティブゲーム", "防災隊員または一般市民を選び、長興里の水門ゲームと防災チャレンジで遊べます。ログイン不要です。"],
+      ["インタラクティブゲーム", "4段階の速度調整に対応した長興里の水門ゲームと防災チャレンジで遊べます。ログイン不要です。"],
       ["読みやすさの支援", "やさしい表示、ダークモード、ハイコントラスト、中国語・英語・韓国語・日本語の4言語に対応しています。"],
     ],
     stepsTitle: "使い方",
-    steps: ["水位の監視と通報は「監視・通報」、自分の地区は「地域を探す」を押します。", "地図の点か物語カードを選ぶと物語ページが開きます。", "読み終えたら「地区一覧に戻る」か、最上部の「ホーム」を押します。", "文字が小さい、見えにくいときは、右上のやさしい表示・ダークモード・ハイコントラストを使います。"],
+    steps: ["「自主防災島を探索」や「監視・通報」を押して、気になる地域を桃園自主防災島から探せます。", "桃園自主防災島のピンや物語カードを選ぶと、写真や物語を楽しんだり、地域のボランティアに応援を送ったりできます。", "読み終えたら「自主防災島へ戻る」や「地区一覧に戻る」で、41地区の探索パスポートを集めましょう。", "文字が小さい・見にくいときは、上部のやさしい表示・ダークモード・ハイコントラストをいつでも切り替えられます。"],
     directory: "41地区の一覧を見る",
   },
 ];
@@ -88,7 +108,7 @@ const a11yCopy = [
     todoItems: [
       "本站沒有影片或語音內容。日後若加入，必須附字幕與逐字稿。",
       "尚未提供手語影片，也未提供真人錄音導讀（朗讀使用裝置內建語音，品質依裝置而定）。",
-      "「守住十一座水門」是即時遊戲，水門按鈕有名稱與水位朗讀標籤，可用鍵盤操作；開啟「無障礙模式」會自動放慢 2.5 倍，也可在遊戲視窗手動勾選「放慢遊戲速度」。尚未用真實螢幕閱讀器完整走過整局。",
+      "「守住十一座水門」是即時遊戲，水門按鈕有名稱與水位朗讀標籤，可用鍵盤操作；遊戲內提供 0.4×、0.7×、1×、1.5× 四段速度切換（開啟「無障礙模式」會自動切換至 0.4× 慢速）。尚未用真實螢幕閱讀器完整走過整局。",
       "網站尚未經正式無障礙標章檢測，也尚未請視障、聽障使用者實際試用。",
     ],
   },
@@ -111,7 +131,7 @@ const a11yCopy = [
     todoItems: [
       "The site has no video or audio. If added later, captions and transcripts are required.",
       "Sign-language video and recorded human narration are not provided yet (read-aloud uses the device's built-in voice, so quality depends on the device).",
-      "The floodgate game runs in real time. Gate buttons have names and water-level labels and work by keyboard; Accessibility mode slows it 2.5 times automatically, or tick “Slow the game down” in the game window. It has not yet been played end to end with a real screen reader.",
+      "The water gate game runs in real time. Gate buttons have names and water-level labels and work by keyboard; a 4-speed selector (0.4×, 0.7×, 1×, 1.5×) is available right inside the game (Accessibility mode defaults to 0.4× slow speed automatically). It has not yet been played end to end with a real screen reader.",
       "The site has not been through a formal accessibility certification or tested by blind or deaf users.",
     ],
   },
@@ -134,7 +154,7 @@ const a11yCopy = [
     todoItems: [
       "이 사이트에는 영상이나 음성이 없습니다. 추가할 경우 자막과 대본이 필요합니다.",
       "수어 영상과 사람이 녹음한 음성 안내는 아직 제공하지 않습니다(읽어 주기는 기기 내장 음성을 사용하므로 품질은 기기에 따라 다릅니다).",
-      "수문 게임은 실시간 게임입니다. 수문 버튼에는 이름과 수위 라벨이 있어 키보드로 조작할 수 있고, 접근성 모드를 켜면 자동으로 2.5배 느려지며 게임 창에서 ‘게임 속도 늦추기’를 직접 선택할 수도 있습니다. 실제 스크린 리더로 한 판을 끝까지 해 보지는 못했습니다.",
+      "수문 게임은 실시간 게임입니다. 수문 버튼에는 이름과 수위 라벨이 있어 키보드로 조작할 수 있고, 게임 안에서 0.4×·0.7×·1×·1.5× 4단계 속도를 언제든 바꿀 수 있습니다(접근성 모드에서는 자동으로 0.4× 느림 속도가 적용됩니다). 실제 스크린 리더로 한 판을 끝까지 해 보지는 못했습니다.",
       "정식 접근성 인증을 받지 않았고, 시각·청각 장애 이용자의 사용 시험도 아직 하지 않았습니다.",
     ],
   },
@@ -157,7 +177,7 @@ const a11yCopy = [
     todoItems: [
       "このサイトには動画や音声がありません。今後追加する場合は字幕と文字起こしが必要です。",
       "手話動画と人による録音の音声ガイドはまだありません（読み上げは端末内蔵の音声を使うため、品質は端末によります）。",
-      "水門ゲームはリアルタイムのゲームです。水門ボタンには名前と水位のラベルがありキーボードで操作でき、アクセシビリティモードをオンにすると自動で2.5倍ゆっくりになり、ゲーム画面で「ゲームの速度を落とす」を選ぶこともできます。実際のスクリーンリーダーで最後まで遊ぶ試験はまだしていません。",
+      "水門ゲームはリアルタイムのゲームです。水門ボタンには名前と水位のラベルがありキーボードで操作でき、ゲーム画面内で0.4×・0.7×・1×・1.5×の4段階の速度をいつでも選べます（アクセシビリティモードでは自動で0.4×の低速になります）。実際のスクリーンリーダーで最後まで遊ぶ試験はまだしていません。",
       "正式なアクセシビリティ認証は受けておらず、視覚・聴覚に障害のある方による試用も行っていません。",
     ],
   },
@@ -175,7 +195,7 @@ const changxingCopy = [
       ["水門", "11 座"],
       ["防汛隊員", "32 人（民國 108 年度統計）"],
     ],
-    pending: ["人口、面積、志工總人數", "資料待補"],
+    pending: ["人口、面積、志工總人數", "社區調查更新中（資料待補）"],
     people: "社區人物",
     persons: [
       ["呂理粲", "里長", "從一個人奔走，到帶領志工分工守水門。"],
@@ -191,7 +211,7 @@ const changxingCopy = [
       "在地企業支援機具與物資，例如義美食品。",
       "歷年評鑑：111、112 年甲等，113、114 年特優（水務局歷年得獎紀錄）；114 年本府自評第 3 名。",
     ],
-    source: "資料來源：113 年成果報告書、114 年期末簡報、115 水患自主防災（正文）、水務局歷年得獎紀錄。里長與人物資料待社區確認。",
+    source: "整理自桃園市政府水務局歷年防汛成果與社區訪談紀錄，並持續與長興里志工夥伴共同更新。",
     full: "完整故事",
   },
   {
@@ -202,11 +222,11 @@ const changxingCopy = [
       ["Disaster-prevention community founded", "2018 (ROC year 107)"],
       ["Community type", "Mixed agricultural and industrial"],
       ["Basin and waterways", "Nankan River basin (Xucuo drain, Dakeng Creek, middle-lower Nankan River)"],
-      ["Floodgates", "11"],
+      ["Water gates", "11"],
       ["Flood crew members", "32 (2019 figure)"],
     ],
-    pending: ["Population, area, total volunteers", "To be added"],
-    people: "People of Changxing",
+    pending: ["Population, area, total volunteers", "Community survey in progress (to be added)"],
+    people: "People of Changxing Village",
     persons: [
       ["Lu Lican", "Village chief", "Went from running around alone to leading volunteers who share the gate duties."],
       ["Wang Yanzong", "Volunteer, age 77", "Checks the gates on an electric bicycle and clears trash and branches on the way. “There are no perks. I'm just used to it.”"],
@@ -214,14 +234,14 @@ const changxingCopy = [
     ],
     results: "Highlights",
     resultItems: [
-      "Volunteers patrol and operate eleven floodgates, working closely with the irrigation association.",
+      "Volunteers patrol and operate 11 water gates, working closely with the irrigation association.",
       "Military support, and volunteers taking disaster-prevention officer training.",
       "30 people mobilized during Typhoon Danas.",
       "A new-resident team encourages migrant workers and new residents to join, described as one of the first in Taiwan.",
       "Local companies support with equipment and supplies, for example I-Mei Foods.",
       "Assessments: Grade A in 2022 and 2023, Excellent in 2024 and 2025 (Water Resources Department award records); third in the city's 2025 self-assessment.",
     ],
-    source: "Sources: 2024 results report, 2025 final briefing, 2026 community book draft, Water Resources Department award records. Names and roles await community confirmation.",
+    source: "Compiled from Taoyuan Water Resources Department flood-resilience records and community interviews, updated alongside Changxing Village volunteers.",
     full: "Full story",
   },
   {
@@ -235,7 +255,7 @@ const changxingCopy = [
       ["수문", "11곳"],
       ["방재 대원", "32명(2019년 집계)"],
     ],
-    pending: ["인구, 면적, 전체 자원봉사자 수", "추후 보완"],
+    pending: ["인구, 면적, 전체 자원봉사자 수", "마을 조사 업데이트 중 (추후 보완)"],
     people: "마을 사람들",
     persons: [
       ["뤼리찬", "이장", "혼자 뛰어다니던 일에서 자원봉사자와 나눠 수문을 지키는 체계로 이끌었습니다."],
@@ -251,7 +271,7 @@ const changxingCopy = [
       "지역 기업이 장비와 물자를 지원합니다(예: 이메이식품).",
       "평가: 2022·2023년 갑등, 2024·2025년 특우(수자원국 수상 기록), 2025년 시 자체 평가 3위.",
     ],
-    source: "출처: 2024년 성과 보고서, 2025년 최종 발표 자료, 2026년 마을 도서 원고, 수자원국 수상 기록. 이름과 직함은 마을의 확인을 기다리고 있습니다.",
+    source: "타오위안시 수무국의 방재 성과 기록과 마을 인터뷰를 바탕으로 정리했으며 창싱리 자원봉사자들과 함께 계속 업데이트하고 있습니다.",
     full: "전체 이야기",
   },
   {
@@ -265,7 +285,7 @@ const changxingCopy = [
       ["水門", "11か所"],
       ["防災隊員", "32人（2019年の集計）"],
     ],
-    pending: ["人口、面積、ボランティアの総数", "追記予定"],
+    pending: ["人口、面積、ボランティアの総数", "地域調査を更新中（追記予定）"],
     people: "地区の人びと",
     persons: [
       ["呂理粲", "里長", "一人で走り回る状態から、ボランティアと分担して水門を守る体制へ導きました。"],
@@ -281,7 +301,7 @@ const changxingCopy = [
       "地元企業が機材と物資を支援（例：義美食品）。",
       "評価：2022・2023年は甲等、2024・2025年は特優（水務局の受賞記録）、2025年の市の自己評価は第3位。",
     ],
-    source: "出典：2024年成果報告書、2025年最終報告資料、2026年地域冊子の原稿、水務局の受賞記録。氏名と役職は地域の確認待ちです。",
+    source: "桃園市水務局の防災成果記録と地域への聞き取りをもとに整理し、長興里のボランティアの皆さまと随時更新しています。",
     full: "物語の全文",
   },
 ];
@@ -296,12 +316,12 @@ const changxingFullStory = [
     "水門是看得見的防洪設施，真正讓它發揮作用的，卻是平時願意多看一眼水位、順手清掉垃圾，豪雨前再多巡一次的人。因為防災不是水淹進家門後才開始。每一次巡水門、清水溝時，就已經替下一場豪雨，多守住一道防線。",
   ],
   [
-    "Whenever a heavy rain advisory is issued, Village Chief Lu Lican's phone starts ringing nonstop. Some call in water levels on Lane 539, Xixi Road; others patrol Lane 60, Section 4, Changxing Road; still others have already reached the floodgate beside the activity center, ready to open or close it as conditions change. They are not government officials—they are volunteers of Changxing's community flood-preparedness team. Lu says he used to run around alone, but now that teammates share the work, he no longer fears that “by the time I run over here, the other side has already flooded.”",
-    "When Lu Lican first became village chief, flooding was his biggest headache. In past downpours, water on Lane 539, Xixi Road and Lane 60, Section 4, Changxing Road regularly rose 30 to 40 centimeters deep and even poured into homes. Another major challenge is the eleven floodgates scattered across Changxing. Normally they serve farmland drainage, but in heavy rain they must be opened or closed promptly as water levels shift. Lu used to handle almost all of them himself: “Eleven floodgates—I can't control them all on my own.” After founding the community preparedness team in 2018 (ROC year 107), he walked every volunteer through all eleven gates—explaining each gate's drainage zone, clog-prone spots, and when to open or shut it—turning flood defense from a solo burden into genuine teamwork.",
+    "Whenever a heavy rain advisory is issued, Village Chief Lu Lican's phone starts ringing nonstop. Some call in water levels on Lane 539, Xixi Road; others patrol Lane 60, Section 4, Changxing Road; still others have already reached the water gate beside the activity center, ready to open or close it as conditions change. They are not government officials—they are volunteers of Changxing Village's community flood-preparedness team. Lu says he used to run around alone, but now that teammates share the work, he no longer fears that “by the time I run over here, the other side has already flooded.”",
+    "When Lu Lican first became village chief, flooding was his biggest headache. In past downpours, water on Lane 539, Xixi Road and Lane 60, Section 4, Changxing Road regularly rose 30 to 40 centimeters deep and even poured into homes. Another major challenge is the 11 water gates scattered across Changxing Village. Normally they serve farmland drainage, but in heavy rain they must be opened or closed promptly as water levels shift. Lu used to handle almost all of them himself: “11 water gates—I can't control them all on my own.” After founding the community preparedness team in 2018 (ROC year 107), he walked every volunteer through all 11 gates—explaining each gate's drainage zone, clog-prone spots, and when to open or shut it—turning flood defense from a solo burden into genuine teamwork.",
     "Seventy-seven-year-old Wang Yanzong is one of those volunteers. Worried that riding a scooter was unsafe, his daughter bought him an electric bicycle, which soon became his patrol vehicle. Whenever heavy rain approaches, he heads out early to inspect the gates and clear away trash and branches along the way. Asked what perks come with volunteering, he smiles and says, “There are no perks. I'm just used to it.”",
-    "Many members of Changxing's flood team started out as environmental volunteers. Administrative clerk Huang Fengzhi notes that everyone already makes a habit of sweeping the neighborhood and keeping drains clear instead of waiting for a typhoon warning. During one downpour, when water surged into the B2 basement and ground floor of Housheng Community, Huang ran out in the rain banging a pot lid and shovel against metal shutters, shouting for residents to move their cars. Having experienced flooding firsthand, many neighbors stepped up to join. That safety net kept growing: companies like I-Mei Foods donate supplies, corporate staff help tidy riverbanks, local gravel yards lend heavy machinery, and new residents begin by keeping drains around their homes clear before joining broader community preparedness.",
-    "Today, Changxing's greatest challenge is passing the torch. Volunteers in their seventies are still on the front line, and Wang Yanzong has begun asking his son and daughter-in-law, “When I can't do this anymore, will you step up to serve the community?” From second-generation residents and new residents to local company employees, Changxing is searching for the next group willing to carry this work forward.",
-    "Floodgates are visible pieces of flood infrastructure, yet what truly makes them work are the people willing to check water levels once more, pick up stray debris, and make one extra patrol before heavy rain hits. Preparedness does not begin when water crosses your doorstep—every gate inspection and drain cleaning quietly secures another line of defense before the next storm.",
+    "Many members of Changxing Village's flood team started out as environmental volunteers. Administrative clerk Huang Fengzhi notes that everyone already makes a habit of sweeping the neighborhood and keeping drains clear instead of waiting for a typhoon warning. During one downpour, when water surged into the B2 basement and ground floor of Housheng Xinjiyuan Community, Huang ran out in the rain banging a pot lid and shovel against metal shutters, shouting for residents to move their cars. Having experienced flooding firsthand, many neighbors stepped up to join. That safety net kept growing: companies like I-Mei Foods donate supplies, corporate staff help tidy riverbanks, local gravel yards lend heavy machinery, and new residents begin by keeping drains around their homes clear before joining broader community preparedness.",
+    "Today, Changxing Village's greatest challenge is passing the torch. Volunteers in their seventies are still on the front line, and Wang Yanzong has begun asking his son and daughter-in-law, “When I can't do this anymore, will you step up to serve the community?” From second-generation residents and new residents to local company employees, Changxing Village is searching for the next group willing to carry this work forward.",
+    "Water gates are visible pieces of flood infrastructure, yet what truly makes them work are the people willing to check water levels once more, pick up stray debris, and make one extra patrol before heavy rain hits. Preparedness does not begin when water crosses your doorstep—every gate inspection and drain cleaning quietly secures another line of defense before the next storm.",
   ],
   [
     "호우 특보가 내려질 때마다 뤼리찬 이장의 휴대전화는 쉴 새 없이 울리기 시작합니다. 누군가는 시시로 539항의 수위를 보고하고, 누군가는 창싱로 4단 60항을 순찰하며, 또 다른 사람은 이미 활동센터 옆 수문에 도착해 수위에 따라 문을 열고 닫을 준비를 합니다. 이들은 공무원이 아니라 창싱리 자율방재 마을의 자원봉사자들입니다. 뤼리찬 이장은 예전에는 혼자 뛰어다녔지만 이제는 역할을 나누어 일하게 되어 “여기로 뛰어가면 저쪽이 이미 잠겼다”는 걱정을 덜게 되었다고 말합니다.",
@@ -322,11 +342,23 @@ const changxingFullStory = [
 ];
 window.changxingFullStory = changxingFullStory;
 
+const fallbackLessLabels = ["收合故事全文", "Show less", "접기", "閉じる"];
+
+function ensureSummaryLabelCss() {
+  if (document.getElementById("summary-label-toggle-css")) return;
+  const style = document.createElement("style");
+  style.id = "summary-label-toggle-css";
+  style.textContent = "details[open] > summary .label-more { display: none; } details:not([open]) > summary .label-less { display: none; }";
+  document.head.append(style);
+}
+
 function changxingFullStoryHtml(index) {
+  ensureSummaryLabelCss();
   const copy = changxingCopy[index] || changxingCopy[0];
   const paragraphs = changxingFullStory[index] || changxingFullStory[0];
-  const summaryLabel = (typeof readingLabels !== "undefined" && readingLabels.more && readingLabels.more[index]) || copy.full;
-  return `<details class="full-copy sp-full"><summary>${summaryLabel}</summary><div class="story-copy">${paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("")}</div></details>`;
+  const moreLabel = (typeof readingLabels !== "undefined" && readingLabels.more && readingLabels.more[index]) || copy.full;
+  const lessLabel = (typeof readingLabels !== "undefined" && readingLabels.less && readingLabels.less[index]) || fallbackLessLabels[index] || fallbackLessLabels[0];
+  return `<details class="full-copy sp-full"><summary><span class="label-more">${moreLabel}</span><span class="label-less">${lessLabel}</span></summary><div class="story-copy">${paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("")}</div></details>`;
 }
 
 function changxingExtrasHtml(index) {
@@ -338,15 +370,18 @@ function changxingExtrasHtml(index) {
 }
 
 function renderGuide() {
+  ensureSummaryLabelCss();
   const guide = guideById("site-guide");
   const statement = guideById("a11y-statement");
   if (!guide || !statement) return;
   const idx = guideLangIndex();
   const copy = guideCopy[idx];
   const guideOpen = guide.open;
+  const goalsHtml = Array.isArray(copy.goals) && copy.goals.length
+    ? `<ul>${copy.goals.map(goal => `<li>${goal}</li>`).join("")}</ul>` : "";
   guide.innerHTML = `<summary>${copy.title}</summary>
     <div class="guide-grid">
-      <div><h3>${copy.purposeTitle}</h3><p>${copy.purpose}</p>
+      <div><h3>${copy.purposeTitle}</h3><p>${copy.purpose}</p>${goalsHtml}
         <button type="button" class="text-button" id="guide-directory">${copy.directory}</button></div>
       <div><h3>${copy.featuresTitle}</h3><ul>${copy.features.map(([name, text]) => `<li><strong>${name}</strong>${text}</li>`).join("")}</ul></div>
       <div><h3>${copy.stepsTitle}</h3><ol>${copy.steps.map(step => `<li>${step}</li>`).join("")}</ol></div>
@@ -360,7 +395,23 @@ function renderGuide() {
   statement.open = open;
 }
 
+function openSiteGuide() {
+  const guide = guideById("site-guide");
+  if (!guide) return;
+  guide.open = true;
+  const reducedMotion = (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
+    || document.documentElement.dataset.access === "true";
+  guide.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+  guide.querySelector("summary")?.focus({ preventScroll: true });
+}
+window.openSiteGuide = openSiteGuide;
+
 document.addEventListener("click", event => {
+  if (event.target.closest("#guide-launch")) {
+    event.preventDefault();
+    openSiteGuide();
+    return;
+  }
   if (!event.target.closest("#guide-directory")) return;
   const details = guideById("directory");
   if (!details) return;
@@ -368,6 +419,7 @@ document.addEventListener("click", event => {
   renderDirectory();
   viewDirectory();
 });
+document.addEventListener("open-site-guide", openSiteGuide);
 document.addEventListener("map-rendered", renderGuide);
 renderGuide();
 

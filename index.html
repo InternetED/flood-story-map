@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f0">
-  <meta name="description" content="探索桃園水患自主防災社區，從行政區或鄰近流域找社區，閱讀蘆竹長興里等地的防汛故事。">
-  <title>桃園防災社區地圖</title>
+  <meta name="description" content="「桃水鄰距離」，讓我們一起玩出防災力！探索桃園 41 處水患自主防災社區，閱讀真實故事、紀實照片與趣味小遊戲。">
+  <title>桃水鄰距離 ｜一起玩出防災力 · 桃園 41 處水患自主防災社區</title>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebSite","name":"桃園防災社區地圖","inLanguage":["zh-Hant","en","ko","ja"],"about":["桃園水患自主防災社區","社區防汛故事","桃園流域"]}
+    {"@context":"https://schema.org","@type":"WebSite","name":"桃水鄰距離 ｜一起玩出防災力","inLanguage":["zh-Hant","en","ko","ja"],"about":["桃園水患自主防災社區","桃園自主防災島","社區防汛故事","桃園流域"]}
   </script>
   <link rel="stylesheet" href="styles.css?v=77342173">
   <link rel="stylesheet" href="reading.css?v=871fb7b4">
@@ -23,6 +23,7 @@
   <script src="community-pages.js" defer></script>
   <script src="community-data.js" defer></script>
   <script src="communities.js" defer></script>
+  <script src="community-links.js" defer></script>
   <script src="photos.js" defer></script>
   <script src="map.js" defer></script>
   <script src="site-contact.js?v=ffdac8c2" defer></script>
@@ -44,9 +45,10 @@
     <div class="header-inner">
       <a class="brand" href="#" id="home-link">
         <span class="brand-mark" aria-hidden="true"><i></i></span>
-        <span id="brand-title">水患自主防災成果</span>
+        <span id="brand-title">桃水鄰距離 ｜一起玩出防災力</span>
       </a>
-      <div class="reading-tools">
+      <button id="display-menu-toggle" class="display-menu-toggle" type="button" aria-controls="reading-tools" aria-expanded="false">顯示設定</button>
+      <div class="reading-tools" id="reading-tools">
         <button type="button" id="access-mode" aria-pressed="false">無障礙模式</button>
         <button type="button" id="easy-mode" aria-pressed="false">高齡友善版</button>
         <button type="button" id="dark-mode" aria-pressed="false">深色模式</button>
@@ -63,38 +65,88 @@
   <main class="layout" id="main">
     <nav class="location-trail" id="location-nav" aria-label="目前位置"><a id="trail-home" href="#">首頁</a> › <span id="trail-current" aria-current="location">社區故事</span></nav>
     <div class="masthead">
-    <div class="intro">
-      <h1 id="page-title">桃園防災社區地圖</h1>
-      <p id="intro-text">點選地圖上的社區，看看居民怎麼把防災變成日常。</p>
-      <nav class="portal-actions" aria-label="首頁導覽">
-        <button type="button" id="portal-alerts">監測通報</button>
-        <button type="button" id="portal-find">找我的社區</button>
-        <button type="button" id="portal-game">體驗長興里水門防汛</button>
-      </nav>
-    </div>
-    <div class="search-tools">
-    <form class="map-search" id="map-search" role="search">
-      <div class="search-field">
-        <span class="search-icon" aria-hidden="true"></span>
-        <label class="sr-only" id="search-label" for="search-input">搜尋社區故事</label>
-        <input id="search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-options" autocomplete="off" enterkeyhint="search" placeholder="搜尋社區、行政區或防災主題">
-        <button id="search-clear" class="search-clear" type="button" aria-label="清除搜尋" hidden>×</button>
-        <button id="search-submit" class="search-submit" type="submit">搜尋</button>
+      <div class="intro">
+        <h1 id="page-title">桃水鄰距離 ｜一起玩出防災力</h1>
+        <p id="intro-text">「桃水鄰距離」，讓我們一起玩出防災力！桃園水患自主防災社區串聯居民、青年、新住民與智慧科技，將守護家園化為日常。透過真實故事、紀實照片與趣味小遊戲，拉近鄰里彼此照應的情感，邀你輕鬆成為科技城市神隊友！</p>
+        <nav class="portal-actions" id="portal-actions" aria-label="首頁導覽">
+          <button type="button" id="portal-find">探索自主防災島</button>
+        </nav>
       </div>
-      <div class="search-popup" id="search-popup" hidden>
-        <ul id="search-options" role="listbox" aria-label="搜尋建議"></ul>
-        <p id="search-empty" hidden>沒有符合的搜尋建議</p>
+      <div class="search-tools">
+        <form class="map-search" id="map-search" role="search">
+          <div class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <label class="sr-only" id="search-label" for="search-input">搜尋社區故事</label>
+            <input id="search-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-options" autocomplete="off" enterkeyhint="search" placeholder="搜尋社區、行政區或防災主題">
+            <button id="search-clear" class="search-clear" type="button" aria-label="清除搜尋" hidden>×</button>
+            <button id="search-submit" class="search-submit" type="submit">搜尋</button>
+          </div>
+          <div class="search-popup" id="search-popup" hidden>
+            <ul id="search-options" role="listbox" aria-label="搜尋建議"></ul>
+            <p id="search-empty" hidden>沒有符合的搜尋建議</p>
+          </div>
+          <p id="search-status" class="sr-only" role="status"></p>
+        </form>
+        <div class="quick-search" id="quick-search"></div>
+        <div class="ai-search" hidden id="ai-search">
+          <button type="button" class="text-button" id="ai-submit"></button>
+          <span role="status" id="ai-status"></span>
+        </div>
+        <div id="ai-search-note" class="ai-search-note" role="status" hidden></div>
       </div>
-      <p id="search-status" class="sr-only" role="status"></p>
-    </form>
-    <div class="quick-search" id="quick-search"></div>
-    <div class="ai-search" hidden id="ai-search">
-      <button type="button" class="text-button" id="ai-submit"></button>
-      <span role="status" id="ai-status"></span>
     </div>
-    <div id="ai-search-note" class="ai-search-note" role="status" hidden></div>
-    </div>
-    </div>
+
+    <!-- Section 1 (Item 18): Senior-Friendly 我的社區查詢 -->
+    <section class="community-finder" id="my-community-finder" aria-labelledby="finder-heading">
+      <div class="finder-head">
+        <div class="finder-prompt">
+          <span class="finder-badge" id="finder-badge">01</span>
+          <div>
+            <h2 id="finder-heading">您今天想了解什麼？</h2>
+            <p class="finder-sub" id="finder-sub">從自己的社區開始，認識生活周遭的防災大小事</p>
+          </div>
+        </div>
+        <button type="button" class="finder-easy-btn" id="finder-easy-toggle" aria-pressed="false">Aa 大字閱讀</button>
+      </div>
+      <button type="button" class="finder-hero-card" id="finder-open-picker" aria-expanded="true" aria-controls="finder-picker">
+        <span class="finder-card-icon" aria-hidden="true">🏠</span>
+        <span class="finder-card-body">
+          <strong id="finder-primary-title">找我的社區</strong>
+          <small id="finder-primary-desc">看看我住的地方有哪些防災故事</small>
+        </span>
+        <span class="finder-card-arrow" aria-hidden="true">›</span>
+      </button>
+      <div class="finder-quick-grid" id="finder-quick-grid">
+        <button type="button" class="finder-quick-card" data-kind="rain">
+          <span class="finder-card-icon" aria-hidden="true">🌧️</span>
+          <span class="finder-card-body"><strong>下大雨怎麼辦？</strong><small>水情與防災資訊</small></span>
+        </button>
+        <button type="button" class="finder-quick-card" data-kind="map">
+          <span class="finder-card-icon" aria-hidden="true">🗺️</span>
+          <span class="finder-card-body"><strong>我的防災地圖</strong><small>探索桃園自主防災島</small></span>
+        </button>
+        <button type="button" class="finder-quick-card" data-kind="stories">
+          <span class="finder-card-icon" aria-hidden="true">📖</span>
+          <span class="finder-card-body"><strong>咱們社區的故事</strong><small>看看居民們的防災成果</small></span>
+        </button>
+        <button type="button" class="finder-quick-card" data-kind="games">
+          <span class="finder-card-icon" aria-hidden="true">🎮</span>
+          <span class="finder-card-body"><strong>防災小挑戰</strong><small>一起動動腦、學防災</small></span>
+        </button>
+      </div>
+      <div class="finder-picker" id="finder-picker">
+        <div class="finder-step">
+          <h3 class="finder-step-title" id="finder-step1-title">您住在哪一區？</h3>
+          <div class="finder-district-grid" id="finder-district-grid" role="group" aria-labelledby="finder-step1-title"></div>
+        </div>
+        <div class="finder-step finder-step-communities" id="finder-step2" hidden>
+          <h3 class="finder-step-title" id="finder-step2-title">選擇您的社區</h3>
+          <div class="finder-community-grid" id="finder-community-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 防災社區互動地圖 (桃園自主防災島) + Left-Column Video Card -->
     <button type="button" class="filter-toggle" id="filter-toggle" aria-controls="map-filters" aria-expanded="false">篩選</button>
     <div class="filter-bar" id="map-filters">
       <div id="theme-filters" class="theme-filters" role="group"></div>
@@ -112,34 +164,58 @@
       </label>
     </div>
     <div class="explorer">
-      <section class="map-card" aria-labelledby="map-title">
-        <div class="map-top">
-          <h2 id="map-title">社區點位</h2>
-          <div class="map-actions">
-            <button type="button" class="text-button" id="district-display" aria-controls="district-layer" aria-pressed="false">行政區名</button>
-            <button type="button" class="text-button reset" id="reset-map" hidden></button>
-            <a id="story-jump" class="text-button story-jump" href="#story-panel">查看社區故事 ↓</a>
+      <div class="explorer-left">
+        <section class="map-card" id="map-section" aria-labelledby="map-title">
+          <div class="map-top">
+            <h2 id="map-title">桃園自主防災島</h2>
+            <div class="map-actions">
+              <button type="button" class="text-button" id="district-display" aria-controls="district-layer" aria-pressed="false">行政區名</button>
+              <button type="button" class="text-button reset" id="reset-map" hidden></button>
+              <a id="story-jump" class="text-button story-jump" href="#story-panel">查看社區故事 ↓</a>
+            </div>
           </div>
-        </div>
-        <div class="map-scroll" id="map-scroll" role="region" tabindex="0">
-        <div class="map-surface" id="map-surface">
-          <img id="map-art" src="map-illustrated.svg?v=5" width="1000" height="860" alt="">
-          <div id="district-layer"></div>
-          <div id="pin-layer"></div>
-          <span class="map-caption" id="scale-note">示意地圖 · 非實際比例</span>
-        </div>
-        </div>
-        <section class="phases" aria-labelledby="phase-title">
-          <h3 id="phase-title">防災三階段</h3>
-          <ol id="phase-list"></ol>
+          <div class="map-mobile-tools" id="map-mobile-tools">
+            <span class="map-mobile-tip" id="map-mobile-tip">📱 手機建議轉橫向瀏覽，或切換「全覽適配」一次看整座島</span>
+            <button type="button" class="map-fit-toggle" id="map-fit-toggle" aria-pressed="false">全覽適配</button>
+          </div>
+          <div class="map-scroll" id="map-scroll" role="region" tabindex="0">
+            <div class="map-surface" id="map-surface">
+              <img id="map-art" src="map-illustrated.svg?v=5" width="1000" height="860" alt="">
+              <div id="district-layer"></div>
+              <div id="pin-layer"></div>
+              <span class="map-caption" id="scale-note">示意地圖 · 非實際比例</span>
+            </div>
+          </div>
+          <section class="phases" aria-labelledby="phase-title">
+            <h3 id="phase-title">防災三階段</h3>
+            <ol id="phase-list"></ol>
+          </section>
         </section>
-      </section>
+
+        <!-- Item 14: Left-Column Community Documentary Video Playlist Card -->
+        <section class="video-card" id="community-video-card" aria-labelledby="video-card-title">
+          <div class="video-card-head">
+            <div>
+              <p class="video-kicker" id="video-kicker">歷年成果影音精選</p>
+              <h3 id="video-card-title">桃園市水患自主防災社區歷年成果</h3>
+            </div>
+            <a class="video-playlist-link" id="video-playlist-link" href="https://www.youtube.com/playlist?list=PLPitpcsuIAqU" target="_blank" rel="noopener noreferrer">開啟 YouTube 播放清單 ↗</a>
+          </div>
+          <div class="video-frame">
+            <iframe id="community-video-iframe" title="桃園市水患自主防災社區歷年成果" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <p class="video-card-note" id="video-card-note">台整防救災公益資訊平台收錄 75 支在地紀實與演練影片，可直接在頁內播放或前往 YouTube 瀏覽完整清單。</p>
+        </section>
+      </div>
+
       <aside class="story-preview" id="story-preview" aria-labelledby="preview-heading">
         <h2 id="preview-heading">長興里社區故事</h2>
         <p>在蘆竹區長興里，社區需掌握十一座水門，豪雨前後巡查工作繁重。隊伍分頭查看水門、清理周邊，企業支援機具，家人與第二代逐漸加入。</p>
         <a href="#story=13">閱讀長興里的防災故事</a>
       </aside>
     </div>
+
+    <!-- Section 3: 社區故事及特色成果 -->
     <section class="story-panel" id="story-panel" aria-labelledby="story-heading"></section>
     <section class="story-panel directory" id="directory" aria-labelledby="directory-heading" hidden>
       <h2 id="directory-heading" tabindex="-1">社區與鄰近流域</h2>
@@ -149,12 +225,30 @@
         <p hidden id="directory-empty"></p>
       </details>
     </section>
+
+    <!-- Section 4 (Item 18-二/三): 防災互動遊戲及趣味測驗 -->
+    <section class="interactive-hub" id="interactive-hub" aria-labelledby="hub-title">
+      <div class="hub-header">
+        <p class="hub-kicker" id="hub-kicker">玩出防災力</p>
+        <h2 id="hub-title">防災互動遊戲與趣味測驗</h2>
+        <p class="hub-lead" id="hub-lead">不用登入就能直接體驗長興里 11 座水門防汛挑戰，或透過 30 秒趣味測驗探索符合你興趣的社區故事。</p>
+      </div>
+      <div class="interactive-hub-grid">
+        <div class="hub-games-card" id="hub-games-card"></div>
+        <div class="hub-quiz-card" id="hub-quiz-card"></div>
+      </div>
+    </section>
+
     <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <!-- Section 5 (Item 6): 相關防災資源、延伸資訊與關於我們 -->
     <footer>
-      <p id="public-views">累計瀏覽量暫無資料</p>
+      <p id="public-views" hidden></p>
       <details class="site-guide" id="site-guide"></details>
       <details class="a11y-statement" id="a11y-statement"></details>
-      <p id="project-note"></p><dl id="site-contact" hidden></dl>
+      <p id="project-note"></p>
+      <dl id="site-contact" hidden></dl>
+      <section class="about-us" id="about-us" aria-labelledby="about-us-title"></section>
     </footer>
   </main>
   <script src="ai-search.js" defer></script>

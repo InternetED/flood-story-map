@@ -24,9 +24,205 @@ const searchText = new Map(points.map(point => [point.id, stories[point.id].map(
 )]));
 const extraSearchCache = new Map();
 let aiSearchOverride = null;
+const VISITED_STORAGE_KEY = "flood_map_visited_v1";
+let swipeHintDismissed = false;
+let mapFitMode = false;
+let finderSelectedDistrict = "";
+
+// All 13 Taoyuan districts for the senior-friendly Section 1 finder (mirrors image17).
+const FINDER_DISTRICTS = [
+  { id: "taoyuan", names: ["桃園區", "Taoyuan", "타오위안구", "桃園区"] },
+  { id: "zhongli", names: ["中壢區", "Zhongli", "중리구", "中壢区"] },
+  { id: "bade", names: ["八德區", "Bade", "바더구", "八徳区"] },
+  { id: "pingzhen", names: ["平鎮區", "Pingzhen", "핑전구", "平鎮区"] },
+  { id: "guishan", names: ["龜山區", "Guishan", "구이산구", "亀山区"] },
+  { id: "luzhu", names: ["蘆竹區", "Luzhu", "루주구", "蘆竹区"] },
+  { id: "dayuan", names: ["大園區", "Dayuan", "다위안구", "大園区"] },
+  { id: "daxi", names: ["大溪區", "Daxi", "다시구", "大渓区"] },
+  { id: "longtan", names: ["龍潭區", "Longtan", "룽탄구", "龍潭区"] },
+  { id: "yangmei", names: ["楊梅區", "Yangmei", "양메이구", "楊梅区"] },
+  { id: "xinwu", names: ["新屋區", "Xinwu", "신우구", "新屋区"] },
+  { id: "guanyin", names: ["觀音區", "Guanyin", "관인구", "観音区"] },
+  { id: "fuxing", names: ["復興區", "Fuxing", "푸싱구", "復興区"] },
+];
+
+const finderCopy = [
+  {
+    heading: "您今天想了解什麼？",
+    sub: "從自己的社區開始，認識生活周遭的防災大小事",
+    easyBtn: "Aa 大字閱讀",
+    primaryTitle: "找我的社區",
+    primaryDesc: "看看我住的地方有哪些防災故事",
+    quick: {
+      rain: ["下大雨怎麼辦？", "水情整備與警戒資訊"],
+      map: ["我的防災地圖", "探索桃園自主防災島"],
+      stories: ["咱們社區的故事", "看看居民們的防災成果"],
+      games: ["防災小挑戰", "一起動動腦、學防災"],
+    },
+    step1: "您住在哪一區？",
+    step2: districtName => `選擇您的社區（${districtName}）`,
+    countUnit: n => `${n} 處`,
+    noDistrictCommunity: "目前尚無登錄社區",
+    openStoryHint: "點此進入社區",
+  },
+  {
+    heading: "What would you like to explore today?",
+    sub: "Start with your own neighborhood to learn everyday flood preparedness",
+    easyBtn: "Aa Large Text",
+    primaryTitle: "Find My Community",
+    primaryDesc: "See local flood-resilience stories where you live",
+    quick: {
+      rain: ["Heavy Rain Guide", "Alerts & Water Preparedness"],
+      map: ["My Flood Map", "Explore Taoyuan Island Map"],
+      stories: ["Community Stories", "See how neighbors stay ready"],
+      games: ["Flood Challenge", "Play games & fun quiz"],
+    },
+    step1: "Which district do you live in?",
+    step2: districtName => `Choose your community in ${districtName}`,
+    countUnit: n => `${n}`,
+    noDistrictCommunity: "No listed community yet",
+    openStoryHint: "Open community",
+  },
+  {
+    heading: "오늘 어떤 내용을 살펴볼까요?",
+    sub: "내가 사는 동네부터 시작해 생활 속 방재 이야기를 알아보세요",
+    easyBtn: "Aa 큰 글씨 읽기",
+    primaryTitle: "내 마을 찾기",
+    primaryDesc: "우리 동네의 방재 이야기를 바로 확인하세요",
+    quick: {
+      rain: ["폭우가 오면 어떻게 할까요?", "수해 대비 및 경보 정보"],
+      map: ["우리 동네 방재 지도", "타오위안 자율방재섬 보기"],
+      stories: ["우리 마을 이야기", "이웃들의 방재 성과 보기"],
+      games: ["방재 미니 챌린지", "게임과 테스트로 배우기"],
+    },
+    step1: "어느 행정구에 살고 계신가요?",
+    step2: districtName => `${districtName} 마을을 선택하세요`,
+    countUnit: n => `${n}곳`,
+    noDistrictCommunity: "등록된 마을 없음",
+    openStoryHint: "마을 보기",
+  },
+  {
+    heading: "今日は何を知りたいですか？",
+    sub: "自分の地区から、暮らしのそばの防災ストーリーを見てみましょう",
+    easyBtn: "Aa 大きな文字",
+    primaryTitle: "わたしの地区を探す",
+    primaryDesc: "住んでいる地域の防災ストーリーを見てみよう",
+    quick: {
+      rain: ["大雨のときはどうする？", "水情整備と警戒情報"],
+      map: ["わたしの防災マップ", "桃園自主防災島を見る"],
+      stories: ["地域の防災ストーリー", "住民の取り組みを見る"],
+      games: ["防災ミニチャレンジ", "ゲームとクイズで学ぶ"],
+    },
+    step1: "どの行政区にお住まいですか？",
+    step2: districtName => `地区を選んでください（${districtName}）`,
+    countUnit: n => `${n}地区`,
+    noDistrictCommunity: "登録地区なし",
+    openStoryHint: "地区ページへ",
+  },
+];
+
+const mapMobileCopy = [
+  {
+    tip: "📱 手機建議轉橫向瀏覽，或切換「全覽適配」一次看整座島",
+    fitOn: "放大滑動",
+    fitOff: "全覽適配",
+  },
+  {
+    tip: "📱 Rotate sideways for a wider view, or tap “Fit Whole Island”",
+    fitOn: "Zoom & Pan",
+    fitOff: "Fit Whole Island",
+  },
+  {
+    tip: "📱 가로 화면으로 보거나 ‘전체 화면 맞춤’으로 섬 전체를 한눈에 보세요",
+    fitOn: "확대해서 이동",
+    fitOff: "전체 화면 맞춤",
+  },
+  {
+    tip: "📱 横向き表示、または「島全体を表示」で全体を一目で見られます",
+    fitOn: "拡大して移動",
+    fitOff: "島全体を表示",
+  },
+];
+
+const hubCopy = [
+  {
+    kicker: "玩出防災力",
+    title: "防災互動遊戲與趣味測驗",
+    lead: "不用登入就能直接體驗長興里 11 座水門防汛挑戰，或透過 30 秒趣味測驗探索符合你興趣的社區故事。",
+    gamesKicker: "長興里防汛實境體驗",
+    gamesTitle: "一起守護 11 座水門，體驗防汛志工的一天",
+    gamesLead: "透過水門即時應變與情境問答，感受居民在豪雨來臨前的默契分工。水門遊戲內建 4 段速度切換，長輩與小朋友都能輕鬆上手！",
+    gamesNote: "可選擇「防汛隊員」或「一般市民」視角，支援高齡慢速模式與鍵盤操作。",
+    gamesSiteLink: "前往長興里示範社區頁 →",
+  },
+  {
+    kicker: "PLAY TO BUILD RESILIENCE",
+    title: "Interactive Flood Games & Fun Quiz",
+    lead: "Jump straight into the Changxing 11-water-gate challenge with no login, or take our 30-second quiz to discover communities that match your interests.",
+    gamesKicker: "CHANGXING FLOOD CHALLENGE",
+    gamesTitle: "Protect 11 Water Gates & Experience a Volunteer’s Day",
+    gamesLead: "Practice responding to heavy rain through real-time water gate controls and scenario questions. Includes 4 adjustable speed levels for both seniors and kids!",
+    gamesNote: "Play as a flood crew member or everyday resident — keyboard friendly with slow-speed options.",
+    gamesSiteLink: "Open Changxing Village demo page →",
+  },
+  {
+    kicker: "놀이로 키우는 방재력",
+    title: "방재 체험 게임 및 재미 테스트",
+    lead: "로그인 없이 창싱리 11개 수문 방재 게임에 도전하거나, 30초 재미 테스트로 관심사에 맞는 마을 이야기를 찾아보세요.",
+    gamesKicker: "창싱리 방재 실전 체험",
+    gamesTitle: "수문 11곳을 지키며 방재 대원의 하루 체험하기",
+    gamesLead: "폭우 상황에 맞춘 수문 조작과 시나리오 퀴즈로 이웃들의 협업 과정을 경험해 보세요. 4단계 속도 조절로 어르신과 어린이도 편하게 즐길 수 있습니다!",
+    gamesNote: "방재 대원 또는 일반 시민 역할을 선택할 수 있으며 느린 속도 모드와 키보드 조작을 지원합니다.",
+    gamesSiteLink: "창싱리 시범 마을 페이지 보기 →",
+  },
+  {
+    kicker: "遊んで育む防災力",
+    title: "防災チャレンジゲーム＆ミニクイズ",
+    lead: "ログイン不要で長興里の11水門ゲームに挑戦したり、30秒ミニクイズで関心に合った地域の物語を見つけたりできます。",
+    gamesKicker: "長興里・水防チャレンジ",
+    gamesTitle: "11基の水門を守り、防災ボランティアの一日を体験",
+    gamesLead: "豪雨時の水門操作とシナリオクイズで地域の連携を楽しく体験。4段階の速度調整に対応し、ご高齢の方もお子さまも無理なく遊べます！",
+    gamesNote: "「防災隊員」または「一般市民」の視点を選べ、ゆっくりモードやキーボード操作にも対応しています。",
+    gamesSiteLink: "長興里モデル地区ページを見る →",
+  },
+];
+
+function reduceMotionPref() {
+  return matchMedia("(prefers-reduced-motion: reduce)").matches
+    || document.documentElement.dataset.access === "true";
+}
+
+function readVisitedIds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(VISITED_STORAGE_KEY) || "[]");
+    if (!Array.isArray(raw)) return new Set();
+    const validIds = new Set(points.map(point => point.id));
+    return new Set(raw.map(Number).filter(id => validIds.has(id)));
+  } catch {
+    return new Set();
+  }
+}
+
+const visitedIds = readVisitedIds();
+
+function markCommunityVisited(id) {
+  const numId = Number(id);
+  if (!numId || !points.some(point => point.id === numId) || visitedIds.has(numId)) return;
+  visitedIds.add(numId);
+  try {
+    localStorage.setItem(VISITED_STORAGE_KEY, JSON.stringify([...visitedIds]));
+  } catch { /* Storage may be unavailable on local file preview. */ }
+}
 
 function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+function waterStatusButtonHtml(storyId, langIndex) {
+  if (typeof window.communityWaterStatusLink !== "function") return "";
+  const ws = window.communityWaterStatusLink(storyId, langIndex);
+  if (!ws) return "";
+  return `<a class="water-status-btn" href="${ws.url}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(ws.ariaLabel)}"><span aria-hidden="true">💧</span> ${escapeHtml(ws.label)} <span aria-hidden="true">↗</span></a>`;
 }
 
 function searchTextFor(id) {
@@ -81,6 +277,9 @@ function locationState() {
 
 let state = locationState();
 let t = translations[state.lang];
+if (state.story) markCommunityVisited(state.story);
+else if (state.selected) markCommunityVisited(state.selected);
+if (state.district) finderSelectedDistrict = state.district;
 
 function stateUrl(next) {
   const params = new URLSearchParams();
@@ -108,11 +307,14 @@ function navigate(updates) {
     clearAiSearchResults();
   }
   const next = { ...state, ...updates };
+  if (updates.district !== undefined) finderSelectedDistrict = next.district;
   if (updates.story) next.selected = updates.story;
   const opened = points.find(point => point.id === next.story);
   if (opened && !matches(opened, next)) next.story = null;
   const picked = points.find(point => point.id === next.selected);
   if (picked && !matches(picked, next)) next.selected = null;
+  if (next.story) markCommunityVisited(next.story);
+  else if (next.selected) markCommunityVisited(next.selected);
   if (Object.keys(next).every(key => next[key] === state[key])) return;
   history.pushState(null, "", stateUrl(next));
   state = next;
@@ -260,6 +462,126 @@ function positionStyle(item) {
   return `--x:${item.x}%;--y:${item.y}%`;
 }
 
+function renderFinder() {
+  const finder = byId("my-community-finder");
+  if (!finder) return;
+  const idx = t.index;
+  const copy = finderCopy[idx] || finderCopy[0];
+  byId("finder-heading").textContent = copy.heading;
+  byId("finder-sub").textContent = copy.sub;
+  const easyBtn = byId("finder-easy-toggle");
+  if (easyBtn) {
+    easyBtn.textContent = copy.easyBtn;
+    easyBtn.setAttribute("aria-pressed", String(document.documentElement.dataset.easy === "true"));
+  }
+  byId("finder-primary-title").textContent = copy.primaryTitle;
+  byId("finder-primary-desc").textContent = copy.primaryDesc;
+  const quickGrid = byId("finder-quick-grid");
+  if (quickGrid) {
+    for (const card of quickGrid.querySelectorAll(".finder-quick-card[data-kind]")) {
+      const pair = copy.quick[card.dataset.kind];
+      if (!pair) continue;
+      const strong = card.querySelector("strong");
+      const small = card.querySelector("small");
+      if (strong) strong.textContent = pair[0];
+      if (small) small.textContent = pair[1];
+    }
+  }
+  byId("finder-step1-title").textContent = copy.step1;
+
+  const activeDistrict = state.district || finderSelectedDistrict;
+  const counts = new Map();
+  for (const point of points) {
+    counts.set(point.district, (counts.get(point.district) || 0) + 1);
+  }
+  const districtGrid = byId("finder-district-grid");
+  if (districtGrid) {
+    districtGrid.innerHTML = FINDER_DISTRICTS.map(dist => {
+      const count = counts.get(dist.id) || 0;
+      const name = (regions[dist.id]?.names[idx]) || dist.names[idx] || dist.names[0];
+      const isSelected = activeDistrict === dist.id && count > 0;
+      return `<button type="button" class="finder-district-btn${count === 0 ? " is-empty" : ""}" data-finder-district="${dist.id}" aria-pressed="${isSelected}"${count === 0 ? ` disabled title="${escapeHtml(copy.noDistrictCommunity)}"` : ""}>
+        <strong>${name}</strong>
+        <small>${count > 0 ? copy.countUnit(count) : copy.noDistrictCommunity}</small>
+      </button>`;
+    }).join("");
+  }
+
+  const step2 = byId("finder-step2");
+  const communityGrid = byId("finder-community-grid");
+  if (step2 && communityGrid) {
+    const matching = activeDistrict
+      ? points.filter(point => point.district === activeDistrict)
+        .sort((a, b) => (a.id === 13 ? -1 : b.id === 13 ? 1 : csvNumber(a) - csvNumber(b)))
+      : [];
+    if (matching.length) {
+      const distName = regions[activeDistrict]?.names[idx] || activeDistrict;
+      byId("finder-step2-title").textContent = copy.step2(distName);
+      communityGrid.innerHTML = matching.map(point => {
+        const [name, headline] = pointStory(point);
+        const num = csvNumber(point);
+        const theme = themes[point.theme];
+        return `<button type="button" class="finder-community-btn" data-finder-story="${point.id}" style="${themeStyle(theme)}">
+          <span class="finder-community-num" aria-hidden="true">${point.id === 13 ? "★" : num}</span>
+          <span class="finder-community-text"><strong>${name}</strong><small>${headline}</small></span>
+          <span class="finder-community-go" aria-hidden="true">→</span>
+        </button>`;
+      }).join("");
+      step2.hidden = false;
+    } else {
+      const step2Title = byId("finder-step2-title");
+      if (step2Title) step2Title.textContent = "";
+      communityGrid.replaceChildren();
+      step2.hidden = true;
+    }
+  }
+}
+
+function renderVideoCard() {
+  if (typeof SITE_CONFIG === "undefined" || !SITE_CONFIG.videoPlaylist) return;
+  const vp = SITE_CONFIG.videoPlaylist;
+  const idx = t.index;
+  const kicker = byId("video-kicker");
+  const title = byId("video-card-title");
+  const link = byId("video-playlist-link");
+  const note = byId("video-card-note");
+  const iframe = byId("community-video-iframe");
+  if (kicker) kicker.textContent = vp.kicker[idx] || vp.kicker[0];
+  if (title) title.textContent = vp.title[idx] || vp.title[0];
+  if (link) {
+    link.href = vp.url;
+    link.textContent = `${vp.openPlaylist[idx] || vp.openPlaylist[0]} ↗`;
+  }
+  if (note) note.textContent = vp.note[idx] || vp.note[0];
+  if (iframe) {
+    iframe.title = vp.title[idx] || vp.title[0];
+    if (!iframe.getAttribute("src")) {
+      iframe.src = vp.embedUrl;
+    }
+  }
+}
+
+function renderInteractiveHub() {
+  const idx = t.index;
+  const copy = hubCopy[idx] || hubCopy[0];
+  const kicker = byId("hub-kicker");
+  const title = byId("hub-title");
+  const lead = byId("hub-lead");
+  if (kicker) kicker.textContent = copy.kicker;
+  if (title) title.textContent = copy.title;
+  if (lead) lead.textContent = copy.lead;
+  const gamesCard = byId("hub-games-card");
+  if (gamesCard) {
+    const entries = typeof changxingGameEntries === "function" ? changxingGameEntries(idx) : "";
+    gamesCard.innerHTML = `<p class="hub-card-kicker">${copy.gamesKicker}</p>
+      <h3>${copy.gamesTitle}</h3>
+      <p class="hub-card-lead">${copy.gamesLead}</p>
+      <div class="hub-game-buttons">${entries}</div>
+      <p class="hub-card-note">${copy.gamesNote}</p>
+      <a class="hub-demo-link" data-story="13" href="${stateUrl({ ...state, selected: 13, story: 13 })}">${copy.gamesSiteLink}</a>`;
+  }
+}
+
 function renderControls(scopedPoints) {
   themeFilters.innerHTML = themeIds.map(id => {
     const theme = themes[id];
@@ -296,8 +618,65 @@ function renderControls(scopedPoints) {
   byId("reset-map").textContent = t.reset;
 }
 
+function renderPassportPill() {
+  const mapTop = document.querySelector(".map-top");
+  if (!mapTop) return;
+  let pill = byId("passport-pill");
+  if (!pill) {
+    pill = document.createElement("span");
+    pill.id = "passport-pill";
+    pill.className = "passport-pill";
+    pill.setAttribute("role", "status");
+    pill.setAttribute("aria-live", "polite");
+    const mapTitle = byId("map-title");
+    if (mapTitle && mapTitle.parentElement === mapTop) mapTitle.insertAdjacentElement("afterend", pill);
+    else mapTop.prepend(pill);
+  }
+  const visitedCount = points.reduce((sum, point) => sum + (visitedIds.has(point.id) ? 1 : 0), 0);
+  pill.dataset.visitedCount = String(visitedCount);
+  pill.dataset.totalCount = String(points.length);
+  pill.title = t.passportTitle;
+  pill.innerHTML = `<span class="passport-icon" aria-hidden="true">🧭</span><span class="passport-text">${t.passport(visitedCount, points.length)}</span>`;
+}
+
+function renderSwipeHint() {
+  const scroller = byId("map-scroll");
+  if (!scroller) return;
+  const host = document.querySelector(".map-stage") || scroller.parentElement;
+  if (!host) return;
+  let hint = byId("map-swipe-hint");
+  if (!hint) {
+    hint = document.createElement("div");
+    hint.id = "map-swipe-hint";
+    hint.className = "map-swipe-hint";
+    hint.setAttribute("aria-hidden", "true");
+    if (scroller.parentElement === host) host.insertBefore(hint, scroller);
+    else host.prepend(hint);
+  }
+  hint.textContent = t.swipeHint;
+  const hideHint = swipeHintDismissed || mapFitMode;
+  hint.classList.toggle("is-dismissed", hideHint);
+  hint.hidden = hideHint;
+}
+
+function syncMobileMapTools() {
+  const copy = mapMobileCopy[t.index] || mapMobileCopy[0];
+  const tip = byId("map-mobile-tip");
+  const toggle = byId("map-fit-toggle");
+  const scroller = byId("map-scroll");
+  if (tip) tip.textContent = copy.tip;
+  if (toggle) {
+    toggle.textContent = mapFitMode ? copy.fitOn : copy.fitOff;
+    toggle.setAttribute("aria-pressed", String(mapFitMode));
+  }
+  if (scroller) scroller.classList.toggle("is-fit", mapFitMode);
+}
+
 function renderMap() {
   byId("district-display").textContent = ["行政區名", "District names", "행정구 이름", "行政区名"][t.index];
+  renderPassportPill();
+  syncMobileMapTools();
+  renderSwipeHint();
   byId("district-layer").innerHTML = Object.entries(regions).map(([id, region]) => {
     const style = positionStyle(region);
     const name = region.names[t.index];
@@ -309,6 +688,7 @@ function renderMap() {
   byId("pin-layer").innerHTML = points.map(point => {
     const theme = themes[point.theme];
     const num = csvNumber(point);
+    const isVisited = visitedIds.has(point.id);
     const pinLabel = `${num}. ${pointStory(point)[0]} · ${regions[point.district].names[t.index]} · ${theme.names[t.index]}`;
     const enabled = matches(point, state);
     const featured = point.id === 13;
@@ -317,8 +697,9 @@ function renderMap() {
     const guide = featured || point.id === 2 || point.id === 10;
     const waterways = guide ? communityForStory.get(point.id).basins.map(key =>
       basinNames[key][t.index].replace(/流域$| basin$| 유역$/, "")).join(t.index === 1 || t.index === 2 ? ", " : "、") : "";
-    return `<button type="button" class="map-pin${enabled ? "" : " is-muted"}${featured ? " demo-pin" : ""}${isSelected ? " is-selected" : ""}" data-pin="${point.id}" data-category="${point.theme}"
-      style="${positionStyle(point)};${themeStyle(theme)}" aria-label="${waterways ? pinLabel + " · " + waterways : pinLabel}" title="${pinLabel}"
+    const ariaParts = [pinLabel, waterways, isVisited ? t.visitedLabel : ""].filter(Boolean).join(" · ");
+    return `<button type="button" class="map-pin${enabled ? "" : " is-muted"}${featured ? " demo-pin" : ""}${isSelected ? " is-selected" : ""}${isVisited ? " is-visited" : ""}" data-pin="${point.id}" data-category="${point.theme}"
+      style="${positionStyle(point)};${themeStyle(theme)}" aria-label="${ariaParts}" title="${pinLabel}"
       ${enabled ? "" : 'disabled aria-hidden="true"'} ${isSelected ? 'aria-current="true"' : ""}>
       <span aria-hidden="true"><b>${featured ? "★" : num}</b></span><em aria-hidden="true">${caption}${guide ? `<small>${waterways}</small>` : ""}</em></button>`;
   }).join("");
@@ -336,7 +717,9 @@ function renderList(results) {
     const statusBadge = point.id === 13 ? "" : `<span class="status-pill status-pill--building">${t.statusBuilding}</span>`;
     const snippet = aiSearchOverride && aiSearchOverride.query === state.query && aiSearchOverride.snippets?.[point.id]
       ? `<span class="ai-match-snippet">${escapeHtml(aiSearchOverride.snippets[point.id])}</span>` : "";
-    return `<li><a class="story-card" data-story="${point.id}" href="${stateUrl({ ...state, selected: point.id, story: point.id })}" style="${themeStyle(theme)}">
+    const wsBtn = waterStatusButtonHtml(point.id, t.index);
+    return `<li class="story-item" style="${themeStyle(theme)}">
+      <a class="story-card" data-story="${point.id}" href="${stateUrl({ ...state, selected: point.id, story: point.id })}" style="${themeStyle(theme)}">
         ${cardPhotoHtml(point.id)}
         <span class="story-number" aria-hidden="true">${num}</span>
         <span>
@@ -347,7 +730,9 @@ function renderList(results) {
           ${snippet}
         </span>
         <span class="story-arrow" aria-hidden="true">↗</span>
-      </a></li>`;
+      </a>
+      ${wsBtn ? `<div class="story-card-actions">${wsBtn}</div>` : ""}
+    </li>`;
   }).join("");
   const content = results.length
     ? `<ul class="story-list">${items}</ul>`
@@ -390,6 +775,7 @@ function renderPreview(point) {
         <h4 class="preview-subhead">${t.previewGames}</h4>
         <div class="preview-games">${changxingGameEntries(t.index)}</div>
       </section>` : "";
+  const wsBtn = waterStatusButtonHtml(point.id, t.index);
 
   storyPreview.innerHTML = `${heading}
     <div class="preview-content" style="${themeStyle(theme)}">
@@ -414,12 +800,15 @@ function renderPreview(point) {
         ${actions.length ? `<ul class="preview-actions">${actions.map(action => `<li>${action}</li>`).join("")}</ul>` : ""}
       </section>
       ${gamesHtml}
-      <a class="preview-link" data-story="${point.id}" href="${stateUrl({ ...state, selected: point.id, story: point.id })}">${t.enterCommunity} <span aria-hidden="true">→</span></a>
+      <div class="preview-cta-row">
+        <a class="preview-link" data-story="${point.id}" href="${stateUrl({ ...state, selected: point.id, story: point.id })}">${t.enterCommunity} <span aria-hidden="true">→</span></a>
+        ${wsBtn}
+      </div>
     </div>`;
 }
 
 function renderStory(point, results) {
-  const [name, , , , actions] = pointStory(point);
+  const [, , , , actions] = pointStory(point);
   const theme = themes[point.theme];
   const next = results[(results.indexOf(point) + 1) % results.length];
   const nextLabel = next && pointStory(next)[0];
@@ -427,13 +816,19 @@ function renderStory(point, results) {
   const sources = storyReferences[point.id] ?? [];
 
   storyPanel.innerHTML = `<article class="story-detail story-page" style="${themeStyle(theme)}">
-      <a class="back-link" data-back href="${stateUrl({ ...state, story: null })}"><span aria-hidden="true">← </span>${t.back}</a>
+      <nav class="story-nav" aria-label="${t.storyNavLabel}">
+        <a class="back-to-map" data-back-map href="${stateUrl({ ...state, story: null })}"><span aria-hidden="true">← </span>${t.backToMap}</a>
+        <a class="back-link" data-back href="${stateUrl({ ...state, story: null })}"><span aria-hidden="true">← </span>${t.back}</a>
+      </nav>
       ${storyPageHtml(point, t.index)}
       ${point.id === 13 ? (typeof changxingExtrasHtml === "function" ? changxingExtrasHtml(t.index) : "") : communityExtrasHtml(point.id, t.index, actions)}
       <section class="related"><h3>${label("related")}</h3><div class="basin-links">${basinLinks(communityForStory.get(point.id))}</div></section>
       <p class="story-source">${sourceNote}</p>
       ${sources.map(([url, names]) => `<p class="story-source"><a href="${url}" target="_blank" rel="noopener noreferrer" lang="${t.locale}">${names[t.index]} ↗</a></p>`).join("")}
-      ${next && next.id !== point.id ? `<a class="next-story" data-story="${next.id}" href="${stateUrl({ ...state, selected: next.id, story: next.id })}">${t.next} · ${nextLabel} <span aria-hidden="true">→</span></a>` : ""}
+      <div class="story-footer-nav">
+        <a class="back-to-map" data-back-map href="${stateUrl({ ...state, story: null })}"><span aria-hidden="true">← </span>${t.backToMap}</a>
+        ${next && next.id !== point.id ? `<a class="next-story" data-story="${next.id}" href="${stateUrl({ ...state, selected: next.id, story: next.id })}">${t.next} · ${nextLabel} <span aria-hidden="true">→</span></a>` : ""}
+      </div>
     </article>`;
 }
 
@@ -447,18 +842,24 @@ function drawStoryCanvases() {
 
 function render() {
   t = translations[state.lang];
+  const idx = t.index;
+  const brandTitle = (typeof SITE_CONFIG !== "undefined" && SITE_CONFIG.brand?.title?.[idx]) || t.brand;
+  const fullTitle = (typeof SITE_CONFIG !== "undefined" && SITE_CONFIG.brand?.pageTitle?.[idx]) || t.title;
+  const brandIntro = (typeof SITE_CONFIG !== "undefined" && SITE_CONFIG.brand?.intro?.[idx]) || t.intro;
+  const mapHeading = (typeof SITE_CONFIG !== "undefined" && SITE_CONFIG.brand?.mapTitle?.[idx]) || t.map;
+
   document.documentElement.lang = t.locale;
-  document.title = t.title;
+  document.title = fullTitle;
   byId("skip-link").textContent = t.skip;
-  byId("brand-title").textContent = t.brand;
-  byId("page-title").textContent = t.title;
-  byId("intro-text").textContent = t.intro;
-  byId("map-title").textContent = t.map;
+  byId("brand-title").textContent = brandTitle;
+  byId("page-title").textContent = brandTitle;
+  byId("intro-text").textContent = brandIntro;
+  byId("map-title").textContent = mapHeading;
   byId("story-jump").textContent = `${t.browseStories} ↓`;
   byId("scale-note").textContent = t.scale;
   byId("phase-title").textContent = t.phaseTitle;
   byId("project-note").textContent = t.project;
-  renderSiteContact(t.index);
+  renderSiteContact(idx);
   let filtered = points.filter(point => matches(point, state));
   if (aiSearchOverride && aiSearchOverride.query === state.query) {
     const order = new Map(aiSearchOverride.ids.map((id, i) => [id, i]));
@@ -471,12 +872,12 @@ function render() {
   const opened = filtered.find(point => point.id === state.story);
   const selected = filtered.find(point => point.id === state.selected);
   const applied = [
-    state.district && regions[state.district].names[t.index],
-    state.basin && basinNames[state.basin][t.index],
+    state.district && regions[state.district].names[idx],
+    state.basin && basinNames[state.basin][idx],
     selected && pointStory(selected)[0],
-    state.theme && themes[state.theme].names[t.index],
+    state.theme && themes[state.theme].names[idx],
   ].filter(Boolean);
-  byId("filter-toggle").textContent = [["篩選", "Filters", "필터", "絞り込み"][t.index], ...applied].join(" · ");
+  byId("filter-toggle").textContent = [["篩選", "Filters", "필터", "絞り込み"][idx], ...applied].join(" · ");
   closeSearchSuggestions();
   searchInput.value = state.query;
   searchInput.placeholder = label("searchHint");
@@ -498,25 +899,32 @@ function render() {
     button.setAttribute("aria-pressed", String(document.documentElement.dataset[key] === "true"));
   }
   byId("quick-search").innerHTML = `<span>${label("quick")}</span>
-    <button type="button" data-featured>${stories[13][t.index][0]}</button>
-    <button type="button" data-basin="xinjie">${basinNames.xinjie[t.index]}</button>
-    <button type="button" data-basin="laojie">${basinNames.laojie[t.index]}</button>`;
+    <button type="button" data-featured>${stories[13][idx][0]}</button>
+    <button type="button" data-basin="xinjie">${basinNames.xinjie[idx]}</button>
+    <button type="button" data-basin="laojie">${basinNames.laojie[idx]}</button>`;
+  renderFinder();
   renderMap();
+  renderVideoCard();
+  renderInteractiveHub();
   document.documentElement.dataset.view = opened ? "detail" : "home";
   byId("filter-status").textContent = filtered.length ? t.count(filtered.length) : t.empty;
   renderPreview(opened ?? selected ?? filtered.find(point => point.id === 13) ?? filtered[0]);
   if (opened) renderStory(opened, filtered);
   else renderList(filtered);
   const showDirectory = Boolean(state.district || state.basin || state.query);
+  byId("directory-heading").textContent = label("directory");
   byId("directory").hidden = !showDirectory;
   if (showDirectory) {
     renderDirectory();
     byId("directory-details").open = true;
   } else {
+    byId("directory-details").open = false;
+    byId("directory-count").textContent = "";
+    byId("directory-empty").textContent = label("noCommunity");
     byId("directory-list").replaceChildren();
   }
-  document.title = opened ? `${pointStory(opened)[0]} · ${pointStory(opened)[1]} | ${t.title}` : t.title;
-  document.querySelector('meta[name="description"]').content = opened ? pointStory(opened)[2] : t.intro + " " + label("searchHint");
+  document.title = opened ? `${pointStory(opened)[0]} · ${pointStory(opened)[1]} | ${brandTitle}` : fullTitle;
+  document.querySelector('meta[name="description"]').content = opened ? pointStory(opened)[2] : brandIntro + " " + label("searchHint");
   drawStoryCanvases();
   document.dispatchEvent(new Event("map-rendered"));
 }
@@ -541,7 +949,83 @@ function openStory(id) {
 
 function clearFilters() {
   clearAiSearchResults();
+  finderSelectedDistrict = "";
   navigate({ theme: "", district: "", basin: "", query: "", selected: null, story: null });
+}
+
+// Section 1: Senior-Friendly Community Finder event wiring
+const finderEl = byId("my-community-finder");
+if (finderEl) {
+  finderEl.addEventListener("click", event => {
+    if (event.target.closest("#finder-easy-toggle")) {
+      const next = String(document.documentElement.dataset.easy !== "true");
+      document.documentElement.dataset.easy = next;
+      try { localStorage.setItem("flood-map-easy", next); } catch { /* Keep for this page. */ }
+      render();
+      return;
+    }
+    const openPickerBtn = event.target.closest("#finder-open-picker");
+    if (openPickerBtn) {
+      const picker = byId("finder-picker");
+      if (picker) {
+        const wasHidden = picker.hidden;
+        picker.hidden = false;
+        openPickerBtn.setAttribute("aria-expanded", "true");
+        picker.scrollIntoView({ behavior: reduceMotionPref() ? "auto" : "smooth", block: "nearest" });
+        const firstDist = picker.querySelector(".finder-district-btn:not(:disabled)");
+        if (wasHidden && firstDist) firstDist.focus({ preventScroll: true });
+      }
+      return;
+    }
+    const quickCard = event.target.closest(".finder-quick-card[data-kind]");
+    if (quickCard) {
+      const kind = quickCard.dataset.kind;
+      const behavior = reduceMotionPref() ? "auto" : "smooth";
+      if (kind === "rain") {
+        navigate({ theme: "alerts", district: "", basin: "", query: "", selected: null, story: null });
+        focusStoryPanel();
+      } else if (kind === "map") {
+        const mapTarget = byId("map-section");
+        if (mapTarget) mapTarget.scrollIntoView({ behavior, block: "start" });
+        byId("map-scroll")?.focus({ preventScroll: true });
+      } else if (kind === "stories") {
+        navigate({ story: null });
+        focusStoryPanel();
+      } else if (kind === "games") {
+        const hub = byId("interactive-hub");
+        if (hub) hub.scrollIntoView({ behavior, block: "start" });
+        byId("hub-title")?.focus?.({ preventScroll: true });
+      }
+      return;
+    }
+    const distBtn = event.target.closest(".finder-district-btn[data-finder-district]");
+    if (distBtn && !distBtn.disabled) {
+      const distId = distBtn.dataset.finderDistrict;
+      finderSelectedDistrict = state.district === distId ? "" : distId;
+      navigate({ district: finderSelectedDistrict, story: null, selected: null });
+      if (finderSelectedDistrict) {
+        const step2 = byId("finder-step2");
+        if (step2 && !step2.hidden) {
+          step2.scrollIntoView({ behavior: reduceMotionPref() ? "auto" : "smooth", block: "nearest" });
+        }
+      }
+      return;
+    }
+    const commBtn = event.target.closest(".finder-community-btn[data-finder-story]");
+    if (commBtn) {
+      openStory(Number(commBtn.dataset.finderStory));
+    }
+  });
+}
+
+// Item 9: Mobile map Fit-to-Screen toggle
+const mapFitToggle = byId("map-fit-toggle");
+if (mapFitToggle) {
+  mapFitToggle.addEventListener("click", () => {
+    mapFitMode = !mapFitMode;
+    syncMobileMapTools();
+    renderSwipeHint();
+  });
 }
 
 searchInput.addEventListener("focus", showSearchSuggestions);
@@ -669,14 +1153,59 @@ byId("story-jump").addEventListener("click", event => {
 });
 
 function handleStoryLink(event) {
+  // Item 16: smooth scroll to #sp-stories without mutating location.hash (fixes return-to-home bug).
+  const jumpStoriesBtn = event.target.closest("[data-jump-stories]");
+  if (jumpStoriesBtn) {
+    event.preventDefault();
+    const targetSection = byId("sp-stories");
+    if (targetSection) {
+      targetSection.scrollIntoView({ behavior: reduceMotionPref() ? "auto" : "smooth", block: "start" });
+      const titleEl = byId("sp-stories-title");
+      if (titleEl) {
+        if (!titleEl.hasAttribute("tabindex")) titleEl.setAttribute("tabindex", "-1");
+        titleEl.focus({ preventScroll: true });
+      }
+    }
+    return;
+  }
+  const cheerBtn = event.target.closest(".sp-cheer-btn[data-cheer-id]");
+  if (cheerBtn) {
+    const storyId = Number(cheerBtn.dataset.cheerId);
+    const nextCount = typeof incrementCommunityCheer === "function" ? incrementCommunityCheer(storyId) : 1;
+    const copy = typeof storyPageCopy !== "undefined" ? storyPageCopy[t.index] : null;
+    cheerBtn.classList.add("is-cheered");
+    cheerBtn.setAttribute("aria-pressed", "true");
+    const countEl = cheerBtn.querySelector(".sp-cheer-count");
+    if (countEl) {
+      countEl.textContent = String(nextCount);
+      countEl.hidden = false;
+    }
+    const feedback = cheerBtn.closest(".sp-cheer-bar")?.querySelector(".sp-cheer-feedback");
+    if (feedback && copy) {
+      feedback.textContent = copy.cheerThanks(nextCount);
+      feedback.hidden = false;
+    }
+    return;
+  }
   if (event.target.closest("[data-reset]")) {
     clearFilters();
     focusStoryPanel();
     return;
   }
-  const link = event.target.closest("a[data-story], a[data-back]");
+  const link = event.target.closest("a[data-story], a[data-back], a[data-back-map]");
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
+  if (link.hasAttribute("data-back-map")) {
+    navigate({ story: null });
+    const mapTarget = byId("map-section") || document.querySelector(".map-card") || byId("map-scroll");
+    mapTarget?.scrollIntoView({ behavior: reduceMotionPref() ? "auto" : "smooth", block: "start" });
+    const mapTitle = byId("map-title");
+    if (mapTitle) {
+      if (!mapTitle.hasAttribute("tabindex")) mapTitle.setAttribute("tabindex", "-1");
+      mapTitle.focus({ preventScroll: true });
+    }
+    return;
+  }
   if (link.hasAttribute("data-back")) {
     const id = state.story;
     navigate({ story: null });
@@ -689,6 +1218,33 @@ storyPanel.addEventListener("click", handleStoryLink);
 storyPreview.addEventListener("click", handleStoryLink);
 byId("directory").addEventListener("click", handleStoryLink);
 byId("ai-search-note")?.addEventListener("click", handleStoryLink);
+byId("interactive-hub")?.addEventListener("click", handleStoryLink);
+
+const mapScroller = byId("map-scroll");
+if (mapScroller) {
+  let userScrolledMap = false;
+  let scrollOriginLeft = null;
+  const markMapGesture = () => {
+    if (!userScrolledMap) scrollOriginLeft = mapScroller.scrollLeft;
+    userScrolledMap = true;
+  };
+  mapScroller.addEventListener("pointerdown", markMapGesture, { passive: true });
+  mapScroller.addEventListener("touchstart", markMapGesture, { passive: true });
+  mapScroller.addEventListener("wheel", markMapGesture, { passive: true });
+  mapScroller.addEventListener("keydown", event => {
+    if (["ArrowLeft", "ArrowRight", "Home", "End", "PageUp", "PageDown"].includes(event.key)) markMapGesture();
+  });
+  mapScroller.addEventListener("scroll", () => {
+    if (swipeHintDismissed || !userScrolledMap) return;
+    if (Math.abs(mapScroller.scrollLeft - (scrollOriginLeft ?? 0)) <= 8) return;
+    swipeHintDismissed = true;
+    const hint = byId("map-swipe-hint");
+    if (hint) {
+      hint.classList.add("is-dismissed");
+      hint.hidden = true;
+    }
+  }, { passive: true });
+}
 
 byId("home-link").addEventListener("click", event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -703,6 +1259,9 @@ byId("skip-link").addEventListener("click", event => {
 });
 window.addEventListener("popstate", () => {
   state = locationState();
+  finderSelectedDistrict = state.district || "";
+  if (state.story) markCommunityVisited(state.story);
+  else if (state.selected) markCommunityVisited(state.selected);
   render();
 });
 
