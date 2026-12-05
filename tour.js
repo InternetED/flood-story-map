@@ -1,8 +1,6 @@
 "use strict";
 
-// First-visit interactive spotlight tour. Non-modal floating card (<aside id="tour-panel">)
-// paired with a .tour-target highlight ring on the current DOM section and a persistent
-// bottom-left replay button (<button id="tour-launch">). Remembered in localStorage (flood-map-tour).
+// The tour opens from its launch button and highlights one section at a time.
 const tourCopy = [
   {
     open: "新手導覽",
@@ -22,7 +20,7 @@ const tourCopy = [
       ],
       [
         "桃園自主防災島",
-        "點選島上的社區標記認識 41 處自主防災社區，也可切換行政區、水系與六大河川探索。",
+        "點選島上的社區標記認識 41 處自主防災社區，也可依行政區、10 個流域或防災主題篩選。",
         "#map-section",
       ],
       [
@@ -60,7 +58,7 @@ const tourCopy = [
       ],
       [
         "Taoyuan Flood-Resilient Island",
-        "Tap community pins across the island to explore all 41 communities, or filter by district, watershed, and 6 major rivers.",
+        "Tap community pins across the island to explore all 41 communities, or filter by district, one of 10 river basins, or preparedness theme.",
         "#map-section",
       ],
       [
@@ -98,7 +96,7 @@ const tourCopy = [
       ],
       [
         "타오위안 자율방재섬",
-        "지도의 마을 핀을 눌러 41개 자율방재 마을을 살펴보고, 행정구·수계와 6대 하천별로 전환해 보세요.",
+        "지도의 마을 핀을 눌러 41개 자율방재 마을을 살펴보고, 행정구, 10개 유역 또는 방재 주제로 필터링해 보세요.",
         "#map-section",
       ],
       [
@@ -136,7 +134,7 @@ const tourCopy = [
       ],
       [
         "桃園自主防災島",
-        "島マップのピンをタップして41地区を巡り、行政区や水系・六大河川ごとに切り替えて探索できます。",
+        "島マップのピンをタップして41地区を巡り、行政区、10の流域または防災テーマで絞り込めます。",
         "#map-section",
       ],
       [
@@ -160,7 +158,6 @@ const tourCopy = [
 
 (function initTour() {
   const root = document.documentElement;
-  const storeKey = "flood-map-tour";
   let index = 0;
   let panel = null;
   let target = null;
@@ -176,8 +173,6 @@ const tourCopy = [
   const reduceMotion = () =>
     (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
     || root.dataset.access === "true";
-  const remember = () => { try { localStorage.setItem(storeKey, "done"); } catch {} };
-  const seen = () => { try { return localStorage.getItem(storeKey) === "done"; } catch { return true; } };
 
   function syncLaunch() {
     const copy = getCopy();
@@ -213,16 +208,15 @@ const tourCopy = [
     }
   }
 
-  function close(markSeen = true) {
+  function close(restoreFocus = true) {
     clearTarget();
     if (panel) {
       panel.remove();
       panel = null;
     }
     document.removeEventListener("keydown", handleDocKeydown);
-    if (markSeen) remember();
     syncLaunch();
-    if (opener && document.contains(opener)) {
+    if (restoreFocus && opener && document.contains(opener)) {
       opener.focus({ preventScroll: true });
     }
     opener = null;
@@ -276,25 +270,25 @@ const tourCopy = [
     }
 
     const dots = copy.steps.map((_, i) =>
-      `<button type="button" class="tour-dot" data-tour-step="${i}" ${i === index ? 'aria-current="step"' : ""} aria-label="${copy.stepLabel(i + 1, total)}"></button>`
+      `<button type="button" class="tour-dot" data-tour-step="${i}" ${i === index ? 'aria-current="step"' : ""} aria-label="${escapeHtml(copy.stepLabel(i + 1, total))}"></button>`
     ).join("");
 
     panel.setAttribute("aria-label", copy.title);
     panel.innerHTML = `<div class="tour-top">
         <span class="tour-step" aria-hidden="true">${index + 1} / ${total}</span>
-        <span class="sr-only">${copy.stepLabel(index + 1, total)}</span>
-        <div class="tour-dots" role="group" aria-label="${copy.stepLabel(index + 1, total)}">${dots}</div>
-        <button type="button" class="tour-close" data-tour="close" aria-label="${copy.close}">×</button>
+        <span class="sr-only">${escapeHtml(copy.stepLabel(index + 1, total))}</span>
+        <div class="tour-dots" role="group" aria-label="${escapeHtml(copy.stepLabel(index + 1, total))}">${dots}</div>
+        <button type="button" class="tour-close" data-tour="close" aria-label="${escapeHtml(copy.close)}">×</button>
       </div>
-      <h2 id="tour-heading" tabindex="-1">${heading}</h2>
-      <p class="tour-body">${body}</p>
+      <h2 id="tour-heading" tabindex="-1">${escapeHtml(heading)}</h2>
+      <p class="tour-body">${escapeHtml(body)}</p>
       <div class="tour-actions">
-        <button type="button" class="tour-skip" data-tour="skip">${copy.skip}</button>
+        <button type="button" class="tour-skip" data-tour="skip">${escapeHtml(copy.skip)}</button>
         <span class="tour-nav">
-          ${index > 0 ? `<button type="button" class="tour-back" data-tour="back">${copy.back}</button>` : ""}
+          ${index > 0 ? `<button type="button" class="tour-back" data-tour="back">${escapeHtml(copy.back)}</button>` : ""}
           ${index + 1 < total
-            ? `<button type="button" class="tour-next primary" data-tour="next">${copy.next}</button>`
-            : `<button type="button" class="tour-next primary" data-tour="done">${copy.done}</button>`}
+            ? `<button type="button" class="tour-next primary" data-tour="next">${escapeHtml(copy.next)}</button>`
+            : `<button type="button" class="tour-next primary" data-tour="done">${escapeHtml(copy.done)}</button>`}
         </span>
       </div>`;
 
@@ -323,11 +317,4 @@ const tourCopy = [
   });
 
   syncLaunch();
-  if (!seen() && !location.hash.includes("story=") && root.dataset.view !== "detail") {
-    setTimeout(() => {
-      if (!panel && !seen() && !location.hash.includes("story=") && root.dataset.view !== "detail") {
-        start(launch);
-      }
-    }, 900);
-  }
 })();

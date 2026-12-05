@@ -14,7 +14,7 @@ const communityPages = [
    "ja": "大林里"
   },
   "title": {
-   "zh": "網站建置中・基本資料",
+   "zh": "網站建置中‧基本資料",
    "en": "Website under construction · Profile",
    "ko": "웹사이트 구축 중 · 기본 정보",
    "ja": "ウェブサイト構築中・基本情報"
@@ -79,7 +79,7 @@ const communityPages = [
    ],
    "en": [
     "During Typhoon Nari in 2001, the Nankan River surged into Chunri; the flood receded and returned, flooding the area three times in all. Volunteer Yang Meiyu's iron door was warped by the water pressure, basement cars were submerged and Kuaiji Elementary School closed because of flooding. With no preparedness organization, warning system or clear division of labor, residents could only knock on doors one by one.",
-    "After the Nankan River was improved and widened, former village chief You Yongcheng says there has been almost no flooding. The community still operates the Nankan Canal water gate by hand: after a heavy-rain advisory is issued, alert team leader Liao Guokun's team patrols the water level and, following the SOP, closes the intake gate and fully opens the sluice gates to prevent backflow. The irrigation authority has authorized volunteers to operate the gate, and railings have been added.",
+    "After the Nankan River was improved and widened, former village chief You Yongcheng says there has been almost no flooding. The community still operates the Nankan Canal water gate by hand: after a heavy-rain advisory is issued, alert team leader Liao Guokun's team patrols the water level and, following the SOP, closes the intake gate and fully opens the water gates to prevent backflow. The irrigation authority has authorized volunteers to operate the gate, and railings have been added.",
     "Using the QR Code list, volunteer Yang Meiyu and the evacuation team check on vulnerable households door to door, and she once accompanied an anxious elderly woman to Min-Sheng General Hospital. The hospital, a long-term care facility and many businesses support the effort, and upstream and downstream communities work together. Liao Guokun says: “Now it is starting to run smoothly.”"
    ],
    "ko": [
@@ -88,9 +88,9 @@ const communityPages = [
     "자원봉사자 양메이위는 QR코드 명단을 보고 대피반과 함께 보호 대상 가구를 집집마다 확인하며, 불안해하던 할머니를 민성병원으로 모시고 간 적도 있다. 민성병원과 요양 시설, 여러 기업이 오래 지원해 왔고 상·하류 공동체도 연합 방재 체계를 세웠다. 랴오궈쿤은 “이제 궤도에 오르기 시작했다”고 말한다."
    ],
    "ja": [
-    "2001年の台風ナリで南崁渓が急増水し、洪水が春日コミュニティに流れ込んだ。水は引いては戻り、合計三度浸水し、ボランティアの楊美玉の家の鉄門は水圧で変形し、地下の車は水没し、會稽国小学校も冠水で休校になった。当時は自主防災の仕組みも警報システムも明確な役割分担もなく、住民は一軒ずつ戸を叩いて知らせるしかなかった。",
-    "南崁渓の整備と川幅の拡張後、元里長の游詠成は「ほとんど浸水していない」と話す。ただし南崁圳の水門は今も人の手で操作する。警戒班長の廖國坤のチームは、大雨特報が出ると水位を巡回し、SOPに従って取水門を先に閉じ、排砂門を全開にして逆流を防ぐ。農田水利の担当機関がボランティアの水門操作を認め、周囲には柵も設けられた。",
-    "ボランティアの楊美玉は、QRコードの名簿をもとに避難班と各戸を回って要配慮世帯を確認し、不安になった高齢の女性に付き添って敏盛病院へ搬送したこともある。敏盛病院、長期ケア施設、多くの企業が長く支援し、上流・下流の地域も連携している。廖國坤は「やっと軌道に乗ってきた」と話す。"
+    "2001年の台風ナリで南崁渓が急増水し、洪水が春日コミュニティに流れ込んだ。水は引いては戻り、合計三度浸水し、ボランティアの楊美玉の家の鉄門は水圧で変形し、地下の車は水没し、会稽国小学校も冠水で休校になった。当時は自主防災の仕組みも警報システムも明確な役割分担もなく、住民は一軒ずつ戸を叩いて知らせるしかなかった。",
+    "南崁渓の整備と川幅の拡張後、元里長の游詠成は「ほとんど浸水していない」と話す。ただし南崁圳の水門は今も人の手で操作する。警戒班長の廖国坤のチームは、大雨特報が出ると水位を巡回し、SOPに従って取水門を先に閉じ、排砂門を全開にして逆流を防ぐ。農田水利の担当機関がボランティアの水門操作を認め、周囲には柵も設けられた。",
+    "ボランティアの楊美玉は、QRコードの名簿をもとに避難班と各戸を回って要配慮世帯を確認し、不安になった高齢の女性に付き添って敏盛病院へ搬送したこともある。敏盛病院、長期ケア施設、多くの企業が長く支援し、上流・下流の地域も連携している。廖国坤は「やっと軌道に乗ってきた」と話す。"
    ]
   },
   "actions": {
@@ -170,7 +170,7 @@ const communityPages = [
    "zh": "在桃園區龍岡里，納莉颱風時上海路嚴重積水，居民戲稱「上海溪」。然而，居民沒有只把這段經歷留在記憶裡。鄰長在安全地點觀察水位、拍照回報，夫妻志工帶領下一代參與。龍岡里從淹水記憶走向日常監測與家庭傳承。",
    "en": "In Longgang Village, Taoyuan District, during Typhoon Nari, Shanghai Road flooded so badly residents nicknamed it Shanghai Creek. Rather than leave the experience in the past, residents took action. Neighborhood leaders observe water levels from safe places and send photos; volunteer couples involve the next generation. A flood memory has grown into regular monitoring and family-led continuity.",
    "ko": "타오위안구 룽강리에서는 태풍 나리 당시 상하이로가 심하게 잠겨 주민들은 이 길을 ‘상하이천’이라고 농담했다. 하지만 주민들은 이 경험을 기억으로만 남겨 두지 않았다. 이웃 대표들이 안전한 곳에서 수위를 관찰하고 사진을 신고하며 부부 자원봉사자가 다음 세대의 참여를 이끈다. 룽강리는 침수의 기억을 일상적인 관측과 가족의 전승으로 바꾸었다.",
-   "ja": "桃園区龍岡里では、台風ナリのとき上海路がひどく冠水し、住民は冗談で「上海渓」と呼んだ。しかし、住民はこの経験を記憶の中にとどめるだけにはしなかった。鄰長（近隣の世話役）は安全な場所で水位を観察して写真を撮って報告し、ボランティアの夫婦が次の世代の参加を促している。龍岡里は浸水の記憶から、日常的な観測と家族による継承へと歩みを進めた。"
+   "ja": "桃園区龍岡里では、台風ナリのとき上海路がひどく冠水し、住民は冗談で「上海渓」と呼んだ。しかし、住民はこの経験を記憶の中にとどめるだけにはしなかった。隣長（近隣の世話役）は安全な場所で水位を観察して写真を撮って報告し、ボランティアの夫婦が次の世代の参加を促している。龍岡里は浸水の記憶から、日常的な観測と家族による継承へと歩みを進めた。"
   },
   "paragraphs": {
    "zh": [
@@ -189,9 +189,9 @@ const communityPages = [
     "수위를 가장 적극적으로 신고하는 이웃 대표 가운데 상당수가 태풍 나리 피해 가구다. 샤오아이위안 이장은 조직을 통합하고 궈즈링 부지휘관은 자원봉사자와 교육 훈련을 잇고 있으며, 전임 이장 저우위수는 치수 경험을 보탠다. 가장 큰 과제는 자원봉사자의 고령화로 상당수가 65세 이상이어서 자녀와 배우자의 참여를 권하며, ‘상하이천’이 윗세대의 기억으로만 남기를 바란다."
    ],
    "ja": [
-    "2001年（民國90年）の台風ナリは台湾に49時間余りとどまり、茄苳渓の洪水で上海路の通り全体が胸の高さまで冠水し、水深は150センチに達した。住民は「上海渓」と冗談で呼んだ。低地の江南十街・十一街はほとんど水没した。",
-    "被災後、里は排水設計を見直して水利当局に働きかけ、上海路へ一気に流れ込んでいた水は流れに沿うよう導水し直された。宏泰橋は橋脚のないアーチ橋に建て替えられ、鉄道高架の下には新たに暗渠が設けられた。2024年に自主防災コミュニティに加わり、LINEグループを作って「水情看桃園」アプリとも組み合わせ、茄苳渓沿いや高層階に住む鄰長が自ら水位を報告している。",
-    "熱心に水位を報告する鄰長には、台風ナリの被災者が多い。蕭愛圓里長は組織をまとめ、郭志玲副指揮官はボランティアと研修をつなぎ、前里長の周玉樹さんは治水の経験を伝えている。今の最大の課題はボランティアの高齢化で、多くが65歳以上のため、子どもや配偶者の参加を促し、「上海渓」を上の世代の記憶にとどめたいと願っている。"
+    "2001年（民国90年）の台風ナリは台湾に49時間余りとどまり、茄苳渓の洪水で上海路の通り全体が胸の高さまで冠水し、水深は150センチに達した。住民は「上海渓」と冗談で呼んだ。低地の江南十街・十一街はほとんど水没した。",
+    "被災後、里は排水設計を見直して水利当局に働きかけ、上海路へ一気に流れ込んでいた水は流れに沿うよう導水し直された。宏泰橋は橋脚のないアーチ橋に建て替えられ、鉄道高架の下には新たに暗渠が設けられた。2024年に自主防災コミュニティに加わり、LINEグループを作って「水情看桃園」アプリとも組み合わせ、茄苳渓沿いや高層階に住む隣長が自ら水位を報告している。",
+    "熱心に水位を報告する隣長には、台風ナリの被災者が多い。蕭愛圓里長は組織をまとめ、郭志玲副指揮官はボランティアと研修をつなぎ、前里長の周玉樹さんは治水の経験を伝えている。今の最大の課題はボランティアの高齢化で、多くが65歳以上のため、子どもや配偶者の参加を促し、「上海渓」を上の世代の記憶にとどめたいと願っている。"
    ]
   },
   "actions": {
@@ -211,7 +211,7 @@ const communityPages = [
     "다음 세대 자원봉사자 양성"
    ],
    "ja": [
-    "鄰長が水位を報告",
+    "隣長が水位を報告",
     "夫婦でボランティア",
     "二世代目の人材育成"
    ]
@@ -233,7 +233,7 @@ const communityPages = [
     "2세대 방재 자원봉사자 양성과 계승"
    ],
    "ja": [
-    "鄰長が自ら水位を観測・報告",
+    "隣長が自ら水位を観測・報告",
     "ボランティアの夫婦が共に参加",
     "二世代目の防災ボランティアの育成と継承"
    ]
@@ -258,13 +258,13 @@ const communityPages = [
    "zh": "沿著老街溪，把防災教給下一代",
    "en": "Teaching the Next Generation Flood Preparedness Along Laojie Creek",
    "ko": "라오제천을 따라 다음 세대에 방재를 가르치다",
-   "ja": "老街溪に沿って、次の世代に防災を伝える"
+   "ja": "老街渓に沿って、次の世代に防災を伝える"
   },
   "lead": {
    "zh": "在平鎮區水頭伯公福德祠發展協會，豪雨前需沿老街溪水路巡查，居民也希望孩子理解環境。然而，居民沒有只把這段經歷留在記憶裡。資深志工分享巡查經驗，帶新榮國小學童沿溪認識環境與防災。水頭伯公把地方經驗變成跨世代的防災教育。",
    "en": "In Shuitou Bogong Fude Temple Development Association, Pingzhen District, before heavy rain, the community inspects Laojie Creek and wants children to understand their environment. Rather than leave the experience in the past, residents took action. Senior volunteers share patrol experience and guide Xinrong Elementary School pupils on educational walks along the creek. Local knowledge becomes disaster education passed between generations.",
    "ko": "핑전구 수이터우보궁 푸더사 발전협회에서는 폭우 전에 라오제천 물길을 점검해야 하고 주민들은 아이들도 환경을 이해하길 바란다. 하지만 주민들은 이 경험을 기억으로만 남겨 두지 않았다. 경험 많은 자원봉사자들이 순찰 경험을 나누고 신룽초등학교 학생들과 하천을 따라 환경과 방재를 배운다. 수이터우보궁은 지역의 경험을 세대를 잇는 방재교육으로 바꾸었다.",
-   "ja": "平鎮区の水頭伯公福徳祠発展協会では、豪雨の前に老街溪の水路を巡回する必要があり、住民は子どもたちにも環境を理解してほしいと考えています。それでも住民は、この経験を記憶にとどめるだけではありませんでした。経験豊富なボランティアが巡回の経験を伝え、新栄小学校の児童と川沿いを歩いて環境と防災を学びます。水頭伯公は、地域の経験を世代を超えた防災教育に変えました。"
+   "ja": "平鎮区の水頭伯公福徳祠発展協会では、豪雨の前に老街渓の水路を巡回する必要があり、住民は子どもたちにも環境を理解してほしいと考えています。それでも住民は、この経験を記憶にとどめるだけではありませんでした。経験豊富なボランティアが巡回の経験を伝え、新栄小学校の児童と川沿いを歩いて環境と防災を学びます。水頭伯公は、地域の経験を世代を超えた防災教育に変えました。"
   },
   "paragraphs": {
    "zh": [
@@ -275,7 +275,7 @@ const communityPages = [
    "en": [
     "Whenever rain begins, former village chief Wen Hsiu-ying of Guangxing Village rides her motorbike around the community, needing to see for herself where the Laojie Creek, irrigation ditches and lanes are flooding or draining poorly. She has done this for over ten years. In the early days, drainage along the creek was poor, so she pushed for river and drainage improvements while leading volunteers to patrol and clear ditches.",
     "Wang Sheng-chung, who later became commander of the community flood preparedness team, watched the creek’s restoration progress, and together with years of patrols and ditch clearing the flooding gradually eased. Now, as soon as a heavy-rain forecast is issued, each team inspects drains in its assigned zone, clears blockages and reports to the command center. Volunteer Fan-chiang Feng-li says, “We have teams, and every team has its own area”; people act almost on their own without being called one by one.",
-    "As the community has long tended Laojie Creek, this care has reached Xinrong Elementary School: pupils join volunteers to clear ditches and walk along the creek, and also take part in water-quality testing and mosaic making. Academic affairs director Liao Hsueh-ming hopes the school can one day also serve as a community evacuation site. Once children understand that the river must be cared for and ditches must not be blocked, flood preparedness has a next generation."
+    "As the community has long tended Laojie Creek, this care has reached Xinrong Elementary School: pupils join volunteers to clear ditches and walk along the creek, and also take part in water-quality testing and mosaic making. Director of student affairs Liao Hsueh-ming hopes the school can one day also serve as a community evacuation site. Once children understand that the river must be cared for and ditches must not be blocked, flood preparedness has a next generation."
    ],
    "ko": [
     "광싱리 전 이장 원슈잉은 비가 내리기 시작하면 오토바이로 마을을 돌며 라오제천, 수로, 골목 어디에 물이 고이고 배수가 안 되는지 직접 확인해야 마음이 놓인다. 이렇게 10여 년을 다녔다. 초기에는 하천 주변 배수가 좋지 않아, 그는 하천과 배수 개선을 요청하는 한편 자원봉사자들과 순찰하고 배수로를 정비했다.",
@@ -283,9 +283,9 @@ const communityPages = [
     "공동체가 오랫동안 라오제천을 가꾸면서 이 활동은 신룽초등학교로도 이어졌다. 학생들은 자원봉사자와 배수로를 치우고 하천을 따라 걸으며 수질 검사와 모자이크 작업에도 참여한다. 학무 주임 랴오쉐밍은 신룽초등학교가 앞으로 공동체의 대피 거점도 되길 바란다. 아이들이 하천을 지켜야 하고 배수로를 막아서는 안 된다는 것을 이해하면 방재에는 다음 세대가 생긴다."
    ],
    "ja": [
-    "広興里の前里長・温秀英さんは、雨が降り始めると原付で地区を回り、老街溪や水路、路地のどこで水がたまり、排水が悪いかを自分の目で確かめないと安心できません。そうして10年以上走り続けてきました。当初は老街溪沿いの排水が悪く、河川と排水の改善を求めながら、ボランティアと巡回や側溝清掃を行いました。",
-    "のちに自主防災の指揮官を引き継いだ王勝崇さんは、老街溪の整備が少しずつ進むのを見届け、長年の巡回と側溝清掃も重なって水害が徐々に減りました。いまは大雨予報が出ると、各班が責任区域の排水を巡回して詰まりを取り除き、指揮センターに報告します。ボランティアの范姜鳳麗さんは「班に分かれていて、どの班にも担当の区域があります」と話し、一人ひとり呼ばなくてもほぼ自発的に動きます。",
-    "地区が長年老街溪を整えてきた取り組みは、新栄小学校にも広がりました。児童はボランティアと側溝を掃除し、老街溪沿いを歩き、水質検査やモザイク貼りにも参加します。教務主任の廖学明さんは、将来新栄小学校が地区の避難拠点にもなることを期待しています。子どもたちが川を守る大切さや側溝を詰まらせてはいけない理由を理解すれば、防災には次の世代が生まれます。"
+    "広興里の前里長・温秀英さんは、雨が降り始めると原付で地区を回り、老街渓や水路、路地のどこで水がたまり、排水が悪いかを自分の目で確かめないと安心できません。そうして10年以上走り続けてきました。当初は老街渓沿いの排水が悪く、河川と排水の改善を求めながら、ボランティアと巡回や側溝清掃を行いました。",
+    "のちに自主防災の指揮官を引き継いだ王勝崇さんは、老街渓の整備が少しずつ進むのを見届け、長年の巡回と側溝清掃も重なって水害が徐々に減りました。いまは大雨予報が出ると、各班が責任区域の排水を巡回して詰まりを取り除き、指揮センターに報告します。ボランティアの范姜鳳麗さんは「班に分かれていて、どの班にも担当の区域があります」と話し、一人ひとり呼ばなくてもほぼ自発的に動きます。",
+    "地区が長年老街渓を整えてきた取り組みは、新栄小学校にも広がりました。児童はボランティアと側溝を掃除し、老街渓沿いを歩き、水質検査やモザイク貼りにも参加します。生徒指導主任の廖学明さんは、将来新栄小学校が地区の避難拠点にもなることを期待しています。子どもたちが川を守る大切さや側溝を詰まらせてはいけない理由を理解すれば、防災には次の世代が生まれます。"
    ]
   },
   "actions": {
@@ -327,7 +327,7 @@ const communityPages = [
     "공동체와 학교의 세대 간 방재 전승"
    ],
    "ja": [
-    "学校と老街溪の環境散策学習",
+    "学校と老街渓の環境散策学習",
     "豪雨前のボランティア自主巡回",
     "地域と学校による世代を超えた防災の継承"
    ]
@@ -335,7 +335,7 @@ const communityPages = [
   "profile": {
    "district": "平鎮區",
    "type": "都會型",
-   "founded": null,
+   "founded": 2020,
    "population": null
   }
  },
@@ -350,7 +350,7 @@ const communityPages = [
    "ja": "義民里"
   },
   "title": {
-   "zh": "網站建置中・基本資料與照片",
+   "zh": "網站建置中‧基本資料與照片",
    "en": "Website under construction · Profile and photos",
    "ko": "웹사이트 구축 중 · 기본 정보와 사진",
    "ja": "ウェブサイト構築中・基本情報と写真"
@@ -382,7 +382,7 @@ const communityPages = [
   "profile": {
    "district": "平鎮區",
    "type": "都會型",
-   "founded": null,
+   "founded": 2026,
    "population": null
   }
  },
@@ -522,7 +522,7 @@ const communityPages = [
     "은퇴한 주민 린쭝완은 수해 뒤 정비 현장을 지나다 합류했으며 “자원봉사는 기꺼이 하는 일”이라고 말했다. 뤄메이잉 부부가 오랫동안 헌신했고 아들 황웨이원도 부모의 영향으로 자원봉사자가 되었다. 셰자슈는 광밍초등학교에서 방재 지식도 나누었다. 10년간 가장 큰 변화는 주민 사이에 쌓인 신뢰와 정이다."
    ],
    "ja": [
-    "南興地区は南崁溪のほとりにあります。里長の謝佳秀さんは、ナリ台風のとき南崁溪の水勢が激しく、一部で浸水し、車が流され橋も傷んだのに、住民は見ているだけで対応の仕方が分からなかったと振り返ります。南福街255巷の地下道は地形が低く、豪雨で水がたまりやすいため、水位を監視し、道路の遮断ゲートを閉めて車の進入を止める必要があります。",
+    "南興地区は南崁渓のほとりにあります。里長の謝佳秀さんは、ナリ台風のとき南崁渓の水勢が激しく、一部で浸水し、車が流され橋も傷んだのに、住民は見ているだけで対応の仕方が分からなかったと振り返ります。南福街255巷の地下道は地形が低く、豪雨で水がたまりやすいため、水位を監視し、道路の遮断ゲートを閉めて車の進入を止める必要があります。",
     "2016年（民国105年）から、地区は警戒班・誘導班・収容班に分かれた自主防災組織を少しずつ整えました。豪雨や台風の警報が出ると、ボランティアは早めに巡回して側溝を掃除し、指定地点で水位を観測して指揮官へ段階的に報告します。収容班は避難する住民を落ち着かせ、お茶や軽食、基本的な医療用品を用意します。",
     "退職した住民の林宗萬さんは、災害後の片付けの現場を通りかかって参加し、「ボランティアは心から進んでやるものです」と話します。羅梅英さん夫妻は長年活動し、息子の黄尉文さんも両親の影響でボランティアになりました。謝佳秀さんは光明小学校で防災の知識も伝えています。10年間で最も大きな変化は、住民同士の信頼と絆が育ったことです。"
    ]
@@ -616,9 +616,9 @@ const communityPages = [
     "마을 사무소는 아파트 관리위원장과 총무를 통해 연락망을 만들어 호우 정보를 단지별로 주민에게 신속히 전하고, 지역 기업과 협력해 물자 지원망도 만들고 있다. 평소에는 이웃 대표가 정보를 제공하고 마을 사무소가 보호 대상 가구를 먼저 방문한다. 많은 자원봉사자가 은퇴한 어르신이며, 쉬차오융은 “우리는 이제 잘 자는데 이장은 잠을 못 잔다”고 농담한다. 큰비가 올 때마다 이장이 가장 먼저 현장에 나오기 때문이다."
    ],
    "ja": [
-    "南榮里はかつて農地が多く、南崁溪の両岸にはまとまった堤防がなく、住民と川の距離は近かった。台風ナリの年は、川幅が狭く堤防も不十分で、洪水が岸を越えて付近の住宅が大規模に浸水した。その後、高速道路と中正路の開発が進み、農地は集合住宅に変わり、農村型の集落から都市型の地域に移り変わった。新南路、河底地区、インターチェンジ近くの長榮ビル一帯が、豪雨のとき最も注意すべき場所である。",
-    "自主防災に加わってから、卓宗賢里長が指揮官、郭文俊さんが副指揮官を務め、徐朝勇さんが避難誘導の疏散班、莊連和さんが誘導班を担当し、これまで里長一人で対応していたことを、分担と訓練のあるチームの仕事に変えた。豪雨警報が出ると、チームは以前冠水した場所の巡回を強化し、南崁溪の水位を確認し、排水口の落ち葉やごみを取り除く。",
-    "里事務所はマンションの管理委員長や管理人を通じて連絡網をつくり、豪雨の情報を各マンションからすばやく住民に転送し、地元企業とも協力して物資支援のネットワークを築いている。平時は鄰長（近隣の世話役）が情報を寄せ、里事務所が要配慮世帯を訪問する。多くのボランティアは退職した高齢者で、徐朝勇さんは「今は私たちはよく眠れるが、里長は眠れない」と笑う。大雨のたびに里長が真っ先に現場へ駆けつけるからだ。"
+    "南榮里はかつて農地が多く、南崁渓の両岸にはまとまった堤防がなく、住民と川の距離は近かった。台風ナリの年は、川幅が狭く堤防も不十分で、洪水が岸を越えて付近の住宅が大規模に浸水した。その後、高速道路と中正路の開発が進み、農地は集合住宅に変わり、農村型の集落から都市型の地域に移り変わった。新南路、河底地区、インターチェンジ近くの長榮ビル一帯が、豪雨のとき最も注意すべき場所である。",
+    "自主防災に加わってから、卓宗賢里長が指揮官、郭文俊さんが副指揮官を務め、徐朝勇さんが避難誘導の疏散班、莊連和さんが誘導班を担当し、これまで里長一人で対応していたことを、分担と訓練のあるチームの仕事に変えた。豪雨警報が出ると、チームは以前冠水した場所の巡回を強化し、南崁渓の水位を確認し、排水口の落ち葉やごみを取り除く。",
+    "里事務所はマンションの管理委員長や管理人を通じて連絡網をつくり、豪雨の情報を各マンションからすばやく住民に転送し、地元企業とも協力して物資支援のネットワークを築いている。平時は隣長（近隣の世話役）が情報を寄せ、里事務所が要配慮世帯を訪問する。多くのボランティアは退職した高齢者で、徐朝勇さんは「今は私たちはよく眠れるが、里長は眠れない」と笑う。大雨のたびに里長が真っ先に現場へ駆けつけるからだ。"
    ]
   },
   "actions": {
@@ -668,7 +668,7 @@ const communityPages = [
   "profile": {
    "district": "蘆竹區",
    "type": "都會型",
-   "founded": null,
+   "founded": 2025,
    "population": null
   }
  },
@@ -712,7 +712,7 @@ const communityPages = [
    "ja": [
     "永平里は楊梅の市街地にあり、工場、住宅、学校、宗教施設が入り組んでいる。数年前の豪雨で、完全には通っていなかった排水溝が木板、油の塊、工事廃材でふさがり、永美路はたちまち冠水した。水には油の塊が混じり、臭くて滑りやすかった。陶其瑞里長は、下水道工事の際に大量の型枠や木材が排水系統に流れ込んだこと、一部の排水管が細すぎて詰まりやすいことを突き止めた。",
     "彼は清掃隊に全面的な浚渫を頼み、細すぎる排水管を暗渠に改めるよう働きかけ、以来浸水はない。自主防災コミュニティに加わってから、都市発展局に空き地の認養を申請し、整地と草刈りの際に雑草の下に隠れた排水口を偶然見つけた。二年かけて土地を整え排水を通した結果、今はきれいな緑地になり、冠水しやすい場所も一つ減った。",
-    "70歳のボランティア、范妙圓さんは毎週月曜、ケア拠点の講座のあとにトングとほうきを持って裏路地を巡回する。「浸水が怖くなるほど」経験したので、やっと改善された水路を大切にしたいという。里にはもともとケア拠点、環境ボランティア隊、鄰長（近隣の世話役）の仕組みがあり、自主防災に加わってそれらをつないだ。環境ボランティアは七、八の班に分かれて七十人余りで、毎月決まって街を掃除している。"
+    "70歳のボランティア、范妙圓さんは毎週月曜、ケア拠点の講座のあとにトングとほうきを持って裏路地を巡回する。「浸水が怖くなるほど」経験したので、やっと改善された水路を大切にしたいという。里にはもともとケア拠点、環境ボランティア隊、隣長（近隣の世話役）の仕組みがあり、自主防災に加わってそれらをつないだ。環境ボランティアは七、八の班に分かれて七十人余りで、毎月決まって街を掃除している。"
    ]
   },
   "actions": {
@@ -807,8 +807,8 @@ const communityPages = [
     "2019년 태풍 리치마 때 83세의 우우슝은 5층 옥상에 올라 물 상황을 살피다 강풍에 날려 떨어질 뻔했고, “너무 위험한 곳에는 가지 마세요”라고 당부한다. 지금 볜저우리는 상류의 후이지리, 춘르리와 LINE 단체방으로 공동 대응하며, 환경 자원봉사자 약 280명과 순찰대원 약 100명이 있고 지역 기업 황자식품도 도시락과 물자를 바로 제공할 수 있다."
    ],
    "ja": [
-    "2001年（民國90年）の台風ナリで南崁溪が増水して堤防が決壊し、五百戸あまりの住宅が浸水、最も深いところで一メートルに達した。住民は一軒ずつ戸をたたいて知らせ合うしかなかった。2012年には南通橋が洪水で流され、住民が「通りにくい橋」と冗談で呼んでいたこの橋は、橋脚のない設計で再建されて「新春橋」と改称された。",
-    "汴洲里は2016年に自主防災コミュニティを立ち上げた。大規模な排水工事は市政府に任せ、小さな水路や日常の環境はボランティアが維持する。警戒班は豪雨警報を受けるとすぐ巡回に出て、環境ボランティアは「鄰」ごとに毎月少なくとも一、二回水路を掃除する。里事務所、地域発展協会、鄰長（近隣の世話役）、巡守隊、ケア拠点が一つの体制に組み込まれ、里長が指揮官を務める。",
+    "2001年（民国90年）の台風ナリで南崁渓が増水して堤防が決壊し、五百戸あまりの住宅が浸水、最も深いところで一メートルに達した。住民は一軒ずつ戸をたたいて知らせ合うしかなかった。2012年には南通橋が洪水で流され、住民が「通りにくい橋」と冗談で呼んでいたこの橋は、橋脚のない設計で再建されて「新春橋」と改称された。",
+    "汴洲里は2016年に自主防災コミュニティを立ち上げた。大規模な排水工事は市政府に任せ、小さな水路や日常の環境はボランティアが維持する。警戒班は豪雨警報を受けるとすぐ巡回に出て、環境ボランティアは「隣」ごとに毎月少なくとも一、二回水路を掃除する。里事務所、地域発展協会、隣長（近隣の世話役）、巡守隊、ケア拠点が一つの体制に組み込まれ、里長が指揮官を務める。",
     "2019年の台風レキマでは、83歳の呉武雄さんが五階の屋上に上がって水位を観察し、強風で危うく落ちそうになった。彼は「危なすぎる場所には行かないで」と呼びかける。いま汴洲里は上流の会稽里・春日里とLINEグループで連携し、環境ボランティア約280人、巡守隊員約100人を擁する。地元企業の皇佳食品も弁当や物資をすぐ提供できる。"
    ]
   },
@@ -989,7 +989,7 @@ const communityPages = [
     "民國107年里長改選後，邱榮正理事長與核心幹部成立永福愛鄉土成長發展協會，讓防災工作不受選舉影響。一〇二巷的張先生原本只會抱怨，經志工兩次登門清溝，加上民國110年積水槽完工，如今他每天主動巡視出水口。社區的改變，來自居民願意多做一步。"
    ],
    "en": [
-    "In 2012, floodwater poured into Yongfu through the Xinjie Creek system and the Daniulan branch canal, reaching 120 cm and even floating a round wooden table weighing several hundred kilograms. The community had no flood preparedness organization then; after losing power and water, residents could only ask friends elsewhere for help. In 2018, a sudden afternoon storm sent the water near Yongfu Bridge surging, and a construction excavator was swept 500 meters away.",
+    "In 2012, floodwater poured into Yongfu Village through the Xinjie Creek system and the Daniulan branch canal, reaching 120 cm and even floating a round wooden table weighing several hundred kilograms. The community had no flood preparedness organization then; after losing power and water, residents could only ask friends elsewhere for help. In 2018, a sudden afternoon storm sent the water near Yongfu Bridge surging, and a construction excavator was swept 500 meters away.",
     "Guide team leader Feng Yaolang provides the auto repair shop he has run for years free of charge as the assembly point. Whenever a typhoon or heavy-rain warning is issued, volunteers gather there first to plan patrol routes and assign tasks. The community also works with National Central University's Department of Earth Sciences: volunteers take students to lift heavy drain covers and learn to clear silt, passing preparedness experience on.",
     "After the 2018 village chief election, chairman Qiu Rongzheng and core members founded the Yongfu Association for Hometown Growth and Development so that community flood preparedness would not be interrupted by elections. A resident on Lane 102 who used to only complain now inspects the drain outlet every day, after volunteers cleared his ditch twice and a retention tank was completed in 2021. The community's change comes from residents willing to do one step more."
    ],
@@ -1072,7 +1072,7 @@ const communityPages = [
   },
   "lead": {
    "zh": "在中壢區永福里，面對積淹水與弱勢住戶需求，過去里長往往得一人奔走。然而，居民沒有只把這段經歷留在記憶裡。志工發現獨居長者屋頂漏水，聯繫慈濟與公益修繕團隊協助改善。永福里把災害預防與平日關懷結合，讓需要幫助的人不被漏接。",
-   "en": "In Yongfu Village, Zhongli District, flooding and vulnerable residents’ needs once left the village chief handling many problems alone. Rather than leave the experience in the past, residents took action. Volunteers identify a leaking roof at a senior resident’s home and connect with Tzu Chi and charitable repair teams. Yongfu combines prevention with everyday care so that no one in need is overlooked.",
+   "en": "In Yongfu Village, Zhongli District, flooding and vulnerable residents’ needs once left the village chief handling many problems alone. Rather than leave the experience in the past, residents took action. Volunteers identify a leaking roof at a senior resident’s home and connect with Tzu Chi and charitable repair teams. Yongfu Village combines prevention with everyday care so that no one in need is overlooked.",
    "ko": "중리구 융푸리에서는 침수와 취약 가구의 요구에 대응하려면 과거에는 이장 혼자 이곳저곳 뛰어다녀야 했다. 하지만 주민들은 이 경험을 기억으로만 남겨 두지 않았다. 자원봉사자들이 홀로 사는 어르신 집의 지붕 누수를 발견하고 츠지 재단과 공익 수리팀에 연락해 보수를 돕는다. 융푸리는 재해 예방과 일상 돌봄을 결합해 도움이 필요한 주민을 놓치지 않는다.",
    "ja": "中壢区永福里では、冠水や配慮が必要な世帯への対応で、かつては里長が一人で駆け回らざるをえなかった。しかし住民は、この経験を記憶にとどめただけではなかった。ボランティアが独居高齢者宅の屋根の雨漏りに気づき、慈済や公益の修繕チームに連絡して改善を支えた。永福里は災害予防と日常のケアを結び付け、支えを必要とする人を取りこぼさない。"
   },
@@ -1178,7 +1178,7 @@ const communityPages = [
    ],
    "en": [
     "During Typhoon Talim in 2012, Jiadong Creek surged. Containers, pigs and sheep washed down from an upstream warehouse park and livestock farm jammed in front of the Yong'an Road bridge piers, and the water backed up into residential areas, leaving some residents trapped at home for two days. Xu Shunyong's home was among the hardest hit.",
-    "After the flood, Xu Shunyong installed several surveillance cameras at home. During heavy rain he watches the screens through the night, goes to inspect at any anomaly and posts photos to the LINE group; Village Chief Jiang Mingyue calls him the village's “third eye.” Zhongcheng only formally established its community flood preparedness in 2024; training and drills gradually familiarized volunteers with their posts.",
+    "After the flood, Xu Shunyong installed several surveillance cameras at home. During heavy rain he watches the screens through the night, goes to inspect at any anomaly and posts photos to the LINE group; Village Chief Jiang Mingyue calls him the village's “third eye.” Zhongcheng Village only formally established its community flood preparedness in 2024; training and drills gradually familiarized volunteers with their posts.",
     "Now, when heavy-rain messages appear in the LINE group, someone patrols, someone checks water levels and someone photographs and reports. “It used to be passive; now it is active,” says Jiang. Flooding hot spots have shifted to the Fenghe Park rezoning area, where Jiang clears drain openings in the rain and takes photos to city authorities; the drains nearby were later deepened and enlarged."
    ],
    "ko": [
@@ -1281,8 +1281,8 @@ const communityPages = [
     "마을에 등록된 취약 가구는 대부분 홀로 사는 어르신과 거동이 불편한 주민으로, 돌봄 거점 자원봉사자들이 평소 꾸준히 방문하며, 마트와 빵집, 오리구이 가게 등 기업과 사찰의 물품도 함께 전한다. 왕궈둥 이장이 새벽에 LINE으로 집합을 알려도 불평하는 사람이 없다. 그는 10년 방재를 떠받친 것은 기꺼이 나서는 주민들이라고 말한다."
    ],
    "ja": [
-    "瑞發里には、桃園では珍しい馬祖会館があります。かつては馬祖、金門、客家など各地から移り住んだ住民が集まり、空軍の戦備用滑走路や軍事施設があった場所でもあります。都市の発展とともに、兵営や農地は住宅、公園、市民活動センターに変わりましたが、里を流れる灌漑用水路や溜め池、排水系統は今も住民の暮らしに深く関わっています。",
-    "10年前、瑞發里は市政府と専門チームの指導を受けて自主防災の組織を立ち上げました。豪雨や台風の警報が出る前に、警戒班や誘導班などの各班のボランティアがまず集合し、里長とともに溜め池、水門、水位観測所、大型排水溝を巡回して、水位を確認し、詰まりを取り除きます。市民活動センターの屋上には雨量と水位の観測機器もあります。",
+    "瑞発里には、桃園では珍しい馬祖会館があります。かつては馬祖、金門、客家など各地から移り住んだ住民が集まり、空軍の戦備用滑走路や軍事施設があった場所でもあります。都市の発展とともに、兵営や農地は住宅、公園、市民活動センターに変わりましたが、里を流れる灌漑用水路や溜め池、排水系統は今も住民の暮らしに深く関わっています。",
+    "10年前、瑞発里は市政府と専門チームの指導を受けて自主防災の組織を立ち上げました。豪雨や台風の警報が出る前に、警戒班や誘導班などの各班のボランティアがまず集合し、里長とともに溜め池、水門、水位観測所、大型排水溝を巡回して、水位を確認し、詰まりを取り除きます。市民活動センターの屋上には雨量と水位の観測機器もあります。",
     "里に登録された要配慮世帯は、独居の高齢者や行動が不自由な人が多く、ケア拠点のボランティアが普段から訪問を続けています。スーパー、パン屋、北京ダックの店などの企業や廟からの物資も届けます。王国棟里長が未明にLINEで招集しても、不満を言う人はいません。彼は、10年の防災を支えたのは、自ら進んで立ち上がる住民たちだと考えています。"
    ]
   },
@@ -1333,7 +1333,7 @@ const communityPages = [
   "profile": {
    "district": "八德區",
    "type": "郊區型",
-   "founded": null,
+   "founded": 2021,
    "population": null
   }
  },
@@ -1353,14 +1353,14 @@ const communityPages = [
    "ja": "被災世帯から、農村を守る人へ"
   },
   "lead": {
-   "zh": "在八德區白鷺里，豪雨使加苳溪潰堤，農田與道路被水淹沒，居民站在及膝積水旁。然而，居民沒有只把這段經歷留在記憶裡。曾經受災的居民轉身成為志工；有人清落葉、有人拍水位、有人探視行動不便長者。白鷺里把農村水系巡查、環境清潔與長者關懷串成一張安全網。",
-   "en": "In Bailu Village, Bade District, heavy rain once breached the banks of Jiadong Creek, flooding farmland and roads and leaving residents standing beside knee-deep water. Instead of simply remembering the damage, some affected residents became volunteers. They clear fallen leaves, photograph water levels, and check on older neighbors with limited mobility. Bailu has linked rural waterway inspections, environmental upkeep, and care for older residents into one community safety network.",
+   "zh": "在八德區白鷺里，豪雨使茄苳溪潰堤，農田與道路被水淹沒，居民站在及膝積水旁。然而，居民沒有只把這段經歷留在記憶裡。曾經受災的居民轉身成為志工；有人清落葉、有人拍水位、有人探視行動不便長者。白鷺里把農村水系巡查、環境清潔與長者關懷串成一張安全網。",
+   "en": "In Bailu Village, Bade District, heavy rain once breached the banks of Jiadong Creek, flooding farmland and roads and leaving residents standing beside knee-deep water. Instead of simply remembering the damage, some affected residents became volunteers. They clear fallen leaves, photograph water levels, and check on older neighbors with limited mobility. Bailu Village has linked rural waterway inspections, environmental upkeep, and care for older residents into one community safety network.",
    "ko": "바더구 바이루리에서는 폭우로 자둥시 제방이 무너져 농경지와 도로가 침수되고, 주민들은 무릎까지 차오른 물 앞에 서 있어야 했다. 그러나 이 경험을 기억으로만 남겨 두지 않았다. 피해를 겪은 주민들이 자원봉사자로 나섰다. 누군가는 낙엽을 치우고, 누군가는 수위를 촬영하며, 또 다른 이는 거동이 불편한 어르신을 찾아뵌다. 바이루리는 농촌 수로 점검과 환경 정비, 어르신 돌봄을 하나의 안전망으로 엮었다.",
    "ja": "八徳区白鷺里では、豪雨で加苳渓が決壊し、農地と道路が水に浸かり、住民は膝まで達する水のそばに立ち尽くしました。しかし住民は、この経験を記憶にとどめるだけではありませんでした。被災した住民がボランティアとなり、落ち葉を片づける人、水位を撮影する人、行動が不自由な高齢者を訪ねる人がいます。白鷺里は、農村の水系の巡回、環境の清掃、高齢者へのケアをひとつの安全網にまとめました。"
   },
   "paragraphs": {
    "zh": [
-    "白鷺里約三百六十公頃，是八德區面積最大的里，農田、埤塘與蔬菜產區密布，加苳溪、東門溪與長坡溪三條水系穿越全里。民國100年（2011）的豪雨，短時間降下四百多毫米，加苳溪潰堤，超過半數區域淹水，里辦公處外也積水及膝。",
+    "白鷺里約三百六十公頃，是八德區面積最大的里，農田、埤塘與蔬菜產區密布，茄苳溪、東門溪與長坡溪三條水系穿越全里。民國100年（2011）的豪雨，短時間降下四百多毫米，茄苳溪潰堤，超過半數區域淹水，里辦公處外也積水及膝。",
     "自主防災社區成立後，豪雨來臨時，防災隊員依負責區域巡查溪流、水門與排水溝，主動回報水位與積水，里辦公處能第一時間掌握狀況。環保志工每兩個禮拜固定清掃一次，連積水容器也一併清空。黃慶玉里長總提醒志工：「安全最重要」。",
     "許多志工曾是受災戶，如今把受災經驗分享給居民。里內十多位保全戶多為高齡或行動不便長者，志工平日以共餐、送餐與關懷據點和他們互動，豪雨時再分工探視、協助收容。居民從一聽到雨聲便徹夜難眠，變成能巡查、回報、互相照應。"
    ],
@@ -1553,7 +1553,7 @@ const communityPages = [
   },
   "lead": {
    "zh": "在中壢區健行里，積水問題不一定出在眼前，須沿排水系統找出癥結。然而，居民沒有只把這段經歷留在記憶裡。團隊追查排水、組成擋板專責班隊，跨區合作與銀髮志工一起巡查。健行里以主動發現、主動解決取代被動等待。",
-   "en": "In Jianxing Village, Zhongli District, the source of a flooded spot may lie elsewhere in the drainage network. Rather than leave the experience in the past, residents took action. Volunteers trace drainage paths, establish a dedicated flood-barrier team and inspect alongside senior volunteers and neighboring areas. Jianxing replaces passive waiting with proactive investigation and solutions.",
+   "en": "In Jianxing Village, Zhongli District, the source of a flooded spot may lie elsewhere in the drainage network. Rather than leave the experience in the past, residents took action. Volunteers trace drainage paths, establish a dedicated flood-barrier team and inspect alongside senior volunteers and neighboring areas. Jianxing Village replaces passive waiting with proactive investigation and solutions.",
    "ko": "중리구 젠싱리에서는 물이 고이는 원인은 바로 눈앞에 있지 않을 수도 있어 배수 체계를 따라 원인을 찾아야 한다. 하지만 주민들은 이 경험을 기억으로만 남겨 두지 않았다. 팀이 배수 경로를 추적하고 차수판 전담반을 조직하며 다른 지역과 협력해 고령 자원봉사자들과 순찰한다. 젠싱리는 수동적인 기다림 대신 적극적인 발견과 해결을 택했다.",
    "ja": "中壢区健行里では、水がたまる原因が目の前にあるとは限らず、排水系統をたどって根本を見つける必要があります。しかし住民は、この経験を記憶にとどめるだけではありませんでした。チームは排水をたどって原因を追い、止水板の専従班を組織し、他地区と協力して、シルバー世代のボランティアとともに巡回します。健行里は、受け身で待つ代わりに、自ら発見し自ら解決する道を選びました。"
   },
@@ -1566,7 +1566,7 @@ const communityPages = [
    "en": [
     "Jianxing Village sits at the back of Zhongli Station beside Xinjie Creek, the lowest-lying spot in the whole area, and the Longgang Road area used to flood almost every time the plum rains or a typhoon arrived. Residents feared flooded basements and ruined cars. After joining the flood-preparedness program in 2017, the village began tracing the real causes of the flooding step by step.",
     "Village Chief Liu Bangsheng found that one cause was a blocked, abandoned irrigation ditch from which crews even pulled a whole tree; another was sand and gravel piling up in Xinjie Creek. He raised the issue repeatedly from 2015, and in 2019, with support from the Forward-Looking Infrastructure Program, a major renovation began, digging the riverbed down two meters. He said: “To build, you must first break things up.”",
-    "The village has a flood-barrier team that carries and sets up barriers, and veteran volunteer Dai Jinqing, nearly eighty, still patrols ditches and mows grass. Jianxing joins Shitou, Xingfu, and Yongfu villages in a Xinjie Creek regional alliance; Jianxing University of Science and Technology offers shelter space and parking, and Dongxing Junior High opens its campus for parking before typhoons, so everyone guards the whole watershed together."
+    "The village has a flood-barrier team that carries and sets up barriers, and veteran volunteer Dai Jinqing, nearly eighty, still patrols ditches and mows grass. Jianxing Village joins Shitou, Xingfu, and Yongfu villages in a Xinjie Creek regional alliance; Jianxing University of Science and Technology offers shelter space and parking, and Dongxing Junior High opens its campus for parking before typhoons, so everyone guards the whole watershed together."
    ],
    "ko": [
     "젠싱리는 중리 후잔 지역에서 신제시와 맞닿아 있어 이 일대에서 가장 지대가 낮고, 과거에는 장마나 태풍만 오면 룽강로 일대가 거의 매번 침수되었다. 주민들이 두려워한 것은 지하실 침수와 차량 폐차였다. 2017년 자율 수해방재 공동체에 참여한 뒤, 젠싱리는 침수의 진짜 원인을 하나씩 찾아 나갔다.",
@@ -1651,7 +1651,7 @@ const communityPages = [
   },
   "lead": {
    "zh": "在中壢區普忠里，豪雨時，上下游水路彼此牽動，單看一處積水無法掌握全貌。然而，居民沒有只把這段經歷留在記憶裡。志工巡查灌溉溝、跨里清淤，並透過遠端系統掌握水閘門。普忠里從單點防堵走向整條流域的合作治理。",
-   "en": "In Puzhong Village, Zhongli District, during heavy rain, upstream and downstream waterways interact, so one flooded location never tells the whole story. Rather than leave the experience in the past, residents took action. Volunteers inspect irrigation channels, clear silt across village boundaries and monitor sluice gates remotely. Cooperation now covers the wider watershed rather than isolated trouble spots.",
+   "en": "In Puzhong Village, Zhongli District, during heavy rain, upstream and downstream waterways interact, so one flooded location never tells the whole story. Rather than leave the experience in the past, residents took action. Volunteers inspect irrigation channels, clear silt across village boundaries and monitor water gates remotely. Cooperation now covers the wider watershed rather than isolated trouble spots.",
    "ko": "중리구 푸중리에서는 폭우 때 상류와 하류의 물길이 서로 영향을 주므로 한 지점의 침수만 봐서는 전체 상황을 알 수 없다. 하지만 주민들은 이 경험을 기억으로만 남겨 두지 않았다. 자원봉사자들이 관개수로를 점검하고 마을 경계를 넘어 준설하며 원격 시스템으로 수문을 확인한다. 푸중리는 한 지점의 방어에서 유역 전체의 협력 관리로 나아갔다.",
    "ja": "中壢区普忠里では、豪雨時に上流と下流の水路が互いに影響し合うため、一か所の冠水だけでは全体像がつかめません。しかし住民は、この経験を記憶にとどめるだけではありませんでした。ボランティアは灌漑溝を巡回し、里の境を越えて泥さらいを行い、遠隔システムで水門を把握します。普忠里は、一点を守る対策から、流域全体での協力的な管理へと進みました。"
   },
@@ -1664,17 +1664,17 @@ const communityPages = [
    "en": [
     "Puzhong Village lies around Chung Yuan Christian University. It was mostly farmland and irrigation ditches in earlier days; after urban growth the farmland disappeared but the waterways grew narrower, with upstream floodwater converging and downstream unable to drain in time, making it a well-known flood-prone area of Zhongli. Village Chief Xu Zhiwei proposed that the water authority plan a detention pond and convert a privately owned fish pond into an ecological pond that also holds floodwater.",
     "The idea once dismissed as “a pipe dream” is now the Zhongyuan Ecological Pond Park, a detention pond holding 70,000 tons. When typhoons and heavy rain hit, Xu leads volunteers by motorbike upstream to inspect irrigation ditches, water gates, and diversion points in other villages, and after typhoons they clear logs and rubbish. Care-shelter team leader Shen Chunfeng says: “If we don’t clear it, the water drains over to our side and everyone floods.”",
-    "In the early days the sluice gate on the Buding branch canal was operated by hand, and two volunteers in their sixties would ride fifteen minutes to check it; later the water bureau, on the village chief’s advice, completed remote control, water-level monitoring, and live video, so they no longer need to patrol in the rain. The chief also takes new volunteers along the whole watershed, the flood-preparedness classroom serves as a learning base, and teams from other counties and from Belize have come to observe."
+    "In the early days the water gate on the Puding branch canal was operated by hand, and two volunteers in their sixties would ride fifteen minutes to check it; later the water bureau, on the village chief’s advice, completed remote control, water-level monitoring, and live video, so they no longer need to patrol in the rain. The chief also takes new volunteers along the whole watershed, the flood-preparedness classroom serves as a learning base, and teams from other counties and from Belize have come to observe."
    ],
    "ko": [
     "푸중리는 중위안대학 주변에 있어, 예전에는 대부분 농지와 관개수로였다. 도시가 발전하며 농지는 사라졌지만 물길은 더 좁아져, 상류의 홍수가 몰리고 하류는 제때 빼내지 못해 오랫동안 중리의 대표적 상습 침수 지역이었다. 쉬즈웨이 이장은 수자원 기관에 저류지 계획을 제안하고, 사설 양어 저수지를 수용해 저류 기능을 갖춘 생태 저수지로 바꾸자고 건의했다.",
     "한때 “허황된 이야기”로 여겨지던 구상은 지금 7만 톤 규모의 중위안 생태저수지공원이 되었다. 태풍과 폭우가 올 때마다 쉬즈웨이는 자원봉사자들과 오토바이로 상류의 다른 마을 관개수로와 수문, 분류 지점을 점검하고, 태풍 뒤에는 나무와 쓰레기를 치운다. 대피소 조장 선춘펑은 “치우지 않으면 물이 우리 쪽으로 흘러와 모두 침수된다”고 말한다.",
-    "예전에 푸딩 지류의 수문은 사람이 직접 조작했고, 60대 자원봉사자 두 명이 오토바이로 15분을 달려 확인하러 갔다. 이후 수자원국이 이장의 제안에 따라 원격 제어와 수위 관측, 실시간 영상을 완비해, 이제는 빗속에서 순찰하지 않아도 된다. 이장은 새 자원봉사자들과 유역 전체를 돌고, 방재 교실은 교육 거점이 되어 다른 지역과 벨리즈 방재 팀도 견학을 온다."
+    "예전에 푸딩 지류의 수문은 사람이 직접 조작했고, 60대 자원봉사자 두 명이 오토바이로 15분을 달려 확인하러 갔다. 이후 수무국이 이장의 제안에 따라 원격 제어와 수위 관측, 실시간 영상을 완비해, 이제는 빗속에서 순찰하지 않아도 된다. 이장은 새 자원봉사자들과 유역 전체를 돌고, 방재 교실은 교육 거점이 되어 다른 지역과 벨리즈 방재 팀도 견학을 온다."
    ],
    "ja": [
     "普忠里は中原大学の周辺にあり、かつては農地と灌漑溝が広がっていました。都市化で農地は消えたものの水路は狭まる一方で、上流の洪水が集まり下流は排水が間に合わず、中壢でも有名な浸水常襲地域でした。許志煒里長は水務部門に滞水池の計画を提案し、私有の養魚池を収用して、遊水機能をあわせ持つ生態池に改築するよう求めました。",
-    "かつて「夢物語」と言われた構想は、今では容量7万トンの中原生態池公園になっています。台風や豪雨のたび、許志煒はボランティアとバイクで上流へ向かい、他の里の灌漑溝、水閘門、分流点を巡回し、台風のあとは木材やごみを取り除きます。収容班の班長、沈春鳳さんは「掃除しなければ水がこちらに流れてきて、みんなが浸水する」と語ります。",
-    "以前、埔頂支渠の水閘門は手動で、60代のボランティア2人がバイクで15分かけて確認に向かっていました。その後、水務局が里長の提案を受けて遠隔操作、水位監視、リアルタイム映像を整備し、雨の中を巡回する必要はなくなりました。里長は新しいボランティアと流域全体を歩き、防災教室は学びの拠点となり、他県や友好国ベリーズの防災チームも見学に訪れます。"
+    "かつて「夢物語」と言われた構想は、今では容量7万トンの中原生態池公園になっています。台風や豪雨のたび、許志煒はボランティアとバイクで上流へ向かい、他の里の灌漑溝、水門、分流点を巡回し、台風のあとは木材やごみを取り除きます。収容班の班長、沈春鳳さんは「掃除しなければ水がこちらに流れてきて、みんなが浸水する」と語ります。",
+    "以前、埔頂支渠の水門は手動で、60代のボランティア2人がバイクで15分かけて確認に向かっていました。その後、水務局が里長の提案を受けて遠隔操作、水位監視、リアルタイム映像を整備し、雨の中を巡回する必要はなくなりました。里長は新しいボランティアと流域全体を歩き、防災教室は学びの拠点となり、他県や友好国ベリーズの防災チームも見学に訪れます。"
    ]
   },
   "actions": {
@@ -1695,7 +1695,7 @@ const communityPages = [
    ],
    "ja": [
     "里を越えた巡回と溝さらい",
-    "水閘門の遠隔監視",
+    "水門の遠隔監視",
     "流域を歩く研修"
    ]
   },
@@ -1709,7 +1709,7 @@ const communityPages = [
    "en": [
     "Watershed-wide flood management",
     "Cross-village patrols and dredging",
-    "Remote monitoring of sluice gates",
+    "Remote monitoring of water gates",
     "Preventive waterway patrols before disasters"
    ],
    "ko": [
@@ -1721,7 +1721,7 @@ const communityPages = [
    "ja": [
     "流域全体の防災管理",
     "里をまたぐ巡回と泥さらい",
-    "水閘門の遠隔監視管理",
+    "水門の遠隔監視管理",
     "災害前の予防的な水路巡回"
    ]
   },
@@ -1772,7 +1772,7 @@ const communityPages = [
    "ja": [
     "仁徳里の住民には、浸水にまつわる共通の記憶があります。1981年の台風と、2016年に黄色い泥や汚水、し尿を含んだ洪水が家に流れ込み、悪臭が里に広がったことです。水害は雨だけが原因ではなく、長年の排水の問題によるもので、「入口12尺、出口6尺」という不合理な構造や、私有地のために長くつなげなかった溝もありました。",
     "呉導君里長は2014年に就任後、関係機関に改善を働きかけ、住民とも話し合いを続けました。深刻な被害のあと、住民はようやく過去の恨みを手放し、排水路の新設に同意しました。自主防災の組織ができてからは、豪雨時にボランティアが反射ベストを着て懐中電灯と誘導棒を持ち、膝までの冠水の中で交通を整理し、要配慮世帯の高齢者の避難を手伝います。",
-    "今では排水が8割改善し、ボランティアの出席率も8割に達します。65歳から70歳の退職した住民を迎え、排水溝の巡回、要配慮世帯のケア、交通整理、啓発を分担しています。徐達良さんと頼清波さんは大排水路に飛び込んで障害物を取り除き、鄰長（近隣の世話役）の陳来花さんは台風で木が倒れたとき、独り暮らしの高齢女性に寄り添いました。防災は、日ごろの助け合いの心でもあります。"
+    "今では排水が8割改善し、ボランティアの出席率も8割に達します。65歳から70歳の退職した住民を迎え、排水溝の巡回、要配慮世帯のケア、交通整理、啓発を分担しています。徐達良さんと頼清波さんは大排水路に飛び込んで障害物を取り除き、隣長（近隣の世話役）の陳来花さんは台風で木が倒れたとき、独り暮らしの高齢女性に寄り添いました。防災は、日ごろの助け合いの心でもあります。"
    ]
   },
   "actions": {
@@ -1844,7 +1844,7 @@ const communityPages = [
    "ja": "埔心里"
   },
   "title": {
-   "zh": "網站建置中・基本資料與照片",
+   "zh": "網站建置中‧基本資料與照片",
    "en": "Website under construction · Profile and photos",
    "ko": "웹사이트 구축 중 · 기본 정보와 사진",
    "ja": "ウェブサイト構築中・基本情報と写真"
@@ -1876,7 +1876,7 @@ const communityPages = [
   "profile": {
    "district": "大園區",
    "type": "郊區型",
-   "founded": null,
+   "founded": 2026,
    "population": null
   }
  },
@@ -1904,22 +1904,22 @@ const communityPages = [
   "paragraphs": {
    "zh": [
     "中正里舊稱「大湖底」，並非湖泊，而是形容地勢低窪、四周雨水最後都往這裡匯集，居民說像住在「臉盆」裡。民國90年（2001）納莉颱風淹到志工黃兆文的大腿，原因包括北二高施工、大型排水系統尚未打通，加上交流道周邊排水不足，雨水全集中到中正里。",
-    "經交通部、高公局與地方政府共同會勘，排水系統重新調整，雨水改導向龍潭大池，二十多年來沒有再發生大規模淹水。民國113年（2024）中正里加入自主防災社區，平時由環保志工整理環境、巡查排水；里長張閔捷也曾找出一處新建大樓旁排水方向錯誤，重新調整水路。",
+    "經交通部、高公局與地方政府共同會勘，排水系統重新調整，雨水改導向龍潭大池，二十多年來沒有再發生大規模淹水。民國112年（2023）中正里加入自主防災社區，平時由環保志工整理環境、巡查排水；里長張閔捷也曾找出一處新建大樓旁排水方向錯誤，重新調整水路。",
     "里內有自主防災隊、環保志工、交通導護志工、守望相助隊、社區志工協會，以及橫跨中正、龍星、上華三里的「菱潭陂守望相助隊」，並依專長編組。引導班在災害時協助居民撤離，平時更新保全戶名單。如今的中正里是學校密集的文教生活圈，低窪處遇短延時強降雨仍可能局部積水。"
    ],
    "en": [
-    "Zhongzheng Village was once called “Dahudi” (“bottom of the big lake”). It is not a lake; the name describes low ground where rain from all around ends up, and residents say it feels like living in a “wash basin.” In 2001, Typhoon Nari flooded volunteer Huang Zhaowen up to his thighs. Causes included construction of the Second Freeway, a large drainage system not yet connected, and inadequate drainage near the interchange, so rainwater all rushed into Zhongzheng.",
-    "After a joint inspection by the Ministry of Transportation, the Freeway Bureau and local government, drainage was readjusted and rainwater now flows toward Longtan Pond; there has been no major flooding in over twenty years. In 2024 Zhongzheng Village joined the community flood preparedness program. Environmental volunteers tidy the area and patrol drains routinely, and village chief Zhang Minjie once found a drainage direction error beside a new building and had the waterway redirected.",
-    "The village has a flood preparedness team, environmental volunteers, traffic-guidance volunteers, a neighborhood watch, a community volunteer association, and the “Lingtanbei Neighborhood Watch” spanning Zhongzheng, Longxing and Shanghua villages, with roles assigned by expertise. During disasters the guidance team helps residents evacuate, and it keeps the list of at-risk residents up to date. Today Zhongzheng is a school-dense education district, though low areas can still see local ponding in short, heavy downpours."
+    "Zhongzheng Village was once called “Dahudi” (“bottom of the big lake”). It is not a lake; the name describes low ground where rain from all around ends up, and residents say it feels like living in a “wash basin.” In 2001, Typhoon Nari flooded volunteer Huang Zhaowen up to his thighs. Causes included construction of the Second Freeway, a large drainage system not yet connected, and inadequate drainage near the interchange, so rainwater all rushed into Zhongzheng Village.",
+    "After a joint inspection by the Ministry of Transportation, the Freeway Bureau and local government, drainage was readjusted and rainwater now flows toward Longtan Pond; there has been no major flooding in over twenty years. In 2023 Zhongzheng Village joined the community flood preparedness program. Environmental volunteers tidy the area and patrol drains routinely, and village chief Zhang Minjie once found a drainage direction error beside a new building and had the waterway redirected.",
+    "The village has a flood preparedness team, environmental volunteers, traffic-guidance volunteers, a neighborhood watch, a community volunteer association, and the “Lingtanbei Neighborhood Watch” spanning Zhongzheng, Longxing and Shanghua villages, with roles assigned by expertise. During disasters the guidance team helps residents evacuate, and it keeps the list of at-risk residents up to date. Today Zhongzheng Village is a school-dense education district, though low areas can still see local ponding in short, heavy downpours."
    ],
    "ko": [
     "중정리는 옛 이름이 ‘다후디(큰 호수 바닥)’다. 호수가 아니라 지대가 낮아 사방의 빗물이 결국 이곳으로 모인다는 뜻으로, 주민들은 ‘대야’ 속에 사는 것 같다고 말한다. 2001년 태풍 나리 때 자원봉사자 황자오원의 허벅지까지 물이 찼다. 베이얼가오 공사, 대형 배수 체계의 미개통, 나들목 주변의 배수 부족이 겹쳐 빗물이 모두 중정리로 몰렸다.",
-    "교통부, 고속도로국, 지방 정부가 함께 현장을 점검해 배수 체계를 조정한 결과 빗물은 룽탄 대지로 향하게 되었고, 20여 년간 대규모 침수는 없었다. 2024년 중정리는 자율 수해방재 공동체에 가입했다. 평소 환경 자원봉사자가 환경을 정리하고 배수를 점검하며, 장민제 이장은 새 건물 옆의 배수 방향이 잘못된 곳을 찾아 물길을 다시 조정했다.",
+    "교통부, 고속도로국, 지방 정부가 함께 현장을 점검해 배수 체계를 조정한 결과 빗물은 룽탄 대지로 향하게 되었고, 20여 년간 대규모 침수는 없었다. 2023년 중정리는 자율 수해방재 공동체에 가입했다. 평소 환경 자원봉사자가 환경을 정리하고 배수를 점검하며, 장민제 이장은 새 건물 옆의 배수 방향이 잘못된 곳을 찾아 물길을 다시 조정했다.",
     "마을에는 자율방재팀, 환경 자원봉사자, 교통 안내 자원봉사자, 방범대, 지역 자원봉사협회와 중정·룽싱·상화 세 마을에 걸친 ‘링탄베이 방범대’가 있으며 전문성에 따라 편성된다. 안내반은 재해 때 주민 대피를 돕고 평소 보호 대상 가구 명단을 갱신한다. 지금의 중정리는 학교가 밀집한 문화·교육 생활권이지만 저지대는 짧고 강한 소나기에 국지적으로 잠길 수 있다."
    ],
    "ja": [
-    "中正里は古くは「大湖底」と呼ばれた。湖ではなく、地勢が低く周囲の雨水が最後にここへ集まることを表す地名で、住民は「洗面器」の中に住んでいるようだと言う。2001年（民國90年）の台風ナリではボランティアの黄兆文さんの太ももまで浸水した。北二高の工事、大型排水系統が未開通だったこと、インターチェンジ周辺の排水不足が重なり、雨水がすべて中正里に集中した。",
-    "交通部、高速公路局、地方政府が共同で現地調査を行って排水系統を調整し、雨水は龍潭大池へ導かれるようになり、二十年余り大規模な浸水は起きていない。2024年に中正里は自主防災コミュニティに加わった。平時は環境ボランティアが環境整備と排水の巡回を行い、張閔捷里長も新築ビルの脇で排水の向きが誤っている箇所を見つけ、水路を調整し直した。",
+    "中正里は古くは「大湖底」と呼ばれた。湖ではなく、地勢が低く周囲の雨水が最後にここへ集まることを表す地名で、住民は「洗面器」の中に住んでいるようだと言う。2001年（民国90年）の台風ナリではボランティアの黄兆文さんの太ももまで浸水した。北二高の工事、大型排水系統が未開通だったこと、インターチェンジ周辺の排水不足が重なり、雨水がすべて中正里に集中した。",
+    "交通部、高速公路局、地方政府が共同で現地調査を行って排水系統を調整し、雨水は龍潭大池へ導かれるようになり、二十年余り大規模な浸水は起きていない。2023年に中正里は自主防災コミュニティに加わった。平時は環境ボランティアが環境整備と排水の巡回を行い、張閔捷里長も新築ビルの脇で排水の向きが誤っている箇所を見つけ、水路を調整し直した。",
     "里には自主防災隊、環境ボランティア、交通誘導ボランティア、見守り隊、地域ボランティア協会があり、中正・龍星・上華の三里にまたがる「菱潭陂見守り隊」もあって、専門性に応じて編成されている。誘導班は災害時に住民の避難を助け、平時は要配慮世帯の名簿を更新する。今の中正里は学校の多い文教の生活圏だが、低地では短時間の強い雨で局地的に冠水することがある。"
    ]
   },
@@ -1970,7 +1970,7 @@ const communityPages = [
   "profile": {
    "district": "龍潭區",
    "type": "郊區型",
-   "founded": null,
+   "founded": 2023,
    "population": null
   }
  },
@@ -1985,7 +1985,7 @@ const communityPages = [
    "ja": "楽善里"
   },
   "title": {
-   "zh": "網站建置中・基本資料與照片",
+   "zh": "網站建置中‧基本資料與照片",
    "en": "Website under construction · Profile and photos",
    "ko": "웹사이트 구축 중 · 기본 정보와 사진",
    "ja": "ウェブサイト構築中・基本情報と写真"
@@ -2017,7 +2017,7 @@ const communityPages = [
   "profile": {
    "district": "龜山區",
    "type": "郊區型",
-   "founded": null,
+   "founded": 2026,
    "population": null
   }
  },
@@ -2111,7 +2111,7 @@ const communityPages = [
   "profile": {
    "district": "平鎮區",
    "type": "農村型",
-   "founded": null,
+   "founded": 2018,
    "population": null
   }
  },
@@ -2143,7 +2143,7 @@ const communityPages = [
     "志工陳定鴻每逢颱風主動到河道看水位；路過的鄭先生看見大家清水溝，也停車一起搬石頭。企業如漢林營造在演練時出動吊車，地方社團與土地公協會提供物資。建安里最大的改變，是大家不再認為防災只是里長或志工的責任。"
    ],
    "en": [
-    "Pingdong Road, Jian’an Road, Hualong Street and Section 3 of Jinling Road were once Jian’an’s most flood-prone spots. Village chief and community commander Yeh Chiang Shuang-feng worries most about elderly at-risk residents failing to evacuate in time, clogged ditches and underpasses blocked by debris. In one downpour, a mass of boards, water weeds and debris jammed the Jian’an Road underpass and the water was about to spill onto the road.",
+    "Pingdong Road, Jian’an Road, Hualong Street and Section 3 of Jinling Road were once Jian’an Village’s most flood-prone spots. Village chief and community commander Yeh Chiang Shuang-feng worries most about elderly at-risk residents failing to evacuate in time, clogged ditches and underpasses blocked by debris. In one downpour, a mass of boards, water weeds and debris jammed the Jian’an Road underpass and the water was about to spill onto the road.",
     "Yeh leads more than thirty community flood preparedness team members in patrols, ditch clearing and drills. When the underpass clogged, volunteers climbed into the water to haul out boards and weeds, while others on the bank bagged debris, took photos and measured water levels. When a large tree fell and blocked a road, some set up cordons and directed traffic while others notified the district office and the power company; at-risk residents in flood-prone areas are always checked first.",
     "Volunteer Chen Ting-hung goes to the river to check water levels whenever a typhoon comes; Mr. Cheng, passing by, stopped his car to help move stones. Businesses such as Hanlin Construction send a crane to drills, and local groups and the Earth God association provide supplies. The biggest change is that no one thinks flood preparedness is only the village chief’s or volunteers’ job."
    ],
@@ -2205,7 +2205,7 @@ const communityPages = [
   "profile": {
    "district": "平鎮區",
    "type": "農村型",
-   "founded": null,
+   "founded": 2019,
    "population": null
   }
  },
@@ -2242,7 +2242,7 @@ const communityPages = [
     "In 2023 Long Yunci spent a long time in rehabilitation after a car accident, yet the association ran as usual because everyone already knew who handled tools, patrols and operations. After becoming independent, the association has no meeting hall or warehouse, and tools are kept at her home. With local company Shengyang Chemical it launched the “Three Cleaning Essentials,” and during the pandemic the company also supplied hypochlorous-water equipment; Long calls it “taking from society and giving back to society.”"
    ],
    "ko": [
-    "과거 민성로, 푸화제, 라이화제 일대는 지세와 배수 문제 때문에 폭우만 오면 쓰파린 방향의 빗물이 낮은 곳으로 모여 400여 가구가 큰 피해를 보았다. 룽윈츠 이사장은 자원봉사자 8명과 함께 맨홀 뚜껑을 하나씩 열어 보다가 푸화제 272항 부근에서 스티로폼, 도시락 용기, 나무판자로 꽉 찬 수로 세 곳을 발견했고, 치운 뒤 그곳은 더는 잠기지 않았다.",
+    "과거 민성로, 푸화제, 라이화제 일대는 지세와 배수 문제 때문에 폭우만 오면 쓰팡린 방향의 빗물이 낮은 곳으로 모여 400여 가구가 큰 피해를 보았다. 룽윈츠 이사장은 자원봉사자 8명과 함께 맨홀 뚜껑을 하나씩 열어 보다가 푸화제 272항 부근에서 스티로폼, 도시락 용기, 나무판자로 꽉 찬 수로 세 곳을 발견했고, 치운 뒤 그곳은 더는 잠기지 않았다.",
     "이후 수자원 당국이 예산을 들여 민성로와 푸화제 일대 배수를 중정로까지 이었다. 자원봉사자들은 평소 조별로 훈련하며 조장이 돌아가며 이끌고, 평궤이커우, 209항, 군악대 등 주요 점검 지점을 익힌다. 한 태풍 뒤 다순로와 민성로 교차로에 큰 나무 7그루가 쓰러져 길이 끊겼을 때 단체방에 메시지가 오르자 자원봉사자들이 잇따라 모였고, 한 시간도 안 되어 길이 다시 열렸다.",
     "2023년 룽윈츠는 교통사고로 오래 재활했지만 도구, 점검, 조작 담당이 이미 분명해 협회는 평소처럼 운영되었다. 독립 운영 뒤로 집회 장소와 창고가 없어 도구를 그의 집에 두고 있다. 지역 기업 성양화공의 협력으로 ‘청결 삼보’를 내놓았고 코로나19 기간에는 차아염소산수 생성 장비도 제공했다. 룽윈츠는 이를 “사회에서 얻어 사회에 쓴다”고 표현한다."
    ],
@@ -2303,7 +2303,7 @@ const communityPages = [
   "profile": {
    "district": "龍潭區",
    "type": "農村型",
-   "founded": null,
+   "founded": 2015,
    "population": null
   }
  },
@@ -2318,7 +2318,7 @@ const communityPages = [
    "ja": "九龍里"
   },
   "title": {
-   "zh": "網站建置中・基本資料與照片",
+   "zh": "網站建置中‧基本資料與照片",
    "en": "Website under construction · Profile and photos",
    "ko": "웹사이트 구축 중 · 기본 정보와 사진",
    "ja": "ウェブサイト構築中・基本情報と写真"
@@ -2350,7 +2350,7 @@ const communityPages = [
   "profile": {
    "district": "龍潭區",
    "type": "農村型",
-   "founded": null,
+   "founded": 2026,
    "population": null
   }
  },
@@ -2382,9 +2382,9 @@ const communityPages = [
     "居民越來越信任志工，陳瑞德笑說：「現在有問題，電話就來了」。但志工終究只能救急，因此溪海里配合區公所清淤、水溝沖洗，並透過巡查、修繕與宣導，把防災觀念帶進每個家庭，讓居民颱風前先看看家門口水溝、主動清除樹枝。防災慢慢成為居民共同的習慣。"
    ],
    "en": [
-    "One night, the Xihai neighborhood watch team received a call: floodwater was rising at a resident's door. Alert team leader Chen Ruide immediately gathered six or seven volunteers with flashlights, opened the drain covers and cleared debris. The next day they traced the drainage system and found a banyan tree growing into the drain, a tree beside the Earth God shrine and dangling cable-TV lines blocking the flow.",
-    "After the roots were removed and the waterway cleared, that household has not flooded for years. Xihai still has large farmland and irrigation channels, so the watch team regularly patrols ditches and waterways, clears leaves and garbage, and steps up inspections of flood-prone spots before typhoons. After flooding, the Dayuan Youth City community also set up a monthly “repair day” to check its drains.",
-    "As residents trust the volunteers more, Chen Ruide says with a smile, “Now when there's a problem, the phone rings.” But volunteers can only provide emergency relief, so Xihai works with the district office on dredging and ditch flushing, and uses patrols, repairs and outreach to bring preparedness into every home, so residents check the drains at their doors before typhoons and clear branches themselves. Preparedness is gradually becoming a shared habit."
+    "One night, the Xihai Village neighborhood watch team received a call: floodwater was rising at a resident's door. Alert team leader Chen Ruide immediately gathered six or seven volunteers with flashlights, opened the drain covers and cleared debris. The next day they traced the drainage system and found a banyan tree growing into the drain, a tree beside the Earth God shrine and dangling cable-TV lines blocking the flow.",
+    "After the roots were removed and the waterway cleared, that household has not flooded for years. Xihai Village still has large farmland and irrigation channels, so the watch team regularly patrols ditches and waterways, clears leaves and garbage, and steps up inspections of flood-prone spots before typhoons. After flooding, the Dayuan Youth City community also set up a monthly “repair day” to check its drains.",
+    "As residents trust the volunteers more, Chen Ruide says with a smile, “Now when there's a problem, the phone rings.” But volunteers can only provide emergency relief, so Xihai Village works with the district office on dredging and ditch flushing, and uses patrols, repairs and outreach to bring preparedness into every home, so residents check the drains at their doors before typhoons and clear branches themselves. Preparedness is gradually becoming a shared habit."
    ],
    "ko": [
     "어느 밤 시하이리 주민 방범순찰대에 주민의 전화가 걸려 왔다. 집 앞에 물이 차오르기 시작한다는 것이었다. 경계반장 천루이더는 곧바로 자원봉사자 예닐곱 명을 모아 손전등을 들고 달려가 배수로 덮개를 열고 잡물을 치웠다. 다음 날 배수 계통을 따라 원인을 찾아보니 배수로에 파고든 반얀나무와 토지신 사당 옆 나무, 늘어진 케이블TV 선이 물길을 완전히 막고 있었다.",
@@ -2448,7 +2448,7 @@ const communityPages = [
   "profile": {
    "district": "大園區",
    "type": "農業與工業區型",
-   "founded": null,
+   "founded": 2015,
    "population": null
   }
  }

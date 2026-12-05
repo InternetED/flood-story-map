@@ -3,6 +3,252 @@
 // Hero numbers, quote, card headings and closing note for each community page, authored from that page's own text.
 // stats: value may be a string or one string per language.
 const communityHero = {
+ "101": {
+  "talk": {
+   "title": [
+    "汛前清溝",
+    "Clearing drains before flood season",
+    "우기 전 배수로 청소",
+    "出水期前の水路清掃"
+   ],
+   "text": [
+    "大林里居民每年動員清理溝渠。桃鶯路的雨水下水道工程把水導往東門溪，社區也持續關懷易淹水區的居民。",
+    "Residents organize an annual drain cleanup. The storm sewer on Taoying Road carries rainwater to Dongmen Creek, while volunteers keep in touch with residents in flood-prone areas.",
+    "다린리 주민들은 매년 배수로를 청소합니다. 타오잉로의 우수관은 빗물을 둥먼시로 보내며 대원들은 침수가 잦은 곳의 주민들을 살핍니다.",
+    "大林里の住民は毎年、水路を清掃しています。桃鶯路の雨水管が東門渓へ雨水を流し、隊員は浸水しやすい地区の住民を見守っています。"
+   ]
+  }
+ },
+ "105": {
+  "talk": {
+   "title": [
+    "社區疏散避難圖",
+    "Mapping evacuation routes",
+    "마을 대피 지도",
+    "地区の避難地図"
+   ],
+   "text": [
+    "水務局於 2026 年 7 月 19 日在義民里辦理疏散避難圖繪製交流與教育訓練。",
+    "The city water department held an evacuation-mapping workshop in Yimin Village on July 19, 2026.",
+    "시 수무국은 2026년 7월 19일 이민리에서 대피 지도 제작 교육 및 교류 행사를 열었습니다.",
+    "市の水務局は2026年7月19日、義民里で避難地図の作成について学ぶ研修と意見交換を行いました。"
+   ]
+  }
+ },
+ "130": {
+  "talk": {
+   "title": [
+    "社區疏散避難圖",
+    "Mapping evacuation routes",
+    "마을 대피 지도",
+    "地区の避難地図"
+   ],
+   "text": [
+    "水務局於 2026 年 8 月 28 日在埔心里辦理疏散避難圖繪製交流與教育訓練。",
+    "The city water department held an evacuation-mapping workshop in Puxin Village on August 28, 2026.",
+    "시 수무국은 2026년 8월 28일 푸신리에서 대피 지도 제작 교육 및 교류 행사를 열었습니다.",
+    "市の水務局は2026年8月28日、埔心里で避難地図の作成について学ぶ研修と意見交換を行いました。"
+   ]
+  }
+ },
+ "132": {
+  "talk": {
+   "title": [
+    "社區疏散避難圖",
+    "Mapping evacuation routes",
+    "마을 대피 지도",
+    "地区の避難地図"
+   ],
+   "text": [
+    "水務局於 2026 年 8 月 21 日在樂善里辦理疏散避難圖繪製交流與教育訓練。",
+    "The city water department held an evacuation-mapping workshop in Leshan Village on August 21, 2026.",
+    "시 수무국은 2026년 8월 21일 러산리에서 대피 지도 제작 교육 및 교류 행사를 열었습니다.",
+    "市の水務局は2026年8月21日、楽善里で避難地図の作成について学ぶ研修と意見交換を行いました。"
+   ]
+  }
+ },
+ "136": {
+  "talk": {
+   "title": [
+    "社區疏散避難圖",
+    "Mapping evacuation routes",
+    "마을 대피 지도",
+    "地区の避難地図"
+   ],
+   "text": [
+    "水務局於 2026 年 8 月 25 日在九龍里辦理疏散避難圖繪製交流與教育訓練。",
+    "The city water department held an evacuation-mapping workshop in Jiulong Village on August 25, 2026.",
+    "시 수무국은 2026년 8월 25일 주룽리에서 대피 지도 제작 교육 및 교류 행사를 열었습니다.",
+    "市の水務局は2026年8月25日、九龍里で避難地図の作成について学ぶ研修と意見交換を行いました。"
+   ]
+  }
+ },
+ "2": {
+  "stats": [],
+  "headings": [
+   [
+    "巡視兩溪之間的積水點",
+    "Patrolling flood spots between two creeks",
+    "두 하천 사이 침수 지점 순찰",
+    "二本の渓流に挟まれた浸水地点を巡回"
+   ],
+   [
+    "追蹤水燈窟排水改善",
+    "Tracking drainage work at Shuidengku",
+    "수이덩쿠 배수 개선 점검",
+    "水燈窟の排水改善を確認"
+   ]
+  ]
+ },
+ "3": {
+  "stats": [
+   {
+    "value": "2",
+    "unit": [
+     "週",
+     " weeks",
+     "주",
+     "週間"
+    ],
+    "label": [
+     "納莉颱風後地下室抽水時間",
+     "Time to drain basements after Nari",
+     "태풍 나리 후 지하실 배수 기간",
+     "台風ナーリー後の地下室の排水期間"
+    ]
+   }
+  ],
+  "headings": [
+   [
+    "納莉颱風後的水門清理",
+    "Clearing the water gate after Typhoon Nari",
+    "태풍 나리 이후 수문 청소",
+    "台風ナーリー後の水門清掃"
+   ],
+   [
+    "颱風夜的水位通報",
+    "Watching water levels on typhoon nights",
+    "태풍이 오는 밤의 수위 보고",
+    "台風の夜の水位通報"
+   ]
+  ]
+ },
+ "4": {
+  "stats": [
+   {
+    "value": "4",
+    "unit": [
+     "隊",
+     " teams",
+     "개 조",
+     "班"
+    ],
+    "label": [
+     "週六分區巡查",
+     "Saturday patrol groups",
+     "토요일 구역별 순찰",
+     "土曜日の区域別巡回"
+    ]
+   }
+  ],
+  "headings": [
+   [
+    "2016 年涵洞溢水",
+    "The 2016 culvert overflow",
+    "2016년 암거 범람",
+    "2016年の暗渠のあふれ"
+   ],
+   [
+    "週六分隊清溝",
+    "Saturday drain patrols",
+    "토요일 조별 배수로 순찰",
+    "土曜日の班別水路清掃"
+   ]
+  ]
+ },
+ "5": {
+  "stats": [
+   {
+    "value": "5",
+    "unit": [
+     "里",
+     " villages",
+     "개 마을",
+     "地区"
+    ],
+    "label": [
+     "2023 年共同演練",
+     "Joint exercise in 2023",
+     "2023년 합동 훈련",
+     "2023年の合同訓練"
+    ]
+   }
+  ],
+  "headings": [
+   [
+    "大竹埤塘下游的積水",
+    "Flooding below Dazhu Pond",
+    "다주 연못 하류 침수",
+    "大竹埤塘の下流の浸水"
+   ],
+   [
+    "五里聯合清溝與演練",
+    "Five villages train together",
+    "다섯 마을 합동 청소와 훈련",
+    "五つの里の合同清掃と訓練"
+   ]
+  ]
+ },
+ "6": {
+  "stats": [
+   {
+    "value": "3",
+    "unit": [
+     "里",
+     " villages",
+     "개 마을",
+     "地区"
+    ],
+    "label": [
+     "2020 年聯合防汛演練",
+     "Joint flood drill in 2020",
+     "2020년 합동 방재 훈련",
+     "2020年の合同水防訓練"
+    ]
+   }
+  ],
+  "headings": [
+   [
+    "汛期前與下游里鄰合作",
+    "Preparing with downstream neighbors",
+    "우기 전 하류 마을과 협력",
+    "出水期前の下流地区との連携"
+   ],
+   [
+    "三里模擬颱風應變",
+    "Three villages rehearse a typhoon response",
+    "세 마을 합동 태풍 대응 훈련",
+    "三つの里による台風対応訓練"
+   ]
+  ]
+ },
+ "7": {
+  "stats": [],
+  "headings": [
+   [
+    "僑興新村的排水改善",
+    "Drainage improvements at Qiaoxing",
+    "차오싱 신촌 배수 개선",
+    "僑興新村の排水改善"
+   ],
+   [
+    "優先協助需保護的住戶",
+    "Helping households evacuate first",
+    "우선 보호 가구 대피 지원",
+    "優先支援世帯の避難"
+   ]
+  ]
+ },
  "1": {
   "stats": [
    {
@@ -459,8 +705,8 @@ const communityHero = {
    "text": [
     "目前最大挑戰是志工高齡化，許多成員已六十五歲以上，因此鼓勵孩子、配偶加入，期盼「上海溪」只留在上一代的記憶裡。",
     "The biggest challenge now is aging volunteers, many over 65, so the village encourages children and spouses to join, hoping \"Shanghai Creek\" remains only a memory of the older generation.",
-    "현재 가장 큰 과제는 자원봉사자의 고령화로, 많은 구성원이 65세 이상입니다. 그래서 자녀와 배우자의 참여를 권하며 '상하이 계곡'이 윗세대의 기억으로만 남기를 바랍니다.",
-    "現在の最大の課題はボランティアの高齢化で、多くが65歳以上です。そのため子どもや配偶者の参加を促し、「上海溪」が上の世代の記憶にだけ残ることを願っています。"
+    "현재 가장 큰 과제는 자원봉사자의 고령화로, 많은 구성원이 65세 이상입니다. 그래서 자녀와 배우자의 참여를 권하며 '상하이천'이 윗세대의 기억으로만 남기를 바랍니다.",
+    "現在の最大の課題はボランティアの高齢化で、多くが65歳以上です。そのため子どもや配偶者の参加を促し、「上海渓」が上の世代の記憶にだけ残ることを願っています。"
    ]
   }
  },
@@ -635,7 +881,7 @@ const communityHero = {
     "南崁溪畔與涵洞積水",
     "Nankan River and underpass flooding",
     "난칸강변과 지하통로 침수",
-    "南崁溪沿いと暗渠の冠水"
+    "南崁渓沿いと暗渠の冠水"
    ],
    [
     "三個班別的防災組織",
@@ -815,7 +1061,7 @@ const communityHero = {
     "社區原有關懷據點、環保志工隊與鄰長系統，加入自主防災後串連起來；環保志工共七十多人，每月固定掃街。",
     "The village already had a care station, an environmental volunteer team and a neighborhood-leader system, and joining the program linked them; over seventy environmental volunteers sweep the streets every month.",
     "마을에는 원래 돌봄 거점, 환경 자원봉사대, 이웃 대표 체계가 있었고 자율방재에 참여하며 이들이 연결되었습니다. 환경 자원봉사자 70여 명이 매달 거리를 청소합니다.",
-    "地域にはもともと見守り拠点、環境ボランティア隊、鄰長の仕組みがあり、自主防災への参加でつながりました。70人以上の環境ボランティアが毎月街を清掃しています。"
+    "地域にはもともと見守り拠点、環境ボランティア隊、隣長の仕組みがあり、自主防災への参加でつながりました。70人以上の環境ボランティアが毎月街を清掃しています。"
    ]
   }
  },
@@ -907,7 +1153,7 @@ const communityHero = {
     "汴洲里與上游的會稽里、春日里以LINE群組聯防，在地企業也能即時提供餐盒與物資。",
     "Bianzhou Village joins upstream Kuaiji and Chunri Villages in a LINE-group joint defense, and a local company can supply meal boxes and supplies at once.",
     "볜저우리는 상류의 콰이지리, 춘르리와 LINE 그룹으로 연합 방어를 하며, 지역 기업도 즉시 도시락과 물자를 지원합니다.",
-    "汴洲里は上流の會稽里・春日里とLINEグループで連携して防災にあたり、地元企業もすぐに弁当や物資を提供できます。"
+    "汴洲里は上流の会稽里・春日里とLINEグループで連携して防災にあたり、地元企業もすぐに弁当や物資を提供できます。"
    ]
   }
  },
@@ -999,7 +1245,7 @@ const communityHero = {
     "關刀埤累積的，是「即使換了人，事情仍然可以繼續做下去」的能力。",
     "What Guandaopi has built is the ability to keep going even when the people change.",
     "관도피가 쌓아 온 것은 사람이 바뀌어도 일을 계속해 나갈 수 있는 힘입니다.",
-    "關刀埤が積み重ねてきたのは、人が替わっても物事を続けていける力です。"
+    "関刀埤が積み重ねてきたのは、人が替わっても物事を続けていける力です。"
    ]
   }
  },
@@ -1482,7 +1728,7 @@ const communityHero = {
    ],
    "text": [
     "健行里與石頭里、幸福里、永福里共組新街溪區域聯防，健行科技大學提供避難空間與停車場，東興國中則在颱風前開放校園停車，一起守護整條流域。",
-    "Jianxing joins Shitou, Xingfu, and Yongfu villages in a Xinjie Creek regional alliance; Jianxing University of Science and Technology offers shelter space and parking, and Dongxing Junior High opens its campus for parking before typhoons, so everyone guards the whole watershed together.",
+    "Jianxing Village joins Shitou, Xingfu, and Yongfu villages in a Xinjie Creek regional alliance; Jianxing University of Science and Technology offers shelter space and parking, and Dongxing Junior High opens its campus for parking before typhoons, so everyone guards the whole watershed together.",
     "젠싱리는 스터우리, 싱푸리, 융푸리와 신제시 지역 연합 방재를 구성했고, 젠싱과학기술대학은 대피 공간과 주차장을, 둥싱중학교는 태풍 전 교내 주차를 제공해 유역 전체를 함께 지킵니다.",
     "健行里は石頭里、幸福里、永福里と新街渓の地域連携を組み、健行科技大学が避難スペースと駐車場を、東興国中が台風前に校内駐車を提供して、流域全体を一緒に守っています。"
    ]
@@ -1491,10 +1737,10 @@ const communityHero = {
  "128": {
   "stats": [
    {
-    "value": "7",
+    "value": ["7", "70,000", "7", "7"],
     "unit": [
      "萬噸",
-     "tons ×10,000",
+     " tons",
      "만 톤",
      "万トン"
     ],
@@ -1828,7 +2074,7 @@ const communityHero = {
    ],
    "text": [
     "建安里最大的改變，是大家不再認為防災只是里長或志工的責任。",
-    "The biggest change in Jian’an is that no one thinks flood preparedness is only the village chief’s or volunteers’ job.",
+    "The biggest change in Jian’an Village is that no one thinks flood preparedness is only the village chief’s or volunteers’ job.",
     "젠안리의 가장 큰 변화는 방재가 이장이나 자원봉사자만의 책임이라고 생각하지 않게 된 것입니다.",
     "建安里の最大の変化は、防災が里長やボランティアだけの責任だと誰も思わなくなったことです。"
    ]
@@ -1982,9 +2228,9 @@ const communityHero = {
    ],
    "text": [
     "志工只能救急，因此溪海里透過巡查、修繕與宣導，讓居民颱風前先看看家門口水溝、主動清除樹枝。",
-    "Volunteers can only provide emergency relief, so Xihai uses patrols, repairs and outreach so residents check the drains at their doors before typhoons and clear branches themselves.",
+    "Volunteers can only provide emergency relief, so Xihai Village uses patrols, repairs and outreach so residents check the drains at their doors before typhoons and clear branches themselves.",
     "자원봉사자는 응급 대응만 할 수 있어, 시하이리는 순찰·수리·홍보로 주민이 태풍 전에 집 앞 배수로를 살피고 스스로 나뭇가지를 치우도록 합니다.",
-    "ボランティアは緊急対応しかできないため、溪海里は巡回・補修・啓発を通じ、住民が台風前に家の前の溝を確認し、自ら枝を取り除くようにしています。"
+    "ボランティアは緊急対応しかできないため、渓海里は巡回・補修・啓発を通じ、住民が台風前に家の前の溝を確認し、自ら枝を取り除くようにしています。"
    ]
   }
  }

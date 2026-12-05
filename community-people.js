@@ -2,6 +2,156 @@
 
 // People named in each community page (from its own text). Keyed by story id; chief is the village chief when the text names one.
 const communityPeople = {
+ "3": {
+  "chief": [
+   "陳耀金",
+   "Chen Yaojin",
+   "천야오진",
+   "陳耀金"
+  ],
+  "people": [
+   {
+    "name": [
+     "陳耀金",
+     "Chen Yaojin",
+     "천야오진",
+     "陳耀金"
+    ],
+    "role": [
+     "紀錄時里長",
+     "Village chief at the time of the record",
+     "기록 당시 이장",
+     "記録当時の里長"
+    ],
+    "line": [
+     "幸福里防汛紀錄收錄其里長照片。",
+     "Pictured in the Xingfu Village preparedness records.",
+     "싱푸리 방재 기록에 이장 사진이 수록되어 있습니다.",
+     "幸福里の水防記録に里長の写真が掲載されています。"
+    ]
+   }
+  ]
+ },
+ "5": {
+  "chief": [
+   "江朝雄",
+   "Jiang Chaoxiong",
+   "장차오슝",
+   "江朝雄"
+  ],
+  "people": [
+   {
+    "name": [
+     "江朝雄",
+     "Jiang Chaoxiong",
+     "장차오슝",
+     "江朝雄"
+    ],
+    "role": [
+     "紀錄時里長",
+     "Village chief at the time of the record",
+     "기록 당시 이장",
+     "記録当時の里長"
+    ],
+    "line": [
+     "大安里防汛紀錄收錄其里長照片。",
+     "Pictured in the Da’an Village preparedness records.",
+     "다안리 방재 기록에 이장 사진이 수록되어 있습니다.",
+     "大安里の水防記録に里長の写真が掲載されています。"
+    ]
+   }
+  ]
+ },
+ "11": {
+  "chief": [
+   "李東標",
+   "Li Dongbiao",
+   "리둥뱌오",
+   "李東標"
+  ],
+  "people": [
+   {
+    "name": [
+     "李東標",
+     "Li Dongbiao",
+     "리둥뱌오",
+     "李東標"
+    ],
+    "role": [
+     "紀錄時里長",
+     "Village chief at the time of the record",
+     "기록 당시 이장",
+     "記録当時の里長"
+    ],
+    "line": [
+     "大發里防汛紀錄收錄其里長照片。",
+     "Pictured in the Dafa Village preparedness records.",
+     "다파리 방재 기록에 이장 사진이 수록되어 있습니다.",
+     "大発里の水防記録に里長の写真が掲載されています。"
+    ]
+   }
+  ]
+ },
+ "12": {
+  "chief": [
+   "李秀雯",
+   "Li Xiuwen",
+   "리슈원",
+   "李秀雯"
+  ],
+  "people": [
+   {
+    "name": [
+     "李秀雯",
+     "Li Xiuwen",
+     "리슈원",
+     "李秀雯"
+    ],
+    "role": [
+     "紀錄時里長",
+     "Village chief at the time of the record",
+     "기록 당시 이장",
+     "記録当時の里長"
+    ],
+    "line": [
+     "瑞泰里防汛紀錄收錄其里長照片。",
+     "Pictured in the Ruitai Village preparedness records.",
+     "루이타이리 방재 기록에 이장 사진이 수록되어 있습니다.",
+     "瑞泰里の水防記録に里長の写真が掲載されています。"
+    ]
+   }
+  ]
+ },
+ "123": {
+  "chief": [
+   "簡玉芳",
+   "Jian Yufang",
+   "젠위팡",
+   "簡玉芳"
+  ],
+  "people": [
+   {
+    "name": [
+     "簡玉芳",
+     "Jian Yufang",
+     "젠위팡",
+     "簡玉芳"
+    ],
+    "role": [
+     "紀錄時里長",
+     "Village chief at the time of the record",
+     "기록 당시 이장",
+     "記録当時の里長"
+    ],
+    "line": [
+     "興仁里防汛紀錄收錄其里長照片。",
+     "Pictured in the Xingren Village preparedness records.",
+     "싱런리 방재 기록에 이장 사진이 수록되어 있습니다.",
+     "興仁里の水防記録に里長の写真が掲載されています。"
+    ]
+   }
+  ]
+ },
  "102": {
   "chief": null,
   "people": [
@@ -62,7 +212,7 @@ const communityPeople = {
      "表示南崁溪整治後幾乎沒有淹過水。",
      "Says there has been almost no flooding since the Nankan River was improved.",
      "난칸강 정비 후 거의 침수된 적이 없다고 말한다.",
-     "南崁溪の整備後はほとんど浸水していないと述べる。"
+     "南崁渓の整備後はほとんど浸水していないと述べる。"
     ]
    }
   ]
@@ -209,9 +359,9 @@ const communityPeople = {
     ],
     "role": [
      "學務主任",
-     "Academic affairs director",
-     "학무주임",
-     "学務主任"
+     "Director of student affairs",
+     "학생생활부장",
+     "生徒指導主任"
     ],
     "line": [
      "期待新榮國小未來也能成為社區避難據點。",
@@ -657,7 +807,7 @@ const communityPeople = {
      "颱風警報時帶隊員先巡視新街溪與排水溝並清理。",
      "At typhoon warnings, leads members to inspect and clear the Xinjie River and drainage ditches.",
      "태풍 경보 때 대원을 이끌고 신제시와 배수로를 순찰하고 청소한다.",
-     "台風警報時に隊員を率いて新街溪と排水溝を巡回し清掃する。"
+     "台風警報時に隊員を率いて新街渓と排水溝を巡回し清掃する。"
     ]
    }
   ]
@@ -911,7 +1061,7 @@ const communityPeople = {
      "鄰長",
      "Neighborhood leader",
      "이웃 대표",
-     "鄰長（近隣の世話役）"
+     "隣長（近隣の世話役）"
     ],
     "line": [
      "颱風倒樹時照顧獨居老人。",

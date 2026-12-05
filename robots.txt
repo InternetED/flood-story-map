@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://interneted.github.io/flood-story-map/sitemap.xml

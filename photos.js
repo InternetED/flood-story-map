@@ -24,7 +24,7 @@ const communityPhotos = {
   19: [["19/1.webp","王國棟里長"],["19/2.webp","馬祖會館與市民活動中心"],["19/3.webp","防汛演練"],["19/4.webp","王國棟里長"],["19/5.webp","馬祖會館與市民活動中心"]],
   20: [["20/1.webp","李秀雯里長"],["20/2.webp","防汛演練"],["20/3.webp","防汛演練"],["20/4.webp","防汛演練"],["20/5.webp","防汛演練"]],
   21: [["21/1.webp","巡查清理與志工合照"],["21/2.webp","江朝雄里長"],["21/3.webp","巡查清理與志工合照"]],
-  22: [["22/1.webp","巡查清理與志工合照"],["22/2.webp","加苳溪與社區景觀"],["22/3.webp","巡查清理與志工合照"],["22/4.webp","巡查清理與志工合照"]],
+  22: [["22/1.webp","巡查清理與志工合照"],["22/2.webp","茄苳溪與社區景觀"],["22/3.webp","巡查清理與志工合照"],["22/4.webp","巡查清理與志工合照"]],
   23: [["23/1.webp","水環境巡守隊"],["23/2.webp","水環境巡守隊"],["23/3.webp","簡玉芳里長"],["23/4.webp","商家支援"]],
   24: [["24/1.webp","2019年橡皮艇救援"],["24/2.webp","李東標里長"]],
   25: [["25/1.webp","企業合作"],["25/2.webp","無人機"],["25/3.webp","淹水情形"],["25/4.webp","淹水情形"],["25/5.webp","防汛演練"]],
@@ -51,7 +51,7 @@ const photoLabelTranslations = {
   "中成公園": ["中成公園", "Zhongcheng Park", "중청 공원", "中成公園"],
   "企業合作": ["企業合作", "Corporate partnership", "기업 협력", "企業との連携"],
   "修車廠集結": ["修車廠集結", "Rallying at the auto repair shop", "정비소 집결", "自動車整備工場での集合"],
-  "加苳溪與社區景觀": ["茄苳溪與社區景觀", "Jiadong Creek and neighborhood view", "자둥시와 마을 풍경", "茄苳渓と地域の風景"],
+  "茄苳溪與社區景觀": ["茄苳溪與社區景觀", "Jiadong Creek and neighborhood view", "자둥시와 마을 풍경", "茄苳渓と地域の風景"],
   "南崁溪": ["南崁溪", "Nankan River", "난칸시", "南崁渓"],
   "南崁溪河岸步道": ["南崁溪河岸步道", "Nankan Riverbank trail", "난칸시 강변 산책로", "南崁渓の川岸遊歩道"],
   "南崁溪與水門": ["南崁溪與水門", "Nankan River and water gate", "난칸시와 수문", "南崁渓と水門"],
@@ -197,17 +197,12 @@ function communityGallery(row, limit = 5, langIndex) {
 function cardPhotoHtml(storyId) {
   const row = communityForStory.get(storyId);
   const photo = row && photoFor(row.id);
-  return photo ? `<img class="card-photo" src="${photo.thumb}" alt="" loading="lazy" decoding="async" width="480" height="270">` : "";
+  return photo ? `<img class="card-photo" src="${escapeHtml(safeContentUrl(photo.thumb))}" alt="" loading="lazy" decoding="async" width="480" height="270">` : "";
 }
 
-function previewPhotoHtml(storyId) {
-  const row = communityForStory.get(storyId);
-  const photo = row && photoFor(row.id);
-  return photo ? `<figure class="preview-photo"><img src="${photo.thumb}" alt="${photoAltText(row, photo)}" decoding="async"></figure>` : "";
-}
 
 function directoryPhotosHtml(row) {
   const photos = communityGallery(row, 3);
   return photos.length
-    ? `<ul class="photo-strip">${photos.map(photo => `<li><a href="${photo.src}" target="_blank" rel="noopener noreferrer"><img src="${photo.thumb}" alt="${photoAltText(row, photo)}" loading="lazy" decoding="async"></a></li>`).join("")}</ul>` : "";
+    ? `<ul class="photo-strip">${photos.map(photo => `<li><a href="${escapeHtml(safeContentUrl(photo.src))}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(safeContentUrl(photo.thumb))}" alt="${escapeHtml(photoAltText(row, photo))}" loading="lazy" decoding="async"></a></li>`).join("")}</ul>` : "";
 }

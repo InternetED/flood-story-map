@@ -1,5 +1,9 @@
 "use strict";
 
+function localeSeparator(index) {
+  return index === 0 ? "‧" : index === 3 ? "・" : " · ";
+}
+
 const regions = {
   dayuan:   { x: 40, y: 15, names: ["大園區", "Dayuan", "다위안구", "大園区"], filter: true },
   luzhu:    { x: 60, y: 11, names: ["蘆竹區", "Luzhu", "루주구", "蘆竹区"], filter: true },
@@ -85,7 +89,7 @@ const stories = {
       ["2001 年納莉颱風讓幸福里約三分之一的面積泡在水裡，地下室花了兩個星期才抽完水。災後，居民把清理水門變成每週固定的工作。", "颱風夜，住在新街溪旁的志工觀測水位。當水位升高，防災群組就會動員。"],
       ["每週三清水門", "颱風夜觀測水位", "退休志工接力"]],
     ["Xingfu Village", "The Wednesday cleanup that protects Xingfu Village",
-      "At four every Wednesday afternoon, flood volunteers and the waterway patrol clear rubbish from the sluice gate.",
+      "At four every Wednesday afternoon, flood volunteers and the waterway patrol clear rubbish from the water gate.",
       ["Typhoon Nari flooded roughly a third of Xingfu Village in 2001. It took two weeks to pump water out of basements. After the flood, residents made clearing the gate a weekly task.", "On typhoon nights, volunteers living near Xinjie Creek watch the water level and mobilize the response group when it rises."],
       ["Clear the gate every Wednesday", "Watch water levels during typhoons", "Keep retired volunteers involved"]],
     ["싱푸리", "매주 수요일의 청소가 싱푸리를 지킵니다",
@@ -139,7 +143,7 @@ const stories = {
       ["強降雨讓石門大圳社子支渠溢流時，下游也可能受影響。東安里與下游東社里合作，在汛期前清淤，並於防汛期間共享訊息。", "2020 年，三里參加水務局的防汛演練。演練以颱風為情境，利用數位圖台查看災前準備，並試用 LINE 工具交換現場照片與應變資訊。"],
       ["上、下游共享水情", "以模擬颱風練習疏散", "用 LINE 回傳現場資訊"]],
     ["Dong’an Village", "Giving downstream neighbors more time to prepare",
-      "Dong’an Village, Dongshe, and Jian’an practiced sharing reports and evacuating residents in a simulated typhoon.",
+      "Dong’an Village, Dongshe Village, and Jian’an Village practiced sharing reports and evacuating residents in a simulated typhoon.",
       ["When heavy rain causes the Shezi branch canal to overflow, downstream neighborhoods can flood too. Dong’an Village and downstream Dongshe clear sediment before the rainy season and share updates during flood response.", "In 2020, three neighborhoods joined a city drill. Participants used a digital map to review preparations and tried a LINE tool for sharing field photos and response information."],
       ["Share updates downstream", "Practice evacuation in a typhoon drill", "Use LINE for field reports"]],
     ["둥안리", "상류의 수위 정보가 하류의 준비 시간으로",
@@ -188,19 +192,19 @@ const stories = {
       ["地域の見守り拠点", "複数地区で共用する避難所", "バリアフリー設備の情報"]],
   ],
   9: [
-    ["興平里", "退休志工守護老街溪",
+    ["桃園市中壢區興平里福德關懷促進協會", "退休志工守護老街溪",
       "在興平里，守護老街溪也是社區志工的日常。",
       ["興平里的防災故事以退休志工參與水環境巡守為主軸。桃園市環保局也記錄，興平里水環境巡守隊在 2023 年世界河川日加入全市的聯合淨川活動。", "巡守隊平時的工作在河道周邊展開。到了颱風期間，興平里的防災組織也投入應變，水利署留有 2024 年凱米颱風期間的行動紀錄。"],
       ["退休志工參與巡守", "響應聯合淨川", "颱風期間投入防災應變"]],
-    ["Xingping Village", "Retired volunteers look after Laojie Creek",
+    ["Xingping Village Fude Care Promotion Association, Zhongli District, Taoyuan", "Retired volunteers look after Laojie Creek",
       "Looking after Laojie Creek is part of volunteer life in Xingping Village.",
-      ["Xingping Village’s story highlights retired waterway volunteers. Taoyuan’s environmental department also records the Xingping patrol’s participation in a citywide cleanup on World Rivers Day in 2023.", "Volunteers focus on the waterway in everyday work. During typhoons, the neighborhood response team mobilizes too. The Water Resources Agency documented its response during Typhoon Gaemi in 2024."],
+      ["Xingping Village’s story highlights retired waterway volunteers. Taoyuan’s environmental department also records the Xingping Village patrol’s participation in a citywide cleanup on World Rivers Day in 2023.", "Volunteers focus on the waterway in everyday work. During typhoons, the neighborhood response team mobilizes too. The Water Resources Agency documented its response during Typhoon Gaemi in 2024."],
       ["Involve retired volunteers", "Join the citywide river cleanup", "Mobilize for typhoon response"]],
-    ["싱핑리", "은퇴 자원봉사자가 지키는 라오제시",
+    ["타오위안시 중리구 싱핑리 푸더 돌봄 증진협회", "은퇴 자원봉사자가 지키는 라오제시",
       "라오제시를 돌보는 일은 싱핑리 자원봉사자들의 일상입니다.",
       ["싱핑리 이야기는 은퇴 자원봉사자의 수환경 순찰 활동을 소개합니다. 타오위안시 환경보호국에 따르면 싱핑리 순찰대는 2023년 세계 하천의 날에 시 전체가 참여하는 하천 정화 활동에도 함께했습니다.", "평소의 하천 돌봄과 함께 태풍이 오면 마을 방재 조직도 대응합니다. 수리서는 2024년 태풍 개미 당시 싱핑리의 대응 사진을 공개했습니다."],
       ["은퇴 자원봉사자 순찰 참여", "하천 합동 정화 활동", "태풍 때 마을 방재 대응"]],
-    ["興平里", "退職後もボランティアとして老街渓を守る",
+    ["桃園市中壢区興平里福徳関懐促進協会", "退職後もボランティアとして老街渓を守る",
       "老街渓を見守ることは、興平里のボランティアの日常です。",
       ["興平里の物語では、退職後に水辺の巡回活動に参加した住民が紹介されています。桃園市環境保護局の記録によると、興平里の巡回隊は2023年の世界河川の日に、市内の団体と合同で河川清掃に取り組みました。", "巡回隊は日頃から川沿いで活動しています。台風の際には地域の防災組織も対応にあたり、水利署は2024年の台風ケーミーでの活動を記録しています。"],
       ["退職後もボランティアとして巡回", "市内の団体と合同で河川を清掃", "台風時の防災活動に参加"]],
@@ -261,9 +265,19 @@ const stories = {
   ],
 };
 
-const supplementalStoryIds = [2, 5, 6, 7, 8, 10, 11];
+const supplementalStoryIds = [2, 5, 6, 7, 8, 9, 10, 11];
 
+const evacuationWorkshopReference = ["https://www.oge.tycg.gov.tw/News_Photo_Content.aspx?n=19054&s=1937474",
+  ["桃園市政府｜115 年疏散避難圖繪製訓練", "Taoyuan City Government · 2026 evacuation-mapping workshops", "타오위안시 정부 · 2026년 대피 지도 교육", "桃園市政府｜2026年の避難地図研修"]];
 const storyReferences = {
+  101: [["https://wrb.tycg.gov.tw/News_Content.aspx?n=10829&s=1062580",
+    ["桃園市水務局｜大林里汛前清疏", "Taoyuan Water Resources · Dalin Village drain maintenance", "타오위안시 수무국 · 다린리 배수로 정비", "桃園市水務局｜大林里の水路整備"]],
+    ["https://web.wra.gov.tw/wrafpc/News_Content.aspx?n=7834&s=41393",
+    ["水利署｜大林里防汛守護隊", "Water Resources Agency · Dalin Village flood team", "수리서 · 다린리 방재대", "水利署｜大林里の水防隊"]]],
+  105: [evacuationWorkshopReference],
+  130: [evacuationWorkshopReference],
+  132: [evacuationWorkshopReference],
+  136: [evacuationWorkshopReference],
   2: [
     ["https://web.wra.gov.tw/wrafpc/News_Content_WrafpcStyle1.aspx?n=7834&s=41413",
       ["水利署｜大園區內海里", "Water Resources Agency · Neihai Village", "수리서 · 다위안구 네이하이리", "水利署｜大園区内海里"]],
@@ -308,13 +322,13 @@ const storyReferences = {
 
 const translations = {
   zh: {
-    locale: "zh-Hant", index: 0, brand: "桃水鄰距離 ｜一起玩出防災力", title: "桃水鄰距離 ｜一起玩出防災力 · 桃園 41 處水患自主防災社區",
+    locale: "zh-Hant", index: 0, brand: "桃水鄰距離 ｜一起玩出防災力", title: "桃水鄰距離 ｜一起玩出防災力‧桃園 41 處水患自主防災社區",
     intro: "「桃水鄰距離」，讓我們一起玩出防災力！桃園水患自主防災社區串聯居民、青年、新住民與智慧科技，將守護家園化為日常。透過真實故事、紀實照片與趣味小遊戲，拉近鄰里彼此照應的情感，邀你輕鬆成為科技城市神隊友！",
     skip: "跳至主要內容", languages: "選擇語言", themes: "防災主題", allThemes: "全部面向",
     district: "行政區", allDistricts: "全部行政區",
     community: "社區", allCommunities: n => `全部 ${n} 處社區`,
     map: "桃園自主防災島",
-    scale: "桃園市示意地圖 · 非實際比例", phaseTitle: "防災三階段",
+    scale: "桃園市示意地圖‧非實際比例", phaseTitle: "防災三階段",
     phases: [["災前", "巡溝、清淤、演練"], ["災中", "監測、通報、疏散"], ["災後", "關懷、復原、檢討"]],
     stories: "社區故事", browseStories: "查看社區故事", count: n => `找到 ${n} 處社區`, reset: "清除篩選",
     preview: "社區預覽", readStory: "閱讀完整故事", enterCommunity: "進入社區網站",
@@ -331,11 +345,11 @@ const translations = {
     swipeHint: "← 左右滑動探索桃園自主防災島 →",
     supplement: "官方公開紀錄", supplementNote: "整理自水利署與桃園市政府公開防汛紀錄，並持續與在地志工共同豐富故事內容。",
     draftSource: "整理自桃園水患自主防災社區訪談與防汛活動紀錄，並持續更新。",
-    project: "桃水鄰距離 ｜一起玩出防災力 · 桃園 41 處水患自主防災社區成果地圖。點位為示意位置，歡迎點擊探索鄰里日常。",
+    project: "桃水鄰距離 ｜一起玩出防災力‧桃園 41 處水患自主防災社區成果地圖。點位為示意位置，歡迎點擊探索鄰里日常。",
   },
   en: {
-    locale: "en", index: 1, brand: "Taoyuan Flood-Ready Neighbors | Play & Build Resilience", title: "Taoyuan Flood-Ready Neighbors | Play & Build Resilience · 41 Communities",
-    intro: "Build flood resilience through play with Taoyuan Flood-Ready Neighbors! Across Taoyuan, flood-resilient communities connect residents, youth, new residents, and smart technology to make protecting home part of everyday life. Through real stories, documentary photos, and interactive games, discover neighborly care and become a smart-city teammate!",
+    locale: "en", index: 1, brand: "Taoyuan Flood Neighbors | Play to Build Resilience", title: "Taoyuan Flood Neighbors | Play to Build Resilience · 41 Communities",
+    intro: "Build flood resilience through play with Taoyuan Flood Neighbors! Across Taoyuan, flood-resilient communities connect residents, youth, new residents, and smart technology to make protecting home part of everyday life. Through real stories, documentary photos, and interactive games, discover neighborly care and become a smart-city teammate!",
     skip: "Skip to main content", languages: "Choose language", themes: "Flood resilience themes", allThemes: "All themes",
     district: "District", allDistricts: "All districts",
     community: "Community", allCommunities: n => `All ${n} communities`,
@@ -357,7 +371,7 @@ const translations = {
     swipeHint: "← Swipe sideways to explore Taoyuan Flood-Resilient Island →",
     supplement: "From public records", supplementNote: "Compiled from public Water Resources Agency and Taoyuan City records, updated alongside local community volunteers.",
     draftSource: "Compiled from Taoyuan community flood-preparedness interviews and activity records, continuously updated.",
-    project: "Taoyuan Flood-Ready Neighbors | Stories from 41 flood-resilient communities. Map pins show approximate locations.",
+    project: "Taoyuan Flood Neighbors | Stories from 41 flood-resilient communities. Map pins show approximate locations.",
   },
   ko: {
     locale: "ko", index: 2, brand: "타오위안 이웃 방재 | 함께 놀며 키우는 방재력", title: "타오위안 이웃 방재 | 함께 놀며 키우는 방재력 · 41개 수해 자율방재 마을",
@@ -386,8 +400,8 @@ const translations = {
     project: "타오위안 이웃 방재 · 41개 수해 자율방재 마을 성과 지도. 지도 위치는 대략적인 안내 표시입니다.",
   },
   ja: {
-    locale: "ja", index: 3, brand: "桃水となり距離｜みんなで楽しく育む防災力", title: "桃水となり距離｜みんなで楽しく育む防災力・41の水害自主防災地区",
-    intro: "「桃水となり距離」で、みんなで楽しく防災力を育みましょう！桃園の水害自主防災地区は、住民・若者・新住民とスマートテクノロジーをつなぎ、ふるさとを守る取り組みを日常にしています。実話ストーリーや記録写真、楽しいミニゲームを通じて、ご近所同士の支え合いを身近に感じながら、スマートシティの心強い仲間になりませんか！",
+    locale: "ja", index: 3, brand: "桃園みず隣距離｜遊んで育む防災力", title: "桃園みず隣距離｜遊んで育む防災力・41の水害自主防災地区",
+    intro: "「桃園みず隣距離」で、みんなで楽しく防災力を育みましょう！桃園の水害自主防災地区は、住民・若者・新住民とスマートテクノロジーをつなぎ、ふるさとを守る取り組みを日常にしています。実話ストーリーや記録写真、楽しいミニゲームを通じて、ご近所同士の支え合いを身近に感じながら、スマートシティの心強い仲間になりませんか！",
     skip: "メインコンテンツへ移動", languages: "言語を選択", themes: "防災テーマ", allThemes: "すべてのテーマ",
     district: "行政区", allDistricts: "すべての行政区",
     community: "地区", allCommunities: n => `全 ${n} 地区`,
@@ -410,6 +424,6 @@ const translations = {
     supplement: "公式公開記録",
     supplementNote: "水利署および桃園市の公式防災記録をもとに整理しており、地域のボランティアとともに随時内容を充実させています。",
     draftSource: "桃園市の水害自主防災地区への聞き取りと活動記録をもとに整理し、順次更新しています。",
-    project: "桃水となり距離｜桃園41の水害自主防災地区マップ。地図上の位置は目安です。",
+    project: "桃園みず隣距離｜桃園41の水害自主防災地区マップ。地図上の位置は目安です。",
   },
 };

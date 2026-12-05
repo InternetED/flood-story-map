@@ -23,10 +23,10 @@ stories[13] = [
     ["주민과 이웃 대표가 함께 활동", "이웃의 대피 지원", "돌봄 자원봉사자가 주민 맞이"]],
   ["長興里", "水門は十一か所、一つも見逃せない",
     "蘆竹区の長興里では、地区が十一か所の水門を把握しなければならず、豪雨の前後の見回りは大きな負担です。しかし住民は、この経験を記憶にとどめるだけにはしませんでした。チームに分かれて水門を見て回り、周辺を清掃し、企業が機材を支援し、家族や次の世代も少しずつ加わっています。長興里は水門管理を仕組みにし、守る役目を引き継ぐ人も育てています。",
-    ["南崁渓と茄苳渓は、厚生新紀元地区の近くで合流します。何度も浸水を経験した後、住民と鄰長（近隣の世話役）が水防チームの中心になりました。長興里は2018年に水害自主防災コミュニティを設立しました。",
+    ["南崁渓と茄苳渓は、厚生新紀元地区の近くで合流します。何度も浸水を経験した後、住民と隣長（近隣の世話役）が水防チームの中心になりました。長興里は2018年に水害自主防災コミュニティを設立しました。",
       "水利署は、この人たちの役割分担を記録しています。出水期の前には、ボランティアが班に分かれてかんがい用の水門の作業を手伝います。避難が必要なときは、同じ地区に住むボランティアが住民を里の活動センターまで付き添い、そこでケア拠点のボランティアが迎えます。こうして、家の玄関から避難先まで付き添いが途切れないようにしています。",
       "114年度（2025年）の水害自主防災コミュニティ評価で、長興里は特優を獲得しました。"],
-    ["住民と鄰長が協力", "近所の人の避難を支援", "ケア拠点が避難者を受け入れ"]],
+    ["住民と隣長が協力", "近所の人の避難を支援", "ケア拠点が避難者を受け入れ"]],
 ];
 storyReferences[13] = [
   ["https://web.wra.gov.tw/wrafpc/News_Content_WrafpcStyle1.aspx?n=7834&s=41416",
@@ -44,11 +44,11 @@ const changxingEditorial = [
 const changxingGameText = [
   { start: "長興里防災闖關", title: "長興里防災闖關", close: "返回故事", next: "下一題", end: "看本關結果", retry: "再玩一次", correct: "答對了。", wrong: "一起看看答案。",
     role: "選擇你的角色（不需登入或註冊）", roles: { crew: ["防汛隊員", "巡水門、看水位、通報指揮官"], citizen: ["一般市民", "看懂警戒訊息，做平時幫得上忙的小事"] },
-    stage: (n, total, name) => `第 ${n}／${total} 關・${name}`, stages: { intro: "認識長興里", crew: "水門巡查", citizen: "居民行動", legacy: "接力傳承" },
+    stage: (n, total, name) => `第 ${n}／${total} 關‧${name}`, stages: { intro: "認識長興里", crew: "水門巡查", citizen: "居民行動", legacy: "接力傳承" },
     points: "得分", combo: n => `連續答對 ${n} 題，加 5 分！`, clear: (c, total) => `本關答對 ${c}／${total} 題`, perfect: "全對！", nextStage: "進入下一關", finish: "看總成績",
     total: (s, c, total) => `闖關完成！答對 ${c}／${total} 題，總分 ${s} 分。`, badges: "成就", unlocked: "已解鎖",
     shareBtn: "分享闖關成績", shareCopied: "已複製闖關成績！歡迎分享給親友一起守護家園。", shareFallback: "請複製以下闖關成績：",
-    shareSummary: (s, c, total, badges, url) => `🌊 我在「桃水鄰距離 · 長興里防災闖關」答對 ${c}/${total} 題、拿下 ${s} 分！${badges ? `解鎖成就：${badges}。` : ""}一起來體驗：${url}`,
+    shareSummary: (s, c, total, badges, url) => `🌊 我在「桃水鄰距離‧長興里防災闖關」答對 ${c}/${total} 題、拿下 ${s} 分！${badges ? `解鎖成就：${badges}。` : ""}一起來體驗：${url}`,
     badge: { intro: "認識社區：完成第一關", crew: "水門守護者：水門巡查全對", citizen: "社區好鄰居：居民行動全對", legacy: "接力傳承：完成第三關", perfect: "全勝守護者：八題全對" } },
   { start: "Changxing flood challenge", title: "Changxing flood challenge", close: "Back to story", next: "Next question", end: "See stage result", retry: "Play again", correct: "Correct.", wrong: "Here is the answer.",
     role: "Choose a role (no login or sign-up)", roles: { crew: ["Flood crew member", "Patrol gates, read water levels, report to the commander"], citizen: ["Resident", "Understand alerts and do small things that help"] },
@@ -56,7 +56,7 @@ const changxingGameText = [
     points: "Score", combo: n => `${n} in a row: +5 points!`, clear: (c, total) => `${c} of ${total} correct in this stage`, perfect: "Perfect!", nextStage: "Next stage", finish: "See final score",
     total: (s, c, total) => `Challenge complete! ${c} of ${total} correct, ${s} points.`, badges: "Achievements", unlocked: "Unlocked",
     shareBtn: "Copy quiz result", shareCopied: "Quiz result copied! Share it with friends and neighbors.", shareFallback: "Copy your result below:",
-    shareSummary: (s, c, total, badges, url) => `🌊 I scored ${s} points (${c}/${total} correct) in Taoyuan Flood-Ready Neighbors · Changxing Village Flood Challenge!${badges ? ` Unlocked: ${badges}.` : ""} Try it here: ${url}`,
+    shareSummary: (s, c, total, badges, url) => `🌊 I scored ${s} points (${c}/${total} correct) in Taoyuan Flood Neighbors · Changxing Village Flood Challenge!${badges ? ` Unlocked: ${badges}.` : ""} Try it here: ${url}`,
     badge: { intro: "Know your community: finish stage 1", crew: "Gate Guardian: perfect gate patrol", citizen: "Good Neighbor: perfect resident actions", legacy: "Passing it on: finish stage 3", perfect: "Flawless Guardian: all eight correct" } },
   { start: "창싱리 방재 도전", title: "창싱리 방재 도전", close: "이야기로 돌아가기", next: "다음 문제", end: "단계 결과 보기", retry: "다시 하기", correct: "정답입니다.", wrong: "정답을 확인해 보세요.",
     role: "역할을 선택하세요 (로그인·가입 불필요)", roles: { crew: ["방재 대원", "수문 순찰, 수위 확인, 지휘관에게 보고"], citizen: ["일반 시민", "경보를 이해하고 평소 도울 수 있는 일 하기"] },
@@ -72,7 +72,7 @@ const changxingGameText = [
     points: "得点", combo: n => `${n}問連続正解：+5点！`, clear: (c, total) => `このステージ：${total}問中${c}問正解`, perfect: "全問正解！", nextStage: "次のステージへ", finish: "総合結果を見る",
     total: (s, c, total) => `クリア！${total}問中${c}問正解、合計${s}点。`, badges: "実績", unlocked: "解除済み",
     shareBtn: "クイズ結果を共有", shareCopied: "クイズ結果をコピーしました！ご家族やご近所にもシェアしましょう。", shareFallback: "以下の結果をコピーしてください：",
-    shareSummary: (s, c, total, badges, url) => `🌊 桃水となり距離・長興里の防災チャレンジで${total}問中${c}問正解、合計${s}点でした！${badges ? `解除した実績：${badges}。` : ""}挑戦はこちら：${url}`,
+    shareSummary: (s, c, total, badges, url) => `🌊 桃園みず隣距離・長興里の防災チャレンジで${total}問中${c}問正解、合計${s}点でした！${badges ? `解除した実績：${badges}。` : ""}挑戦はこちら：${url}`,
     badge: { intro: "地域を知る：ステージ1完了", crew: "水門の守り手：水門の巡回で全問正解", citizen: "よき隣人：住民の行動で全問正解", legacy: "次の世代へ：ステージ3完了", perfect: "完全な守り手：8問すべて正解" } },
 ];
 const quizItem = (correct, ...versions) => ({ correct, versions });
@@ -107,7 +107,7 @@ const changxingStages = {
       ["巡回中に路地の浸水を見つけたら、まず何をしますか？", ["一人で静かに対応する", "指揮官に報告し、地域のLINEグループに写真を投稿する", "雨がやむまで待つ"], "2024年8月20日の豪雨での対応：指揮官に報告し、グループに写真を投稿してから、要配慮世帯に止水板を設置します。"]),
     quizItem(1,
       ["厚生路水尺 10 公分時，二級警戒值是幾公分？", ["10 公分", "20 公分", "50 公分"], "二級警戒是 20 公分。0820 當天尚未達警戒，但隊員依經驗仍預警開啟徐厝橋水門。"],
-      ["The Houshen Rd gauge reads 10 cm. What is the level-2 alert value?", ["10 cm", "20 cm", "50 cm"], "Level 2 is 20 cm. On Aug 20 it had not been reached, yet the crew opened the Xucuo Bridge gate early from experience."],
+      ["The Housheng Rd gauge reads 10 cm. What is the level-2 alert value?", ["10 cm", "20 cm", "50 cm"], "Level 2 is 20 cm. On Aug 20 it had not been reached, yet the crew opened the Xucuo Bridge gate early from experience."],
       ["허우성로 수위표가 10cm일 때 2급 경계 기준은 몇 cm인가요?", ["10cm", "20cm", "50cm"], "2급 경계는 20cm입니다. 8월 20일에는 아직 기준에 못 미쳤지만 대원들이 경험에 따라 쉬추차오 수문을 미리 열었습니다."],
       ["厚生路の水位標が10cmのとき、2級警戒値は何cmですか？", ["10cm", "20cm", "50cm"], "2級警戒は20cmです。8月20日はまだ届いていませんでしたが、隊員は経験から徐厝橋水門を先に開けました。"]),
   ],
@@ -146,58 +146,6 @@ const gateTitles = ["守住 11 座水門", "Protect 11 Water Gates", "수문 11�
 const gateLangCodes = ["zh", "en", "ko", "ja"];
 const badgeStore = "flood-map-badges";
 const gateSpeeds = [0.4, 0.7, 1, 1.5];
-const gateSpeedUi = [
-  {
-    label: "遊戲速度",
-    opts: ["0.4× 慢速（樂齡／親子）", "0.7× 輕鬆", "1× 標準", "1.5× 挑戰"],
-  },
-  {
-    label: "Game speed",
-    opts: ["0.4× Slow (Senior/Family)", "0.7× Relaxed", "1× Standard", "1.5× Challenge"],
-  },
-  {
-    label: "게임 속도",
-    opts: ["0.4× 느림 (어르신·가족)", "0.7× 여유", "1× 보통", "1.5× 도전"],
-  },
-  {
-    label: "ゲーム速度",
-    opts: ["0.4× ゆっくり（シニア・親子）", "0.7× ゆったり", "1× 標準", "1.5× チャレンジ"],
-  },
-];
-
-function ensureGateSpeedBarCss() {
-  if (document.getElementById("changxing-speed-bar-css")) return;
-  const style = document.createElement("style");
-  style.id = "changxing-speed-bar-css";
-  style.textContent = `
-    .slow-option.speed-bar { flex-wrap: wrap; gap: .45rem .65rem; padding: .55rem 1rem; background: var(--soft, #f4f7f5); }
-    .speed-bar-label { font-weight: 700; font-size: .92rem; color: var(--ink, #17302c); }
-    .speed-bar-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
-    .speed-pill {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 44px; padding: .35rem .8rem; border-radius: 999px;
-      border: 1.5px solid var(--line, #c6d4d0); background: var(--white, #fff); color: var(--ink, #17302c);
-      font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer;
-    }
-    .speed-pill[aria-checked="true"] {
-      background: var(--green, #175c4b); border-color: var(--green, #175c4b); color: #fff;
-    }
-    html[data-easy="true"] .speed-bar-label { font-size: 1rem; }
-    html[data-easy="true"] .speed-pill { min-height: 48px; min-width: 48px; font-size: 1rem; padding: .45rem .95rem; }
-    html[data-dark="true"] .slow-option.speed-bar { background: #142830; border-bottom-color: #355462; }
-    html[data-dark="true"] .speed-bar-label { color: #eef6f8; }
-    html[data-dark="true"] .speed-pill { background: #1b3542; color: #eef6f8; border-color: #4c7788; }
-    html[data-dark="true"] .speed-pill[aria-checked="true"] { background: #f2b84b; border-color: #f2b84b; color: #10212a; }
-    html[data-contrast="true"] .speed-pill { border-width: 2px; border-color: var(--ink, #000); background: var(--paper, #fff); color: var(--ink, #000); }
-    html[data-contrast="true"] .speed-pill[aria-checked="true"] { background: var(--ink, #000); color: var(--paper, #fff); }
-    html[data-contrast="true"][data-dark="true"] .slow-option.speed-bar { background: #000; border-bottom-color: #fff; }
-    html[data-contrast="true"][data-dark="true"] .speed-bar-label { color: #fff; }
-    html[data-contrast="true"][data-dark="true"] .speed-pill { background: #000; color: #fff; border-color: #fff; }
-    html[data-contrast="true"][data-dark="true"] .speed-pill[aria-checked="true"] { background: #fff; color: #000; }
-  `;
-  document.head.append(style);
-}
-
 function normalizeGateSpeedValue(raw) {
   const num = Number(raw);
   if (!Number.isFinite(num)) return 1;
@@ -205,8 +153,8 @@ function normalizeGateSpeedValue(raw) {
 }
 
 function changxingGameEntries(index) {
-  return `<button type="button" class="quiz-launch gate-launch" data-changxing-gates="${index}" aria-haspopup="dialog">${gateTitles[index]}</button>
-    <button type="button" class="quiz-launch" data-changxing-quiz="${index}" aria-haspopup="dialog">${changxingGameText[index].start}</button>`;
+  return `<button type="button" class="quiz-launch gate-launch" data-changxing-gates="${index}" aria-haspopup="dialog">${escapeHtml(gateTitles[index])}</button>
+    <button type="button" class="quiz-launch" data-changxing-quiz="${index}" aria-haspopup="dialog">${escapeHtml(changxingGameText[index].start)}</button>`;
 }
 
 function savedBadges() {
@@ -219,9 +167,9 @@ function openChangxingGame(trigger) {
   const index = Number(trigger.dataset.changxingGates ?? trigger.dataset.changxingQuiz);
   const labels = changxingGameText[index];
   const dialog = document.createElement("dialog");
-  dialog.className = "changxing-quiz";
+  dialog.className = gates ? "changxing-quiz gates-dialog" : "changxing-quiz quiz-dialog";
   dialog.setAttribute("aria-labelledby", "changxing-quiz-title");
-  dialog.innerHTML = `<div class="quiz-head"><h2 id="changxing-quiz-title">${gates ? gateTitles[index] : labels.title}</h2><button type="button" data-quit>${labels.close}</button></div><div class="quiz-body"></div>`;
+  dialog.innerHTML = `<div class="quiz-head gates-dialog-bar"><h2 id="changxing-quiz-title">${escapeHtml(gates ? gateTitles[index] : labels.title)}</h2><button type="button" data-quit>${escapeHtml(labels.close)}</button></div><div class="quiz-body"></div>`;
   const body = dialog.querySelector(".quiz-body");
   const origin = { x: window.scrollX, y: window.scrollY };
   let stages = [];
@@ -233,47 +181,38 @@ function openChangxingGame(trigger) {
   let score = 0;
   let answered = false;
   let lastShareText = "";
-  let toastTimer = null;
   const earned = new Set();
 
-  function copyShareText(text) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      return navigator.clipboard.writeText(text).then(() => true, () => false);
-    }
-    try {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.append(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      return Promise.resolve(Boolean(ok));
-    } catch {
-      return Promise.resolve(false);
-    }
-  }
-
-  function showShareToast(message) {
+  async function shareResult(button) {
+    const input = body.querySelector("[data-share-text]");
+    const manual = input.closest("label");
     const toast = body.querySelector(".share-toast");
-    if (!toast) return;
-    toast.textContent = message;
-    toast.hidden = false;
-    toast.classList.add("is-visible");
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, 4000);
+    input.value = lastShareText;
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(lastShareText);
+      copied = true;
+    } catch {
+      if (!dialog.open || !input.isConnected) return;
+      manual.hidden = false;
+      input.focus();
+      input.select();
+      try { copied = document.execCommand("copy"); } catch {}
+    }
+    if (!dialog.open || !input.isConnected) return;
+    manual.hidden = copied;
+    toast.hidden = !copied;
+    toast.textContent = copied ? labels.shareCopied : "";
+    if (copied) button.focus({ preventScroll: true });
   }
 
   const questionCount = () => stages.reduce((sum, key) => sum + changxingStages[key].length, 0);
   const stageHeading = () => labels.stage(stage + 1, stages.length, labels.stages[stages[stage]]);
 
   function chooseRole() {
-    body.innerHTML = `<h3 tabindex="-1">${labels.role}</h3><div class="quiz-options">${["crew", "citizen"].map(key =>
-      `<button type="button" data-role="${key}"><strong>${labels.roles[key][0]}</strong><br><small>${labels.roles[key][1]}</small></button>`).join("")}</div>`;
+    body.innerHTML = `<h3 tabindex="-1">${escapeHtml(labels.role)}</h3><div class="quiz-options">${["crew", "citizen"].map(key =>
+      `<button type="button" data-role="${escapeHtml(key)}"><strong>${escapeHtml(labels.roles[key][0])}</strong><small>${escapeHtml(labels.roles[key][1])}</small></button>`).join("")}</div>`;
+    body.scrollTop = 0;
     body.querySelector("h3").focus({ preventScroll: true });
   }
 
@@ -281,11 +220,10 @@ function openChangxingGame(trigger) {
     answered = false;
     const items = changxingStages[stages[stage]];
     const [prompt, answers] = items[current].versions[index];
-    body.innerHTML = `<p class="quiz-progress">${stageHeading()} · ${current + 1} / ${items.length}</p>
-      <p class="quiz-score">${labels.points} <b>${score}</b></p>
-      <h3 tabindex="-1">${prompt}</h3><div class="quiz-options">${answers.map((answer, n) =>
-        `<button type="button" data-answer="${n}">${answer}</button>`).join("")}</div>
-      <p class="quiz-feedback" role="status"></p><button type="button" data-next hidden>${current === items.length - 1 ? labels.end : labels.next}</button>`;
+    body.innerHTML = `<div class="quiz-meta-row"><p class="quiz-progress">${escapeHtml(stageHeading())}${localeSeparator(index)}${current + 1} / ${items.length}</p><p class="quiz-score">${escapeHtml(labels.points)} <b>${score}</b></p></div>
+      <h3 tabindex="-1">${escapeHtml(prompt)}</h3><div class="quiz-options">${answers.map((answer, n) =>
+        `<button type="button" data-answer="${n}">${escapeHtml(answer)}</button>`).join("")}</div>
+      <p class="quiz-feedback" role="status"></p><div class="quiz-action-bar"><button type="button" data-next hidden>${current === items.length - 1 ? labels.end : labels.next}</button></div>`;
     body.scrollTop = 0;
     body.querySelector("h3").focus({ preventScroll: true });
   }
@@ -297,10 +235,10 @@ function openChangxingGame(trigger) {
     earned.add(key === "crew" || key === "citizen" ? (perfect ? key : "") : key);
     earned.delete("");
     const last = stage === stages.length - 1;
-    body.innerHTML = `<p class="quiz-progress">${stageHeading()}</p>
-      <h3 tabindex="-1">${labels.clear(stageCorrect, total)}${perfect ? ` · ${labels.perfect}` : ""}</h3>
-      <p class="quiz-score">${labels.points} <b>${score}</b></p>
-      <button type="button" data-stage>${last ? labels.finish : labels.nextStage}</button>`;
+    body.innerHTML = `<div class="quiz-meta-row"><p class="quiz-progress">${escapeHtml(stageHeading())}</p><p class="quiz-score">${escapeHtml(labels.points)} <b>${score}</b></p></div>
+      <h3 tabindex="-1">${escapeHtml(labels.clear(stageCorrect, total))}${escapeHtml(perfect ? ` · ${labels.perfect}` : "")}</h3>
+      <div class="quiz-action-bar"><button type="button" data-stage>${escapeHtml(last ? labels.finish : labels.nextStage)}</button></div>`;
+    body.scrollTop = 0;
     body.querySelector("h3").focus({ preventScroll: true });
   }
 
@@ -315,17 +253,19 @@ function openChangxingGame(trigger) {
       .filter(key => kept.has(key))
       .map(key => labels.badge[key].split(/[：:]/)[0].trim())
       .join(sep);
-    const shareUrl = location.href.split("#")[0] + (typeof stateUrl === "function" && typeof state !== "undefined" ? stateUrl({ ...state, selected: 13, story: 13 }) : "#story=13");
+    const shareUrl = new URL(stateUrl({ ...state, selected: 13, story: 13 }), location.href).href;
     lastShareText = labels.shareSummary(score, correctTotal, count, unlockedNames, shareUrl);
     const list = Object.keys(labels.badge).map(key =>
-      `<li${kept.has(key) ? ` class="unlocked"` : ""}>${kept.has(key) ? `✓ ${labels.unlocked} · ` : ""}${labels.badge[key]}</li>`).join("");
-    body.innerHTML = `<h3 tabindex="-1">${labels.total(score, correctTotal, count)}</h3>
-      <h4>${labels.badges}</h4><ul class="quiz-badges">${list}</ul>
-      <div class="quiz-result-actions">
-        <button type="button" class="share-result-btn" data-share-result>📤 ${labels.shareBtn}</button>
-        <button type="button" data-retry>${labels.retry}</button>
+      `<li${kept.has(key) ? ` class="unlocked"` : ""}>${kept.has(key) ? `<span aria-hidden="true">✓</span> ${escapeHtml(labels.unlocked)} · ` : ""}${escapeHtml(labels.badge[key])}</li>`).join("");
+    body.innerHTML = `<h3 tabindex="-1">${escapeHtml(labels.total(score, correctTotal, count))}</h3>
+      <h4>${escapeHtml(labels.badges)}</h4><ul class="quiz-badges">${list}</ul>
+      <div class="quiz-action-bar quiz-result-actions">
+        <button type="button" class="share-result-btn" data-share-result><span aria-hidden="true">📤</span> ${escapeHtml(labels.shareBtn)}</button>
+        <button type="button" data-retry>${escapeHtml(labels.retry)}</button>
       </div>
+      <label class="share-manual" hidden>${escapeHtml(labels.shareFallback)}<textarea data-share-text readonly rows="4"></textarea></label>
       <p class="share-toast" role="status" aria-live="polite" hidden></p>`;
+    body.scrollTop = 0;
     body.querySelector("h3").focus({ preventScroll: true });
   }
 
@@ -355,12 +295,25 @@ function openChangxingGame(trigger) {
       }
       body.querySelector(".quiz-score b").textContent = score;
       for (const option of body.querySelectorAll("[data-answer]")) {
+        const optIdx = Number(option.dataset.answer);
         option.setAttribute("aria-disabled", "true");
         option.tabIndex = -1;
+        if (optIdx === item.correct) {
+          option.classList.add("is-correct");
+        } else if (option === button) {
+          option.classList.add("is-wrong", "is-selected");
+        } else {
+          option.classList.add("is-muted");
+        }
       }
+      if (isCorrect) button.classList.add("is-selected");
       const answer = item.versions[index][1][item.correct];
-      body.querySelector(".quiz-feedback").textContent = `${isCorrect ? "✓" : "✗"} ${isCorrect ? labels.correct : labels.wrong} ${answer} · ${item.versions[index][2]}${bonus} · ${labels.points} ${score}`;
-      body.querySelector("[data-next]").hidden = false;
+      const feedbackEl = body.querySelector(".quiz-feedback");
+      feedbackEl.classList.toggle("is-wrong-fb", !isCorrect);
+      feedbackEl.textContent = `${isCorrect ? labels.correct : labels.wrong} ${answer}${localeSeparator(index)}${item.versions[index][2]}${bonus}${localeSeparator(index)}${labels.points} ${score}`;
+      const nextBtn = body.querySelector("[data-next]");
+      nextBtn.hidden = false;
+      nextBtn.scrollIntoView({ block: "nearest", behavior: "smooth" });
     } else if (button.hasAttribute("data-next") && answered) {
       current++;
       if (current < changxingStages[stages[stage]].length) return question();
@@ -370,16 +323,14 @@ function openChangxingGame(trigger) {
       stage++; current = 0; stageCorrect = 0;
       question();
     } else if (button.hasAttribute("data-share-result")) {
-      copyShareText(lastShareText).then(ok => {
-        showShareToast(ok ? labels.shareCopied : `${labels.shareFallback} ${lastShareText}`);
-      });
+      shareResult(button);
     } else if (button.hasAttribute("data-retry")) {
       chooseRole();
     }
   });
   let cleanupSync = null;
   dialog.addEventListener("close", () => {
-    if (toastTimer) clearTimeout(toastTimer);
+
     if (cleanupSync) cleanupSync();
     window.removeEventListener("popstate", close);
     window.removeEventListener("hashchange", close);
@@ -398,9 +349,8 @@ function openChangxingGame(trigger) {
   document.documentElement.classList.add("quiz-playing");
   dialog.showModal();
   if (gates) {
-    ensureGateSpeedBarCss();
-    dialog.classList.add("gates-dialog");
     const frame = document.createElement("iframe");
+    const messageOrigin = /^https?:$/.test(location.protocol) ? location.origin : null;
     frame.title = gateTitles[index];
     const currentLangIndex = () => (typeof t !== "undefined" && t && typeof t.index === "number" ? t.index : index);
     let currentSpeed = document.documentElement.dataset.access === "true" ? 0.4 : 1;
@@ -418,6 +368,7 @@ function openChangxingGame(trigger) {
     };
     const hashFor = cfg => {
       const p = new URLSearchParams();
+      p.set("embed", "1");
       p.set("lang", cfg.lang);
       p.set("dark", cfg.dark ? "1" : "0");
       p.set("contrast", cfg.contrast ? "1" : "0");
@@ -427,34 +378,6 @@ function openChangxingGame(trigger) {
       p.set("slow", cfg.slow ? "1" : "0");
       return p.toString();
     };
-    const speedBar = document.createElement("div");
-    speedBar.className = "slow-option speed-bar";
-    speedBar.setAttribute("role", "radiogroup");
-    const speedLabel = document.createElement("span");
-    speedLabel.className = "speed-bar-label";
-    const speedPills = document.createElement("div");
-    speedPills.className = "speed-bar-pills";
-    const speedButtons = gateSpeeds.map((sp, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "speed-pill";
-      btn.setAttribute("role", "radio");
-      btn.dataset.speed = String(sp);
-      btn.dataset.speedIdx = String(i);
-      speedPills.append(btn);
-      return btn;
-    });
-    speedBar.append(speedLabel, speedPills);
-    const renderSpeedBar = langIdx => {
-      const ui = gateSpeedUi[langIdx] || gateSpeedUi[0];
-      speedBar.setAttribute("aria-label", ui.label);
-      speedLabel.textContent = ui.label;
-      speedButtons.forEach((btn, i) => {
-        btn.textContent = ui.opts[i];
-        btn.setAttribute("aria-checked", String(gateSpeeds[i] === currentSpeed));
-      });
-    };
-    renderSpeedBar(index);
     const syncFrame = () => {
       const cfg = readSyncState();
       const langIdx = currentLangIndex();
@@ -462,37 +385,25 @@ function openChangxingGame(trigger) {
       const quitBtn = dialog.querySelector("[data-quit]");
       if (h2) h2.textContent = gateTitles[langIdx];
       if (quitBtn) quitBtn.textContent = changxingGameText[langIdx].close;
-      renderSpeedBar(langIdx);
       frame.title = gateTitles[langIdx];
-      try {
-        frame.contentWindow?.postMessage(cfg, "*");
-      } catch { /* Ignore cross-origin restrictions if any. */ }
-      try {
-        if (frame.contentWindow && frame.contentWindow.location) {
-          const nextHash = `#${hashFor(cfg)}`;
-          if (frame.contentWindow.location.hash !== nextHash) {
-            frame.contentWindow.location.hash = nextHash;
-          }
-        }
-      } catch { /* Ignore hash update restrictions on file://. */ }
+      if (messageOrigin) {
+        frame.contentWindow?.postMessage(cfg, messageOrigin);
+      } else {
+        const localUrl = `changxing-gates.html#${hashFor(cfg)}`;
+        if (frame.getAttribute("src") !== localUrl) frame.src = localUrl;
+      }
     };
     frame.src = `changxing-gates.html#${hashFor(readSyncState())}`;
     frame.addEventListener("load", syncFrame);
-    speedBar.addEventListener("click", event => {
-      const btn = event.target.closest("[data-speed]");
-      if (!btn) return;
-      currentSpeed = normalizeGateSpeedValue(btn.dataset.speed);
-      syncFrame();
-    });
     const onFrameMessage = event => {
-      if (event.source !== frame.contentWindow) return;
+      if (!messageOrigin || event.origin !== messageOrigin || event.source !== frame.contentWindow) return;
       const data = event.data;
+      if (data?.type === "flood-map-close") return close();
       if (!data || data.type !== "flood-map-sync") return;
       if (typeof data.speed === "number") {
         const next = normalizeGateSpeedValue(data.speed);
         if (next !== currentSpeed) {
           currentSpeed = next;
-          renderSpeedBar(currentLangIndex());
         }
       }
     };
@@ -513,7 +424,6 @@ function openChangxingGame(trigger) {
       window.removeEventListener("message", onFrameMessage);
       document.removeEventListener("map-rendered", syncFrame);
     };
-    dialog.insertBefore(speedBar, body);
     body.append(frame);
   } else {
     chooseRole();
@@ -522,5 +432,5 @@ function openChangxingGame(trigger) {
 
 document.addEventListener("click", event => {
   const trigger = event.target.closest("[data-changxing-gates], [data-changxing-quiz]");
-  if (trigger) openChangxingGame(trigger);
+  if (trigger) { ensureStyle("game"); openChangxingGame(trigger); }
 });

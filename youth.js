@@ -4,7 +4,7 @@
 // Relies on globals from app.js/stories.js: byId, t, state, points, stories, regions, themes, stateUrl, navigate, focusStoryPanel.
 const youthCopy = [
   {
-    calm: "☀ 晴天", storm: "⛈ 暴雨", weather: "切換全島天氣",
+    calm: "晴天", storm: "暴雨", weather: "切換全島天氣",
     close: "關閉測驗",
     kicker: "30 秒趣味小測驗", title: "你是哪一種防災守護者？", lead: "回答 3 個生活情境問題，幫你配對最感興趣的社區故事。不需登入，也不會記錄個人答案。",
     explainTitle: "測驗目的與推薦說明",
@@ -27,7 +27,7 @@ const youthCopy = [
     }
   },
   {
-    calm: "☀ Sunny", storm: "⛈ Storm", weather: "Switch island weather",
+    calm: "Sunny", storm: "Storm", weather: "Switch island weather",
     close: "Close quiz",
     kicker: "30-second fun quiz", title: "Which kind of flood guardian are you?", lead: "Answer 3 quick everyday questions to discover community stories that match your interests. No login required and answers are never stored.",
     explainTitle: "About This Quiz & How Recommendations Work",
@@ -50,7 +50,7 @@ const youthCopy = [
     }
   },
   {
-    calm: "☀ 맑음", storm: "⛈ 폭우", weather: "섬 날씨 전환",
+    calm: "맑음", storm: "폭우", weather: "섬 날씨 전환",
     close: "테스트 닫기",
     kicker: "30초 재미 테스트", title: "나는 어떤 방재 지킴이일까?", lead: "일상 속 3가지 질문에 답하고 내 관심사에 맞는 마을 이야기를 찾아보세요. 로그인이 필요 없으며 답변은 저장되지 않습니다.",
     explainTitle: "테스트 목적 및 추천 방식 안내",
@@ -73,7 +73,7 @@ const youthCopy = [
     }
   },
   {
-    calm: "☀ 晴れ", storm: "⛈ 豪雨", weather: "島全体の天気を切り替える",
+    calm: "晴れ", storm: "豪雨", weather: "島全体の天気を切り替える",
     close: "クイズを閉じる",
     kicker: "30秒ミニクイズ", title: "あなたはどんな防災の守り手？", lead: "日常の3つの質問に答えて、関心に合う地域の物語を見つけましょう。ログイン不要で、回答は保存されません。",
     explainTitle: "クイズの目的とおすすめのしくみ",
@@ -98,6 +98,7 @@ const youthCopy = [
 ];
 const personaIcons = { alerts: "📡", patrol: "🔦", drills: "📣", care: "🤝", ecology: "🌿", drainage: "🛠️" };
 let personaAnswers = [];
+let pendingPersonaChoice = "";
 let personaDone = false;
 let personaFocus = "";
 
@@ -134,7 +135,7 @@ let personaFocus = "";
       const copy = youthCopy[t.index] || youthCopy[0];
       weather.setAttribute("aria-label", copy.weather);
       weather.querySelectorAll("button").forEach(button => {
-        button.textContent = copy[button.dataset.weather];
+        button.replaceChildren(decorativeIcon(button.dataset.weather === "calm" ? "☀" : "⛈"), " ", copy[button.dataset.weather]);
         button.setAttribute("aria-pressed", String(root.dataset.weather === button.dataset.weather));
       });
     };
@@ -260,8 +261,8 @@ let personaFocus = "";
     const step = personaAnswers.length;
     const total = copy.questions.length;
     const explainBox = `<aside class="persona-explain" id="persona-explain">
-      <strong>${copy.explainTitle}</strong>
-      <p>${copy.explainBody}</p>
+      <strong>${escapeHtml(copy.explainTitle)}</strong>
+      <p>${escapeHtml(copy.explainBody)}</p>
     </aside>`;
     let body;
     if (personaDone) {
@@ -272,22 +273,22 @@ let personaFocus = "";
       const choiceLabels = selectedChoiceLabels(copy);
       const picks = pickCommunities(theme).map(point => {
         const story = stories[point.id][t.index];
-        return `<li><a href="${stateUrl({ ...state, story: point.id })}" data-persona-pick="${point.id}">${story[0]}<span>${regions[point.district].names[t.index]} · ${story[1]}</span></a></li>`;
+        return `<li><a href="${escapeHtml(stateUrl({ ...state, story: point.id }))}" data-persona-pick="${escapeHtml(point.id)}">${escapeHtml(story[0])}<span>${escapeHtml(regions[point.district].names[t.index])}${localeSeparator(t.index)}${escapeHtml(story[1])}</span></a></li>`;
       }).join("");
       body = `<div class="persona-result" role="status">
-        <p class="persona-emoji" aria-hidden="true">${personaIcons[theme]}</p>
-        <h3 id="persona-result-title" tabindex="-1">${name}</h3>
-        <p>${text}</p>
+        <p class="persona-emoji" aria-hidden="true">${escapeHtml(personaIcons[theme])}</p>
+        <h3 id="persona-result-title" tabindex="-1">${escapeHtml(name)}</h3>
+        <p>${escapeHtml(text)}</p>
         <div class="persona-reason">
-          <strong>${copy.reasonTitle}</strong>
-          <p>${copy.reasonBody(choiceLabels, themeName)}</p>
+          <strong>${escapeHtml(copy.reasonTitle)}</strong>
+          <p>${escapeHtml(copy.reasonBody(choiceLabels, themeName))}</p>
         </div>
-        <p><strong>${copy.pickHead}</strong></p>
+        <p><strong>${escapeHtml(copy.pickHead)}</strong></p>
         <ul class="persona-picks">${picks}</ul>
         <div class="persona-actions">
-          <a class="persona-cta" href="${stateUrl({ ...state, theme, story: null })}" data-persona-theme="${theme}">${allLabel}</a>
-          <button type="button" class="share-result-btn" data-persona-share>${copy.share}</button>
-          <button type="button" data-persona-restart>${copy.restart}</button>
+          <a class="persona-cta" href="${escapeHtml(stateUrl({ ...state, theme, story: null }))}" data-persona-theme="${escapeHtml(theme)}">${escapeHtml(allLabel)}</a>
+          <button type="button" class="share-result-btn" data-persona-share>${escapeHtml(copy.share)}</button>
+          <button type="button" data-persona-restart>${escapeHtml(copy.restart)}</button>
         </div>
         <p class="share-toast" role="status" aria-live="polite" hidden></p>
       </div>`;
@@ -295,16 +296,16 @@ let personaFocus = "";
       const [question, options] = copy.questions[step];
       body = `<ol class="persona-steps" aria-hidden="true">${copy.questions.map((_, i) => `<li${i <= step ? " data-done" : ""}></li>`).join("")}</ol>
         <form id="persona-form">
-          <fieldset><legend id="persona-q" tabindex="-1"><span class="sr-only">${copy.step(step + 1, total)}. </span>${question}</legend>
-            <div class="persona-options">${Object.entries(options).map(([theme, label], i) => `<label><input type="radio" name="persona" value="${theme}"${i === 0 ? " required" : ""}> ${label}</label>`).join("")}</div>
+          <fieldset><legend id="persona-q" tabindex="-1"><span class="sr-only">${escapeHtml(copy.step(step + 1, total))}. </span>${escapeHtml(question)}</legend>
+            <div class="persona-options">${Object.entries(options).map(([theme, label], i) => `<label><input type="radio" name="persona" value="${escapeHtml(theme)}"${i === 0 ? " required" : ""}${pendingPersonaChoice === theme ? " checked" : ""}> ${escapeHtml(label)}</label>`).join("")}</div>
           </fieldset>
-          <div class="persona-actions"><button type="submit" class="primary" id="persona-next" disabled>${step + 1 === total ? copy.finish : copy.next}</button></div>
+          <div class="persona-actions"><button type="submit" class="primary" id="persona-next"${pendingPersonaChoice ? "" : " disabled"}>${escapeHtml(step + 1 === total ? copy.finish : copy.next)}</button></div>
         </form>`;
     }
     section.innerHTML = `<div class="persona-card">
-      <p class="persona-kicker">${copy.kicker}</p>
-      <h3 id="persona-title" tabindex="-1">${copy.title}</h3>
-      ${personaDone ? "" : `<p class="persona-lead">${copy.lead}</p>`}
+      <p class="persona-kicker">${escapeHtml(copy.kicker)}</p>
+      <h3 id="persona-title" tabindex="-1">${escapeHtml(copy.title)}</h3>
+      ${personaDone ? "" : `<p class="persona-lead">${escapeHtml(copy.lead)}</p>`}
       ${body}
       ${explainBox}
     </div>`;
@@ -315,13 +316,17 @@ let personaFocus = "";
     }
   }
   section.addEventListener("change", event => {
-    if (event.target.name === "persona") byId("persona-next").disabled = false;
+    if (event.target.name === "persona") {
+      pendingPersonaChoice = event.target.value;
+      byId("persona-next").disabled = false;
+    }
   });
   section.addEventListener("submit", event => {
     event.preventDefault();
     const choice = section.querySelector('input[name="persona"]:checked');
     if (!choice) return;
     personaAnswers.push(choice.value);
+    pendingPersonaChoice = "";
     personaDone = personaAnswers.length === youthCopy[t.index].questions.length;
     personaFocus = personaDone ? "#persona-result-title" : "#persona-q";
     renderPersona();
@@ -329,6 +334,7 @@ let personaFocus = "";
   section.addEventListener("click", async event => {
     if (event.target.closest("[data-persona-restart]")) {
       personaAnswers = [];
+      pendingPersonaChoice = "";
       personaDone = false;
       personaFocus = "#persona-q";
       renderPersona();
@@ -338,7 +344,7 @@ let personaFocus = "";
       const copy = youthCopy[t.index] || youthCopy[0];
       const theme = winner();
       const [name, text] = copy.personas[theme];
-      const shareUrl = location.href.split("#")[0] + stateUrl({ ...state, theme, story: null });
+      const shareUrl = new URL(stateUrl({ ...state, theme, story: null }), location.href).href;
       await copyText(copy.shareText(name, text, shareUrl));
       const toast = section.querySelector(".share-toast");
       if (toast) {

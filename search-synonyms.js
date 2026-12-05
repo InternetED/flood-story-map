@@ -4,7 +4,7 @@
 // Each synonym group lists near-equivalent concepts across zh-TW, en, ko, and ja; longer phrases are matched first.
 const searchSynonymGroups = [
   // Specific multi-word story concepts first
-  ["十一座水門", "十一個水門", "11座水門", "11 座水門", "11個水門", "水門11", "水門 11", "eleven floodgates", "11 floodgates", "eleven gates", "11 gates", "11개 수문", "수문 11", "열한 개 수문", "수문이 열한 개", "十一か所の水門", "水門は十一か所", "水門11か所", "11基の水門"],
+  ["十一座水門", "十一個水門", "11座水門", "11 座水門", "11個水門", "水門11", "水門 11", "eleven floodgates", "11 floodgates", "11 water gates", "eleven water gates", "eleven gates", "11 gates", "11개 수문", "수문 11", "열한 개 수문", "수문이 열한 개", "十一か所の水門", "水門は十一か所", "水門11か所", "11基の水門"],
   ["水環境巡守隊", "巡守隊", "守望相助隊", "waterway patrol", "patrol team", "river patrol", "수환경 순찰대", "순찰대", "水環境巡守隊", "巡回隊"],
   ["電動腳踏車", "電動自行車", "電動單車", "腳踏車", "單車", "electric bicycle", "e-bike", "ebike", "bicycle", "전기 자전거", "자전거", "電動アシスト自転車", "電動自転車", "自転車"],
   ["義美食品", "義美", "i-mei foods", "i-mei", "imei", "이메이식품", "이메이"],
@@ -25,7 +25,7 @@ const searchSynonymGroups = [
   ["長照機構", "敏盛醫院", "醫院", "醫療", "長照", "hospital", "medical", "long-term care", "병원", "요양", "의료", "病院", "医療", "介護"],
   ["土地公廟", "土地公", "福德祠", "福德宮", "伯公", "廟宇", "廟", "fude temple", "temple", "shrine", "사당", "사원", "神社", "寺"],
   ["滯洪池", "大竹埤塘", "生態土堤", "蓄水池", "埤塘", "池塘", "滯洪", "蓄水", "retention pond", "detention basin", "detention", "earthen banks", "store rainwater", "store water", "pond", "ponds", "연못", "저류지", "ため池", "貯水池", "調整池"],
-  ["水閘門", "水門", "水閘", "閘門", "floodgate", "floodgates", "sluice gate", "sluice", "irrigation gate", "irrigation gates", "water gate", "canal gate", "수문"],
+  ["水閘門", "水門", "水閘", "閘門", "floodgate", "floodgates", "sluice gate", "sluice", "irrigation gate", "irrigation gates", "water gate", "water gates", "canal gate", "수문"],
   ["淹水", "積淹水", "積水", "水災", "水患", "大水", "洪水", "進水", "倒灌", "溢流", "waterlogging", "inundation", "submerged", "backflow", "overflow", "flooding", "flooded", "floods", "flood", "침수", "홍수", "역류", "범람", "水害", "浸水", "冠水", "逆流"],
   ["排水溝", "排水路", "排水工程", "排水改善", "排水口", "排水孔", "水溝", "溝渠", "水圳", "水路", "側溝", "箱涵", "涵洞", "排水", "box culvert", "culvert", "drainage", "drains", "drain", "ditch", "gutter", "canal", "배수로", "배수", "암거", "도랑", "側溝", "暗渠"],
   ["清河道", "清溝", "清淤", "疏浚", "掏溝", "清理", "清除", "清掉", "clearing drains", "desilting", "dredging", "clearing", "cleaning", "clear", "clean", "준설", "청소", "치우", "浚渫", "清掃", "泥の除去", "取り除く"],
@@ -186,13 +186,6 @@ function parseSearchBranches(query) {
   return branches;
 }
 
-// Split a normalised query into requirements (first branch for backwards compatibility).
-function expandSearchQuery(query) {
-  const branches = parseSearchBranches(query);
-  if (!branches.length) return [];
-  return branches[0].concepts.map(concept => concept.terms);
-}
-
 function synonymDisplayLabel(group, langIndex) {
   if (!Array.isArray(group) || !group.length) return "";
   if (langIndex === 0) {
@@ -263,7 +256,7 @@ function pushLangArray(list, source, weight, arr) {
 }
 
 function allGlobalsReady() {
-  return typeof stories !== "undefined"
+  return fullSearchReady && typeof stories !== "undefined"
     && typeof changxingFullStory !== "undefined"
     && typeof communityHero !== "undefined"
     && typeof communityPeople !== "undefined";

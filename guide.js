@@ -29,7 +29,7 @@ const guideCopy = [
   {
     title: "What can you do on this site?",
     purposeTitle: "Purpose & Goals",
-    purpose: "Taoyuan Flood-Ready Neighbors brings together real stories, documentary photos, and interactive games from all 41 flood-resilient communities in Taoyuan. Whether you are a community volunteer or a first-time visitor from outside these neighborhoods, this site helps you explore local waterways and see how neighbors make flood readiness part of everyday life.",
+    purpose: "Taoyuan Flood Neighbors brings together real stories, documentary photos, and interactive games from all 41 flood-resilient communities in Taoyuan. Whether you are a community volunteer or a first-time visitor from outside these neighborhoods, this site helps you explore local waterways and see how neighbors make flood readiness part of everyday life.",
     goals: [
       "Bridge local flood volunteers and the wider public so everyone can discover how 41 Taoyuan communities protect their neighborhoods.",
       "Help visitors of all ages build practical pre-disaster, during-disaster, and post-disaster readiness through interactive games and water-condition links.",
@@ -43,7 +43,7 @@ const guideCopy = [
       ["Reading aids", "Easy reading, dark mode, high contrast, and four languages: Chinese, English, Korean and Japanese."],
     ],
     stepsTitle: "How to use it",
-    steps: ["Press “Explore the island” or “Monitoring and reporting” to jump right onto the Taoyuan Flood-Resilient Island.", "Select any community pin on the Taoyuan Flood-Resilient Island or any story card to browse photos, read stories, and cheer for local volunteers.", "Press “Back to island map” or “Back to community list” to keep filling your 41-community explorer passport.", "Use Easy reading, Dark mode, or High contrast in the top bar anytime for comfortable viewing."],
+    steps: ["Press “Explore island map” or “Monitoring & alerts” to jump right onto the Taoyuan Flood-Resilient Island.", "Select any community pin on the Taoyuan Flood-Resilient Island or any story card to browse photos, read stories, and cheer for local volunteers.", "Press “Back to island map” or “Back to community list” to keep filling your 41-community explorer passport.", "Use Easy reading, Dark mode, or High contrast in the top bar anytime for comfortable viewing."],
     directory: "View the 41-community directory",
   },
   {
@@ -63,13 +63,13 @@ const guideCopy = [
       ["읽기 도우미", "큰 글씨 보기, 다크 모드, 고대비, 중국어·영어·한국어·일본어 4개 언어를 지원합니다."],
     ],
     stepsTitle: "이용 방법",
-    steps: ["‘자율방재섬 탐험’이나 ‘관측 및 신고’를 눌러 타오위안 자율방재섬에서 관심 지역을 바로 찾아보세요.", "타오위안 자율방재섬의 마을 핀이나 이야기 카드를 누르면 사진과 이야기를 보고 마을 자원봉사자에게 응원을 보낼 수 있습니다.", "다 읽은 뒤 ‘자율방재섬 지도로’ 또는 ‘마을 목록으로’를 눌러 41개 마을 탐험 여권을 채워 보세요.", "글자가 작거나 눈이 피로할 때는 상단의 큰 글씨·다크 모드·고대비를 언제든 켤 수 있습니다."],
+    steps: ["‘자율방재섬 둘러보기’이나 ‘감시·신고’를 눌러 타오위안 자율방재섬에서 관심 지역을 바로 찾아보세요.", "타오위안 자율방재섬의 마을 핀이나 이야기 카드를 누르면 사진과 이야기를 보고 마을 자원봉사자에게 응원을 보낼 수 있습니다.", "다 읽은 뒤 ‘자율방재섬 지도로’ 또는 ‘마을 목록으로’를 눌러 41개 마을 탐험 여권을 채워 보세요.", "글자가 작거나 눈이 피로할 때는 상단의 큰 글씨·다크 모드·고대비를 언제든 켤 수 있습니다."],
     directory: "41개 마을 목록 보기",
   },
   {
     title: "このサイトでできること",
     purposeTitle: "サイトの目的とめざすゴール",
-    purpose: "「桃水となり距離」は、桃園41か所の水害自主防災地区の実話ストーリー、記録写真、体験型ゲームを集めた防災ポータルです。防災地区の住民はもちろん、一般の方や初めて訪れる方も、身近な河川やご近所の防災の知恵を楽しく知ることができます。",
+    purpose: "「桃園みず隣距離」は、桃園41か所の水害自主防災地区の実話ストーリー、記録写真、体験型ゲームを集めた防災ポータルです。防災地区の住民はもちろん、一般の方や初めて訪れる方も、身近な河川やご近所の防災の知恵を楽しく知ることができます。",
     goals: [
       "地域の防災ボランティアと一般市民をつなぎ、41地区がふるさとを守る日常の取り組みを広く共有します。",
       "ミニゲームや水況・整備情報へのリンクを通じて、幅広い世代が災害前・災害中・災害後の備えを身近に学べるようにします。",
@@ -88,6 +88,29 @@ const guideCopy = [
   },
 ];
 
+const landmarkNames = [
+  [
+    "頁首導覽",
+    "主要內容",
+    "頁尾資訊"
+  ],
+  [
+    "Site header",
+    "Main content",
+    "Site footer"
+  ],
+  [
+    "머리글 탐색",
+    "본문",
+    "바닥글 정보"
+  ],
+  [
+    "ヘッダーナビゲーション",
+    "本文",
+    "フッター情報"
+  ]
+];
+
 const a11yCopy = [
   {
     title: "無障礙說明",
@@ -95,10 +118,10 @@ const a11yCopy = [
     doneItems: [
       "無障礙模式：一鍵開啟放大字體與高對比，給低視能與一般視覺障礙使用者。",
       "視覺：故事頁有「朗讀故事」，用裝置內建語音朗讀標題、導言與全文；資訊不只靠顏色表示，點位有編號、篩選有文字、遊戲答案以 ✓／✗ 加文字說明。",
-      "聽覺：本站沒有任何需要聽聲音才能得到的資訊，遊戲沒有音效；所有回饋都是畫面文字，全站不需聽覺即可使用。",
+      "遊戲以畫面文字顯示回饋。首頁的歷年影音另附每支影片的畫面摘要及字幕資訊。",
       "高齡友善版：放大字體、加大按鈕，故事先看摘要，需要時再展開全文。",
       "深色模式與高對比模式：可分別或同時開啟，設定會記住。",
-      "鍵盤操作：可用 Tab、Enter 操作主要功能，頁首有「跳至主要內容」，焦點有清楚外框。",
+      "鍵盤操作：按 Tab 或 Shift+Tab 移動焦點，按 Enter 開啟連結。區域定位鍵為 U（頁首導覽）、C（主要內容）、Z（頁尾資訊）。Chrome／Edge 在 Windows 通常使用 Alt 加定位鍵，在 macOS 使用 Control + Option 加定位鍵。",
       "螢幕閱讀器：頁面使用標題、地標與狀態提示；照片附替代文字，地圖裝飾圖不朗讀，同樣資訊可由清單與名錄取得。",
       "減少動態：系統設定「減少動畫」時，網站不播放動態效果。",
       "響應式版面：桌上型電腦、平板與手機皆可使用。",
@@ -106,7 +129,7 @@ const a11yCopy = [
     ],
     todo: "目前限制",
     todoItems: [
-      "本站沒有影片或語音內容。日後若加入，必須附字幕與逐字稿。",
+      "首頁嵌入 YouTube 社區影片。部分影片提供自動字幕，目前沒有經本站校訂的同步字幕或逐字稿。請在播放器下方展開「影片畫面摘要與字幕」。",
       "尚未提供手語影片，也未提供真人錄音導讀（朗讀使用裝置內建語音，品質依裝置而定）。",
       "「守住十一座水門」是即時遊戲，水門按鈕有名稱與水位朗讀標籤，可用鍵盤操作；遊戲內提供 0.4×、0.7×、1×、1.5× 四段速度切換（開啟「無障礙模式」會自動切換至 0.4× 慢速）。尚未用真實螢幕閱讀器完整走過整局。",
       "網站尚未經正式無障礙標章檢測，也尚未請視障、聽障使用者實際試用。",
@@ -118,10 +141,10 @@ const a11yCopy = [
     doneItems: [
       "Accessibility mode: one switch turns on larger text and high contrast, for low-vision and other visually impaired users.",
       "Vision: story pages have “Read story aloud”, which uses the device's built-in voice for the title, summary and full text. Information never relies on color alone: map points are numbered, filters have text, and quiz answers use ✓/✗ plus text.",
-      "Hearing: nothing on this site requires sound. The games have no sound effects and all feedback is on-screen text, so the whole site is usable without hearing.",
+      "Game feedback appears as text. Each featured video on the homepage has a written description of selected scenes and information about captions.",
       "Easy reading: larger text and buttons, with a short summary first and the full story on request.",
       "Dark mode and high contrast: use either or both; your choice is remembered.",
-      "Keyboard use: main functions work with Tab and Enter; a “Skip to main content” link and clear focus outlines are provided.",
+      "Keyboard navigation: use Tab or Shift+Tab to move focus and Enter to follow a link. Access keys are U for the header, C for main content and Z for the footer. In Chrome or Edge, use Alt with the key on Windows, or Control + Option with the key on macOS.",
       "Screen readers: headings, landmarks and status messages are used; photos have alternative text, the decorative map is not read aloud, and the same information is in the list and directory.",
       "Reduced motion: no animation plays when the system asks for reduced motion.",
       "Responsive layout for desktop, tablet and phone.",
@@ -129,7 +152,7 @@ const a11yCopy = [
     ],
     todo: "Current limits",
     todoItems: [
-      "The site has no video or audio. If added later, captions and transcripts are required.",
+      "The homepage embeds community videos from YouTube. Some have automatic captions. Reviewed synchronized captions and transcripts are currently unavailable. Open “Scene description and captions” below the player.",
       "Sign-language video and recorded human narration are not provided yet (read-aloud uses the device's built-in voice, so quality depends on the device).",
       "The water gate game runs in real time. Gate buttons have names and water-level labels and work by keyboard; a 4-speed selector (0.4×, 0.7×, 1×, 1.5×) is available right inside the game (Accessibility mode defaults to 0.4× slow speed automatically). It has not yet been played end to end with a real screen reader.",
       "The site has not been through a formal accessibility certification or tested by blind or deaf users.",
@@ -141,10 +164,10 @@ const a11yCopy = [
     doneItems: [
       "접근성 모드: 한 번에 큰 글씨와 고대비를 켜서 저시력 및 시각장애 이용자를 돕습니다.",
       "시각: 이야기 페이지의 ‘이야기 듣기’는 기기 내장 음성으로 제목, 요약, 전문을 읽어 줍니다. 정보는 색에만 의존하지 않습니다. 지도 점에는 번호가 있고 필터에는 글자가 있으며 퀴즈 답은 ✓/✗와 글로 안내합니다.",
-      "청각: 이 사이트에는 소리를 들어야만 얻을 수 있는 정보가 없습니다. 게임에 효과음이 없고 모든 피드백이 화면 글자라서 청각 없이도 이용할 수 있습니다.",
+      "게임 결과는 화면에 글로 표시됩니다. 홈에 소개된 각 영상에는 주요 장면 설명과 자막 안내가 있습니다.",
       "큰 글씨 보기: 글자와 버튼을 키우고, 이야기는 요약을 먼저 보여 준 뒤 필요할 때 전문을 펼칩니다.",
       "다크 모드와 고대비: 각각 또는 함께 사용할 수 있고 설정이 기억됩니다.",
-      "키보드 사용: Tab과 Enter로 주요 기능을 쓸 수 있으며 ‘본문으로 건너뛰기’와 뚜렷한 포커스 표시가 있습니다.",
+      "키보드 탐색: Tab 또는 Shift+Tab으로 이동하고 Enter로 링크를 엽니다. 영역 바로가기 키는 U(머리글), C(본문), Z(바닥글)입니다. Chrome과 Edge에서는 Windows의 Alt 또는 macOS의 Control + Option과 함께 누릅니다.",
       "스크린 리더: 제목, 랜드마크, 상태 안내를 사용하고 사진에는 대체 텍스트가 있습니다. 장식용 지도는 읽지 않으며 같은 정보를 목록에서 얻을 수 있습니다.",
       "동작 줄이기: 시스템에서 동작 줄이기를 설정하면 애니메이션이 재생되지 않습니다.",
       "PC, 태블릿, 휴대전화에 맞춘 반응형 화면.",
@@ -152,7 +175,7 @@ const a11yCopy = [
     ],
     todo: "현재 한계",
     todoItems: [
-      "이 사이트에는 영상이나 음성이 없습니다. 추가할 경우 자막과 대본이 필요합니다.",
+      "홈에서는 YouTube 마을 영상을 제공합니다. 일부 영상에는 자동 자막이 있습니다. 사이트에서 검수한 동기화 자막과 대본은 아직 없습니다. 플레이어 아래에서 ‘주요 장면과 자막’을 펼쳐 보세요.",
       "수어 영상과 사람이 녹음한 음성 안내는 아직 제공하지 않습니다(읽어 주기는 기기 내장 음성을 사용하므로 품질은 기기에 따라 다릅니다).",
       "수문 게임은 실시간 게임입니다. 수문 버튼에는 이름과 수위 라벨이 있어 키보드로 조작할 수 있고, 게임 안에서 0.4×·0.7×·1×·1.5× 4단계 속도를 언제든 바꿀 수 있습니다(접근성 모드에서는 자동으로 0.4× 느림 속도가 적용됩니다). 실제 스크린 리더로 한 판을 끝까지 해 보지는 못했습니다.",
       "정식 접근성 인증을 받지 않았고, 시각·청각 장애 이용자의 사용 시험도 아직 하지 않았습니다.",
@@ -164,10 +187,10 @@ const a11yCopy = [
     doneItems: [
       "アクセシビリティモード：ワンタッチで大きな文字とハイコントラストをオンにし、弱視や視覚に障害のある方を支援します。",
       "視覚：物語ページの「物語を読み上げる」は、端末内蔵の音声で題名、要約、全文を読み上げます。情報は色だけに頼らず、地図の点には番号があり、絞り込みには文字があり、クイズの答えは ✓/✗ と文章で示します。",
-      "聴覚：このサイトには音を聞かないと得られない情報がありません。ゲームに効果音はなく、フィードバックはすべて画面上の文字なので、聴覚がなくても使えます。",
+      "ゲームの結果は画面上の文字で確認できます。トップページでは各動画に主な場面の説明と字幕の情報を掲載しています。",
       "やさしい表示：文字とボタンを大きくし、物語は要約を先に表示して、必要なときに全文を開きます。",
       "ダークモードとハイコントラスト：どちらか、または両方を使え、設定は記憶されます。",
-      "キーボード操作：主な機能はTabとEnterで使え、「メインコンテンツへ移動」と見やすいフォーカス枠があります。",
+      "キーボード操作：Tab または Shift+Tab で移動し、Enter でリンクを開きます。領域へのアクセスキーは U（ヘッダー）、C（本文）、Z（フッター）です。Chrome と Edge では Windows は Alt、macOS は Control + Option と一緒に押します。",
       "スクリーンリーダー：見出し、ランドマーク、状態通知を使い、写真には代替テキストがあります。装飾の地図は読み上げず、同じ情報は一覧で得られます。",
       "動きの軽減：システムで動きの軽減が設定されている場合、アニメーションを再生しません。",
       "パソコン、タブレット、スマートフォンに対応するレスポンシブ表示。",
@@ -175,7 +198,7 @@ const a11yCopy = [
     ],
     todo: "現在の制限",
     todoItems: [
-      "このサイトには動画や音声がありません。今後追加する場合は字幕と文字起こしが必要です。",
+      "トップページに YouTube の地区動画を掲載しています。一部に自動字幕があります。サイトで校正した同期字幕や文字起こしは未提供です。プレーヤー下の「主な場面と字幕」を開いてください。",
       "手話動画と人による録音の音声ガイドはまだありません（読み上げは端末内蔵の音声を使うため、品質は端末によります）。",
       "水門ゲームはリアルタイムのゲームです。水門ボタンには名前と水位のラベルがありキーボードで操作でき、ゲーム画面内で0.4×・0.7×・1×・1.5×の4段階の速度をいつでも選べます（アクセシビリティモードでは自動で0.4×の低速になります）。実際のスクリーンリーダーで最後まで遊ぶ試験はまだしていません。",
       "正式なアクセシビリティ認証は受けておらず、視覚・聴覚に障害のある方による試用も行っていません。",
@@ -269,7 +292,7 @@ const changxingCopy = [
       "태풍 다나스 때 30명 동원.",
       "새 이주민반을 만들어 이주노동자와 새 이주민의 참여를 장려했으며 전국 최초 사례 중 하나로 소개됩니다.",
       "지역 기업이 장비와 물자를 지원합니다(예: 이메이식품).",
-      "평가: 2022·2023년 갑등, 2024·2025년 특우(수자원국 수상 기록), 2025년 시 자체 평가 3위.",
+      "평가: 2022·2023년 갑등, 2024·2025년 특우(수무국 수상 기록), 2025년 시 자체 평가 3위.",
     ],
     source: "타오위안시 수무국의 방재 성과 기록과 마을 인터뷰를 바탕으로 정리했으며 창싱리 자원봉사자들과 함께 계속 업데이트하고 있습니다.",
     full: "전체 이야기",
@@ -344,54 +367,51 @@ window.changxingFullStory = changxingFullStory;
 
 const fallbackLessLabels = ["收合故事全文", "Show less", "접기", "閉じる"];
 
-function ensureSummaryLabelCss() {
-  if (document.getElementById("summary-label-toggle-css")) return;
-  const style = document.createElement("style");
-  style.id = "summary-label-toggle-css";
-  style.textContent = "details[open] > summary .label-more { display: none; } details:not([open]) > summary .label-less { display: none; }";
-  document.head.append(style);
-}
+
 
 function changxingFullStoryHtml(index) {
-  ensureSummaryLabelCss();
   const copy = changxingCopy[index] || changxingCopy[0];
   const paragraphs = changxingFullStory[index] || changxingFullStory[0];
   const moreLabel = (typeof readingLabels !== "undefined" && readingLabels.more && readingLabels.more[index]) || copy.full;
   const lessLabel = (typeof readingLabels !== "undefined" && readingLabels.less && readingLabels.less[index]) || fallbackLessLabels[index] || fallbackLessLabels[0];
-  return `<details class="full-copy sp-full"><summary><span class="label-more">${moreLabel}</span><span class="label-less">${lessLabel}</span></summary><div class="story-copy">${paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("")}</div></details>`;
+  return `<details class="full-copy sp-full"><summary><span class="label-more">${escapeHtml(moreLabel)}</span><span class="label-less">${escapeHtml(lessLabel)}</span></summary><div class="story-copy">${paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div></details>`;
 }
 
 function changxingExtrasHtml(index) {
   const copy = changxingCopy[index];
   const rows = [...copy.rows, copy.pending].map(([name, value], i, all) =>
-    `<dt>${name}</dt><dd${i === all.length - 1 ? ` class="pending"` : ""}>${value}</dd>`).join("");
-  return `<section class="cx-section" aria-labelledby="cx-profile"><h3 id="cx-profile">${copy.profile}</h3><dl class="cx-facts">${rows}</dl></section>
-    <section class="cx-section" aria-labelledby="cx-results"><h3 id="cx-results">${copy.results}</h3><ul class="cx-results">${copy.resultItems.map(item => `<li>${item}</li>`).join("")}</ul><p class="cx-note">${copy.source}</p></section>`;
+    `<dt>${escapeHtml(name)}</dt><dd${i === all.length - 1 ? ` class="pending"` : ""}>${escapeHtml(value)}</dd>`).join("");
+  return `<section class="cx-section" aria-labelledby="cx-profile"><h3 id="cx-profile">${escapeHtml(copy.profile)}</h3><dl class="cx-facts">${rows}</dl></section>
+    <section class="cx-section" aria-labelledby="cx-results"><h3 id="cx-results">${escapeHtml(copy.results)}</h3><ul class="cx-results">${copy.resultItems.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul><p class="cx-note">${escapeHtml(copy.source)}</p></section>`;
 }
 
 function renderGuide() {
-  ensureSummaryLabelCss();
   const guide = guideById("site-guide");
   const statement = guideById("a11y-statement");
   if (!guide || !statement) return;
   const idx = guideLangIndex();
+  document.querySelectorAll('.landmark-key').forEach((link, i) => {
+    const name = landmarkNames[idx][i];
+    link.title = name;
+    link.setAttribute('aria-label', name);
+  });
   const copy = guideCopy[idx];
   const guideOpen = guide.open;
   const goalsHtml = Array.isArray(copy.goals) && copy.goals.length
-    ? `<ul>${copy.goals.map(goal => `<li>${goal}</li>`).join("")}</ul>` : "";
-  guide.innerHTML = `<summary>${copy.title}</summary>
+    ? `<ul>${copy.goals.map(goal => `<li>${escapeHtml(goal)}</li>`).join("")}</ul>` : "";
+  guide.innerHTML = `<summary>${escapeHtml(copy.title)}</summary>
     <div class="guide-grid">
-      <div><h3>${copy.purposeTitle}</h3><p>${copy.purpose}</p>${goalsHtml}
-        <button type="button" class="text-button" id="guide-directory">${copy.directory}</button></div>
-      <div><h3>${copy.featuresTitle}</h3><ul>${copy.features.map(([name, text]) => `<li><strong>${name}</strong>${text}</li>`).join("")}</ul></div>
-      <div><h3>${copy.stepsTitle}</h3><ol>${copy.steps.map(step => `<li>${step}</li>`).join("")}</ol></div>
+      <div><h2>${escapeHtml(copy.purposeTitle)}</h2><p>${escapeHtml(copy.purpose)}</p>${goalsHtml}
+        <button type="button" class="text-button" id="guide-directory">${escapeHtml(copy.directory)}</button></div>
+      <div><h2>${escapeHtml(copy.featuresTitle)}</h2><ul>${copy.features.map(([name, text]) => `<li><strong>${escapeHtml(name)}</strong>${escapeHtml(text)}</li>`).join("")}</ul></div>
+      <div><h2>${escapeHtml(copy.stepsTitle)}</h2><ol>${copy.steps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol></div>
     </div>`;
   guide.open = guideOpen;
   const a11y = a11yCopy[idx];
   const open = statement.open;
-  statement.innerHTML = `<summary>${a11y.title}</summary>
-    <h3>${a11y.done}</h3><ul>${a11y.doneItems.map(item => `<li>${item}</li>`).join("")}</ul>
-    <h3>${a11y.todo}</h3><ul>${a11y.todoItems.map(item => `<li>${item}</li>`).join("")}</ul>`;
+  statement.innerHTML = `<summary>${escapeHtml(a11y.title)}</summary>
+    <h2>${escapeHtml(a11y.done)}</h2><ul>${a11y.doneItems.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
+    <h2>${escapeHtml(a11y.todo)}</h2><ul>${a11y.todoItems.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
   statement.open = open;
 }
 
@@ -419,39 +439,148 @@ document.addEventListener("click", event => {
   renderDirectory();
   viewDirectory();
 });
+document.addEventListener("click", event => {
+  const link = event.target.closest(".landmark-key");
+  if (!link) return;
+  event.preventDefault();
+  document.getElementById(link.hash.slice(1))?.focus();
+});
 document.addEventListener("open-site-guide", openSiteGuide);
 document.addEventListener("map-rendered", renderGuide);
 renderGuide();
 
 function readAloudHtml() {
-  return `<button type="button" class="read-aloud" data-read-aloud aria-pressed="false">🔊 ${label("read")}</button>`;
+  return `<div class="voice-controls">
+    <button type="button" class="read-aloud" data-read-aloud aria-pressed="false"><span aria-hidden="true">🔊</span> <span data-voice-label>${escapeHtml(label("read"))}</span></button>
+    <button type="button" class="read-aloud" data-voice-pause hidden>${escapeHtml(label("pauseRead"))}</button>
+    <button type="button" class="read-aloud" data-voice-slow aria-pressed="${slowReading}">${escapeHtml(label("slowRead"))}</button>
+    <span class="voice-status" role="status"></span></div>`;
 }
 
-function stopReading() {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-  for (const button of document.querySelectorAll("[data-read-aloud]")) {
-    button.setAttribute("aria-pressed", "false");
-    button.textContent = `🔊 ${label("read")}`;
+let readingSession = null;
+let slowReading = false;
+
+function updateVoiceControls() {
+  for (const group of document.querySelectorAll(".voice-controls")) {
+    const button = group.querySelector("[data-read-aloud]");
+    button.setAttribute("aria-pressed", String(Boolean(readingSession)));
+    button.querySelector("[aria-hidden]").textContent = readingSession ? "■" : "🔊";
+    button.querySelector("[data-voice-label]").textContent = label(readingSession ? "stopRead" : "read");
+    const pause = group.querySelector("[data-voice-pause]");
+    pause.hidden = !readingSession;
+    pause.textContent = label(readingSession?.paused ? "resumeRead" : "pauseRead");
+    group.querySelector("[data-voice-slow]").setAttribute("aria-pressed", String(slowReading));
   }
 }
 
+function stopReading() {
+  if (!readingSession) return;
+  const wasPaused = readingSession.paused;
+  readingSession = null;
+  window.speechSynthesis?.cancel();
+  if (wasPaused) window.speechSynthesis?.resume();
+  updateVoiceControls();
+}
+
+function speechChunks(parts, locale) {
+  const limit = /^(zh|ja|ko)/.test(locale) ? 32 : 80;
+  const chunks = [];
+  for (const part of parts) {
+    const sentences = String(part).replace(/<[^>]+>/g, "").match(/[^。！？!?.,，；;]+[。！？!?.,，；;]*/gu) || [];
+    for (const sentence of sentences) {
+      let rest = Array.from(sentence.trim());
+      while (rest.length > limit) {
+        let end = rest.slice(0, limit).lastIndexOf(" ");
+        if (end <= 0) end = limit;
+        chunks.push(rest.slice(0, end).join("").trim());
+        rest = Array.from(rest.slice(end).join("").trimStart());
+      }
+      if (rest.length) chunks.push(rest.join(""));
+    }
+  }
+  return chunks;
+}
+
+function speakNext(session) {
+  if (readingSession !== session || session.paused) return;
+  if (!session.chunks.length) return stopReading();
+  const utterance = new SpeechSynthesisUtterance(session.chunks.shift());
+  session.utterance = utterance;
+  utterance.lang = session.locale;
+  utterance.rate = slowReading ? 0.75 : 1;
+  utterance.onend = () => {
+    if (readingSession !== session) return;
+    session.utterance = null;
+    speakNext(session);
+  };
+  utterance.onerror = () => {
+    if (readingSession !== session) return;
+    stopReading();
+    session.status.textContent = label("noVoice");
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
 document.addEventListener("click", event => {
-  const button = event.target.closest("[data-read-aloud]");
-  if (!button) return;
-  if (!("speechSynthesis" in window)) { alert(label("noVoice")); return; }
-  if (button.getAttribute("aria-pressed") === "true") return stopReading();
-  stopReading();
+  const group = event.target.closest(".voice-controls");
+  if (!group) return;
+  if (event.target.closest("[data-voice-slow]")) {
+    slowReading = !slowReading;
+    updateVoiceControls();
+    return;
+  }
+  if (event.target.closest("[data-voice-pause]") && readingSession) {
+    readingSession.paused = !readingSession.paused;
+    if (readingSession.paused) window.speechSynthesis.pause();
+    else {
+      window.speechSynthesis.resume();
+      if (!readingSession.utterance) speakNext(readingSession);
+    }
+    updateVoiceControls();
+    return;
+  }
+  if (!event.target.closest("[data-read-aloud]")) return;
+  if (readingSession) return stopReading();
+  const status = group.querySelector(".voice-status");
+  status.textContent = "";
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+    status.textContent = label("noVoice");
+    return;
+  }
   const idx = guideLangIndex();
-  const [, title, lead, paragraphs] = stories[state.story][idx];
+  const [, title, lead, paragraphs] = pointStory(points.find(point => point.id === state.story));
   const extra = state.story === 13 ? (changxingFullStory[idx] || []) : [];
-  const sep = idx === 0 || idx === 3 ? "。 " : ". ";
-  const utterance = new SpeechSynthesisUtterance([title, lead, ...paragraphs, ...extra].join(sep).replace(/<[^>]+>/g, ""));
-  utterance.lang = t.locale;
-  utterance.onend = stopReading;
-  utterance.onerror = stopReading;
-  button.setAttribute("aria-pressed", "true");
-  button.textContent = `■ ${label("stopRead")}`;
-  speechSynthesis.speak(utterance);
+  readingSession = { chunks: speechChunks([title, lead, ...paragraphs, ...extra], t.locale), locale: t.locale, status, paused: false };
+  updateVoiceControls();
+  speakNext(readingSession);
 });
 window.addEventListener("hashchange", stopReading);
+document.addEventListener("map-rendered", stopReading);
 window.addEventListener("pagehide", stopReading);
+
+const newTabHint = document.createElement("span");
+newTabHint.id = "new-tab-hint";
+newTabHint.hidden = true;
+document.body.append(newTabHint);
+function updateNewTabHint() {
+  newTabHint.textContent = label("newTab");
+}
+function describeNewTab(link) {
+  if (link.classList.contains("water-status-btn")) return;
+  const ids = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+  if (!ids.includes(newTabHint.id)) link.setAttribute("aria-describedby", [...ids, newTabHint.id].join(" "));
+}
+function describeNewLinks(node) {
+  if (node.nodeType !== Node.ELEMENT_NODE) return;
+  if (node.matches('a[target="_blank"]')) describeNewTab(node);
+  for (const link of node.querySelectorAll('a[target="_blank"]')) describeNewTab(link);
+}
+updateNewTabHint();
+describeNewLinks(document.body);
+document.addEventListener("map-rendered", updateNewTabHint);
+new MutationObserver(records => {
+  for (const record of records) {
+    if (record.type === "attributes") describeNewLinks(record.target);
+    else for (const node of record.addedNodes) describeNewLinks(node);
+  }
+}).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["target"] });

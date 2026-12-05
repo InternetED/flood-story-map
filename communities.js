@@ -25,10 +25,6 @@ const communities = communityRows.map(([id, districtName, sourceName, waterway])
 }));
 const communityForStory = new Map(communities.filter(row => row.story).map(row => [row.story, row]));
 
-function communityShortName(row) {
-  return row.name.replace(/^桃園市/, "").replace(regions[row.district].names[0], "")
-    .replace(/(?:社區營造協會|社區發展協會|發展協會|自主防災協會|里)$/u, "");
-}
 
 const readingLabels = {
   easy: ["高齡友善版", "Easy reading", "큰 글씨 간편 보기", "やさしい表示"],
@@ -39,6 +35,10 @@ const readingLabels = {
   access: ["無障礙模式", "Accessibility mode", "접근성 모드", "アクセシビリティモード"],
   read: ["朗讀故事", "Read story aloud", "이야기 듣기", "物語を読み上げる"],
   stopRead: ["停止朗讀", "Stop reading", "읽기 중지", "読み上げを停止"],
+  pauseRead: ["暫停朗讀", "Pause reading", "읽기 일시 정지", "読み上げを一時停止"],
+  resumeRead: ["繼續朗讀", "Resume reading", "계속 읽기", "読み上げを再開"],
+  slowRead: ["慢速朗讀", "Read slowly", "천천히 읽기", "ゆっくり読み上げる"],
+  newTab: ["另開新視窗", "Opens in a new tab", "새 창에서 열림", "新しいタブで開きます"],
   noVoice: ["此瀏覽器沒有支援語音朗讀。", "This browser does not support speech.", "이 브라우저는 음성 읽기를 지원하지 않습니다.", "このブラウザは読み上げに対応していません。"],
   basin: ["流域", "River basin", "유역", "流域"],
   allBasins: ["全部流域", "All basins", "전체 유역", "すべての流域"],
@@ -67,7 +67,7 @@ function communitySearchText(row) {
 function basinLinks(row) {
   return row.basins.map(key => {
     const href = stateUrl({ lang: state.lang, basin: key });
-    return `<a class="basin-link" data-basin="${key}" href="${href}" aria-label="${basinNames[key][t.index]} · ${label("related")}">${basinNames[key][t.index]}</a>`;
+    return `<a class="basin-link" data-basin="${escapeHtml(key)}" href="${escapeHtml(safeContentUrl(href))}" aria-label="${escapeHtml(basinNames[key][t.index])}${localeSeparator(t.index)}${escapeHtml(label("related"))}">${escapeHtml(basinNames[key][t.index])}</a>`;
   }).join("");
 }
 
@@ -85,14 +85,14 @@ function renderDirectory() {
   byId("directory-empty").hidden = rows.length > 0;
   byId("directory-list").innerHTML = rows.map(row => {
     const name = row.story ? stories[row.story][t.index][0] : row.name;
-    const statusBadge = row.story === 13 ? "" : `<span class="status-pill status-pill--building">${label("statusBuilding")}</span>`;
+    const statusBadge = row.story === 13 ? "" : `<span class="status-pill status-pill--building">${escapeHtml(label("statusBuilding"))}</span>`;
     const nameHtml = row.story
-      ? `<a data-story="${row.story}" href="${stateUrl({ ...state, selected: row.story, story: row.story })}">${row.id}. ${name}</a>`
-      : `<span lang="zh-Hant">${row.id}. ${name}</span>`;
+      ? `<a data-story="${escapeHtml(row.story)}" href="${escapeHtml(stateUrl({ ...state, selected: row.story, story: row.story }))}">${escapeHtml(row.id)}. ${escapeHtml(name)}</a>`
+      : `<span lang="zh-Hant">${escapeHtml(row.id)}. ${escapeHtml(name)}</span>`;
     const sourceName = t.index === 0 && row.story && !row.name.endsWith(stories[row.story][0][0])
-      ? `<small lang="zh-Hant">${row.name}</small>` : "";
-    const tributary = t.index === 0 && row.waterway.includes("(") ? `<small lang="zh-Hant">${row.waterway}</small>` : "";
-    return `<li data-community="${row.id}"><span class="district-name">${regions[row.district].names[t.index]}</span><strong>${nameHtml}</strong>${statusBadge}
+      ? `<small lang="zh-Hant">${escapeHtml(row.name)}</small>` : "";
+    const tributary = t.index === 0 && row.waterway.includes("(") ? `<small lang="zh-Hant">${escapeHtml(row.waterway)}</small>` : "";
+    return `<li data-community="${escapeHtml(row.id)}"><span class="district-name">${escapeHtml(regions[row.district].names[t.index])}</span><strong>${nameHtml}</strong>${statusBadge}
       ${sourceName}${tributary}${directoryPhotosHtml(row)}<div class="basin-links">${basinLinks(row)}</div></li>`;
   }).join("");
 }

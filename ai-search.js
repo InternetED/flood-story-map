@@ -8,11 +8,11 @@ const aiCopy = [
     buttonModel: "AI 搜尋社區故事（裝置模型）",
     thinking: "正在分析社區故事內容…",
     empty: "請輸入關鍵字或一句話問題。",
-    foundStatus: (count, concepts) => concepts ? `找到 ${count} 處社區 · ${concepts}` : `找到 ${count} 處社區`,
+    foundStatus: (count, concepts) => concepts ? `找到 ${count} 處社區‧${concepts}` : `找到 ${count} 處社區`,
     summaryLead: (count, concepts) => concepts
       ? `在社區故事文字中找到 ${count} 處相關社區（符合概念：${concepts}）`
       : `在社區故事文字中找到 ${count} 處相關社區`,
-    modelTag: " · 已結合裝置 AI 語意排序",
+    modelTag: "‧已結合裝置 AI 語意排序",
     fallback: query => `故事全文中未找到「${query}」的直接符合項目，已改用一般搜尋。`,
     photoPrefix: "照片紀錄：",
     openLabel: "查看故事",
@@ -50,7 +50,7 @@ const aiCopy = [
     buttonModel: "AI物語検索（端末モデル）",
     thinking: "地域の物語本文を分析しています…",
     empty: "キーワードや質問を入力してください。",
-    foundStatus: (count, concepts) => concepts ? `${count}件一致 · ${concepts}` : `${count}件一致`,
+    foundStatus: (count, concepts) => concepts ? `${count}件一致・${concepts}` : `${count}件一致`,
     summaryLead: (count, concepts) => concepts
       ? `地域の物語本文から ${count} 件見つかりました（一致概念：${concepts}）`
       : `地域の物語本文から ${count} 件見つかりました`,
@@ -99,7 +99,7 @@ function getAiNoteElement() {
 }
 
 function getNormalizedSegments(pointId) {
-  const ready = typeof changxingFullStory !== "undefined"
+  const ready = fullSearchReady && typeof changxingFullStory !== "undefined"
     && typeof communityHero !== "undefined"
     && typeof communityPeople !== "undefined";
   if (ready && normalizedSegCache.has(pointId)) return normalizedSegCache.get(pointId);
@@ -524,7 +524,7 @@ function buildSummaryPayload(query, result, langIndex, usedModel) {
     const name = stories[item.id]?.[langIndex]?.[0] || stories[item.id]?.[0]?.[0] || "";
     const district = point && regions[point.district] ? regions[point.district].names[langIndex] : "";
     const href = typeof stateUrl === "function" ? stateUrl({ ...state, selected: item.id, story: item.id }) : `#story=${item.id}`;
-    return `<a class="ai-match-item" data-story="${item.id}" href="${href}">`
+    return `<a class="ai-match-item" data-story="${escapeHtml(item.id)}" href="${escapeHtml(safeContentUrl(href))}">`
       + `<strong>${aiEscapeHtml(name)}</strong>${district ? ` · ${aiEscapeHtml(district)}` : ""}`
       + (item.snippetHtml ? `<span class="ai-match-snippet">${item.snippetHtml}</span>` : "")
       + `</a>`;
@@ -548,6 +548,23 @@ function buildSummaryPayload(query, result, langIndex, usedModel) {
   };
 }
 
+function renderAiSummary() {
+  const note = getAiNoteElement();
+  if (!activeAiResult || !aiSearchOverride || state.query !== activeAiQuery) {
+    activeAiQuery = "";
+    activeAiResult = null;
+    activeAiUsedModel = false;
+    assistStatus.textContent = "";
+    if (note) { note.hidden = true; note.replaceChildren(); }
+    return;
+  }
+  const visibleIds = new Set(points.filter(point => matches(point, state)).map(point => point.id));
+  const result = { ...activeAiResult, matches: activeAiResult.matches.filter(match => visibleIds.has(match.id)) };
+  const payload = buildSummaryPayload(activeAiQuery, result, getLangIndex(), activeAiUsedModel);
+  assistStatus.textContent = payload.statusText;
+  if (note) { note.innerHTML = payload.summaryHtml; note.hidden = false; }
+}
+
 async function updateAssistant() {
   if (!assistant || !assistStatus) return;
   revision++;
@@ -560,29 +577,23 @@ async function updateAssistant() {
   const aiBox = byId("ai-search");
   if (aiBox) aiBox.hidden = false;
 
-  // If an AI search is active and the user switched language, re-render the note & card snippets in the new language.
-  if (activeAiQuery && typeof state !== "undefined" && state.query === activeAiQuery) {
+  if (activeAiResult && aiSearchOverride && activeAiQuery === state.query) {
     const localized = searchStoriesLocal(activeAiQuery, langIndex);
-    if (localized.matches.length) {
-      activeAiResult = localized;
-      const payload = buildSummaryPayload(activeAiQuery, localized, langIndex, activeAiUsedModel);
-      assistStatus.textContent = payload.statusText;
-      const note = getAiNoteElement();
-      if (note) {
-        note.innerHTML = payload.summaryHtml;
-        note.hidden = false;
-      }
-      if (typeof document !== "undefined" && document.querySelectorAll) {
-        for (const card of document.querySelectorAll(".story-card[data-story]")) {
-          const snipEl = card.querySelector?.(".ai-match-snippet");
-          const cardId = Number(card.dataset?.story);
-          if (snipEl && payload.snippets[cardId]) snipEl.textContent = payload.snippets[cardId];
-        }
-      }
+    const byPoint = new Map(localized.matches.map(match => [match.id, match]));
+    activeAiResult = {
+      ...localized,
+      matches: aiSearchOverride.ids.map(id => byPoint.get(id) || {
+        id, snippet: stories[id]?.[langIndex]?.[2] || "",
+        snippetHtml: aiEscapeHtml(stories[id]?.[langIndex]?.[2] || ""),
+      }),
+    };
+    aiSearchOverride.snippets = Object.fromEntries(activeAiResult.matches.map(m => [m.id, m.snippet]));
+    for (const card of document.querySelectorAll(".story-card[data-story]")) {
+      const snippet = card.querySelector(".ai-match-snippet");
+      if (snippet) snippet.textContent = aiSearchOverride.snippets[card.dataset.story] || "";
     }
-  } else {
-    assistStatus.textContent = "";
   }
+  renderAiSummary();
 
   try {
     const ready = await window.LanguageModel?.availability(modelOptions());
@@ -604,6 +615,11 @@ if (assistant && assistStatus && typeof searchInput !== "undefined" && searchInp
     }
 
     const version = ++revision;
+    if (!fullSearchReady) {
+      try { await ensureContent("search"); }
+      catch { assistStatus.textContent = contentRetryText[langIndex]; return; }
+      if (version !== revision || query !== searchInput.value.trim()) return;
+    }
     const localResult = searchStoriesLocal(query, langIndex);
     let finalResult = localResult;
     let usedModel = false;
@@ -678,17 +694,7 @@ if (assistant && assistStatus && typeof searchInput !== "undefined" && searchInp
     }
     revision++;
     assistant.disabled = false;
-    if (!state.query || (activeAiQuery && state.query !== activeAiQuery)) {
-      activeAiQuery = "";
-      activeAiUsedModel = false;
-      activeAiResult = null;
-      assistStatus.textContent = "";
-      const note = byId("ai-search-note");
-      if (note && !state.query) {
-        note.hidden = true;
-        note.innerHTML = "";
-      }
-    }
+    renderAiSummary();
   }
 
   searchInput.addEventListener("input", () => {

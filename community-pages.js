@@ -43,11 +43,16 @@ for (const page of communityPages) {
 const profileOnlyBadge = ["網站建置中", "Website Under Construction", "웹사이트 구축 중", "ウェブサイト構築中"];
 
 const profileOnlyNote = [
-  "網站建置中 · 先帶你搶先看社區基本介紹、防汛照片與在地特色，更多精彩故事陸續上架中。",
+  "網站建置中‧先帶你搶先看社區基本介紹、防汛照片與在地特色，更多精彩故事陸續上架中。",
   "Website Under Construction · Enjoy an early look at this community’s profile, flood-readiness photos, and local highlights while more stories are on the way.",
   "웹사이트 구축 중 · 먼저 마을 기본 소개와 방재 사진, 지역 특징을 만나 보세요. 더 많은 이야기가 차례로 올라올 예정입니다.",
-  "ウェブサイト構築中 · 地区の基本紹介や防災写真、地域の特色を先行公開しています。さらなる物語も順次お届けします。",
+  "ウェブサイト構築中・地区の基本紹介や防災写真、地域の特色を先行公開しています。さらなる物語も順次お届けします。",
 ];
+// Official city/WRA founding years for the original stories. Sources are listed in 社區資料待補名冊.md.
+const legacyFoundedYears = { 1: 2012, 2: 2020, 3: 2015, 4: 2021, 5: 2022, 6: 2015, 7: 2013, 8: 2023, 9: 2021, 10: 2013, 11: 2025, 12: 2012, 13: 2018 };
+function communityFoundedYear(storyId) {
+  return communityPageByStory.get(storyId)?.profile.founded ?? legacyFoundedYears[storyId];
+}
 function communityTypeFor(storyId, index) {
   if (storyId === 13) return communityTypeNames["農業與工業區型"][index];
   const row = communityForStory.get(storyId);
@@ -63,7 +68,8 @@ function communityExtrasHtml(storyId, index, fallbackFeatures = []) {
   if (!row) return "";
   const page = communityPageByStory.get(storyId);
   const copy = communityPageLabels[index];
-  const { type = legacyCommunityTypes[row.id], founded, population } = page?.profile ?? {};
+  const { type = legacyCommunityTypes[row.id], population } = page?.profile ?? {};
+  const founded = communityFoundedYear(storyId);
   const extra = typeof communityPeople === "undefined" ? undefined : communityPeople[storyId];
   const basins = row.basins.map(key => basinNames[key][index]).join(index === 0 || index === 3 ? "、" : ", ");
   const rows = [
@@ -74,9 +80,9 @@ function communityExtrasHtml(storyId, index, fallbackFeatures = []) {
     [copy.basin, basins || "—"],
     population ? [copy.population, copy.count(population[0].toLocaleString("en-US"), population[1].toLocaleString("en-US"))] : null,
     [copy.volunteers, copy.pending, true],
-  ].filter(Boolean).map(([name, value, pending]) => `<dt>${name}</dt><dd${pending ? ` class="pending"` : ""}>${value}</dd>`).join("");
+  ].filter(Boolean).map(([name, value, pending]) => `<dt>${escapeHtml(name)}</dt><dd${pending ? ` class="pending"` : ""}>${escapeHtml(value)}</dd>`).join("");
   const items = page ? page.features[["zh", "en", "ko", "ja"][index]] : fallbackFeatures;
-  const features = items.map(item => `<li>${item}</li>`).join("");
-  return `<section class="cx-section" aria-labelledby="cp-profile"><h3 id="cp-profile">${copy.profile}</h3><dl class="cx-facts">${rows}</dl></section>
-    ${features ? `<section class="cx-section" aria-labelledby="cp-features"><h3 id="cp-features">${copy.features}</h3><ul class="cx-results">${features}</ul></section>` : ""}`;
+  const features = items.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+  return `<section class="cx-section" aria-labelledby="cp-profile"><h3 id="cp-profile">${escapeHtml(copy.profile)}</h3><dl class="cx-facts">${rows}</dl></section>
+    ${features ? `<section class="cx-section" aria-labelledby="cp-features"><h3 id="cp-features">${escapeHtml(copy.features)}</h3><ul class="cx-results">${features}</ul></section>` : ""}`;
 }

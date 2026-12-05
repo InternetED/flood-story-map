@@ -64,23 +64,23 @@ function renderAboutUs(idx) {
     const desc = org.desc[idx] || org.desc[0];
     const linkLabel = org.linkLabel[idx] || org.linkLabel[0];
     const logoHtml = org.logo
-      ? `<img class="about-org-logo" src="${org.logo}" alt="${name}" loading="lazy" decoding="async">`
+      ? `<img class="about-org-logo" width="243" height="57" src="${escapeHtml(safeContentUrl(org.logo))}" alt="${escapeHtml(name)}" loading="lazy" decoding="async">`
       : "";
-    return `<article class="about-org-card about-org-${org.id}${aliasClass} ${tierClass}">
+    return `<article class="about-org-card about-org-${escapeHtml(org.id)}${escapeHtml(aliasClass)} ${escapeHtml(tierClass)}">
       ${logoHtml}
-      <p class="about-org-role">${role}</p>
-      <h3>${name}</h3>
-      <p class="about-org-desc">${desc}</p>
-      <a class="about-org-link" href="${org.url}" target="_blank" rel="noopener noreferrer">${linkLabel} <span aria-hidden="true">↗</span></a>
+      <p class="about-org-role">${escapeHtml(role)}</p>
+      <h3>${escapeHtml(name)}</h3>
+      <p class="about-org-desc">${escapeHtml(desc)}</p>
+      <a class="about-org-link" href="${escapeHtml(safeContentUrl(org.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabel)} <span aria-hidden="true">↗</span></a>
     </article>`;
   }).join("");
 
   host.innerHTML = `<div class="about-us-head">
-      <h2 id="about-us-title">${heading}</h2>
-      <p class="about-us-lead">${lead}</p>
+      <h2 id="about-us-title">${escapeHtml(heading)}</h2>
+      <p class="about-us-lead">${escapeHtml(lead)}</p>
     </div>
     <div class="about-us-grid">${cards}</div>
-    <p class="about-compliance">${compliance}</p>`;
+    <p class="about-compliance">${escapeHtml(compliance)}</p>`;
 }
 
 function renderViews() {
@@ -176,14 +176,19 @@ function updatePortal() {
   const selected = !story && state.selected && points.find(point => point.id === state.selected);
   const trailCurrent = byId("trail-current");
   if (trailCurrent) {
-    trailCurrent.textContent = (story
+    const crumbs = (story
       ? [regions[story.district].names[idx], stories[story.id][idx][0]]
       : [
         state.theme && themes[state.theme].names[idx],
         state.district && regions[state.district].names[idx],
         state.basin && basinNames[state.basin][idx],
         selected ? stories[selected.id][idx][0] : t.stories,
-      ]).filter(Boolean).join(" › ");
+      ]).filter(Boolean);
+    trailCurrent.replaceChildren();
+    crumbs.forEach((crumb, i) => {
+      if (i) trailCurrent.append(" ", decorativeIcon("›"), " ");
+      trailCurrent.append(crumb);
+    });
   }
   renderAboutUs(idx);
   renderViews();
